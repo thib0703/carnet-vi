@@ -64,6 +64,7 @@ export function sanitize(st: ProgressState, cat: Catalog): ProgressState {
       chapter: typeof st.settings?.chapter === 'number' && cat.chapters.includes(st.settings.chapter) ? st.settings.chapter : 2,
       noSpoil: st.settings?.noSpoil !== false,
       onboarded: !!st.settings?.onboarded,
+      missionsView: st.settings?.missionsView === 'category' ? 'category' : 'contact',
     },
     lastViewed: typeof st.lastViewed === 'string' ? st.lastViewed : undefined,
     saveSlot: typeof st.saveSlot === 'string' ? st.saveSlot : undefined,

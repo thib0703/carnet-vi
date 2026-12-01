@@ -3,11 +3,12 @@ import { useStore, openMission } from '../store';
 import type { Mission } from '../../domain/types';
 import { fold, searchText } from '../../domain/catalog';
 import { displayStatus, toggleDone, toggleSub, checkedCount, STATUS_LABEL } from '../../domain/progress';
-import { computeStats, sortChrono } from '../../domain/stats';
+import { sortChrono } from '../../domain/stats';
 import { Check, Empty, Dialog } from '../components/common';
 import { IChev, IUp, IDown, ISearch } from '../icons';
 import { ChapterSwitch } from './Home';
 import { catImg } from '../images';
+import { CONTACTS } from '../../domain/contacts';
 
 type StatusF = 'todo' | 'done' | 'wait' | 'verify';
 type AttrF = 'prio' | 'urgent' | 'missable' | 'unique' | 'optional';
@@ -23,7 +24,6 @@ export function Checklist() {
   const [reorder, setReorder] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [confirmAll, setConfirmAll] = useState<Mission | null>(null);
-  const st = computeStats(cat, state);
 
   const index = useMemo(() => {
     const g = Object.fromEntries(cat.groups.map((x) => [x.id, x.title]));
@@ -45,7 +45,14 @@ export function Checklist() {
     return true;
   };
   const filtering = !!qf || sf.length > 0 || af.length > 0;
-  const groups = state.groupOrder.map((id) => cat.groups.find((g) => g.id === id)!).filter(Boolean);
+  const view = state.settings.missionsView ?? 'contact';
+  const byCat = view === 'category';
+  type Sec = { id: string; title: string; description: string; img: string; tips: string[]; ms: Mission[] };
+  const groups: Sec[] = byCat
+    ? state.groupOrder.map((id) => cat.groups.find((g) => g.id === id)).filter((g): g is NonNullable<typeof g> => !!g)
+        .map((g) => ({ id: g.id, title: g.title, description: g.description, img: catImg(g.id), tips: [], ms: cat.missions.filter((m) => m.group === g.id) }))
+    : CONTACTS.filter((c) => c.chapter === cat.chapter)
+        .map((c) => ({ id: c.id, title: c.name, description: c.role, img: `img/cat-${c.img}.webp`, tips: c.tips, ms: c.missions.map((id) => full.byId[id]).filter(Boolean) }));
   const results = cat.missions.filter(match);
   const toggleArr = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
@@ -67,6 +74,10 @@ export function Checklist() {
     <div className="screen">
       <div className="top"><h1 className="ptitle">Missions</h1></div>
       <ChapterSwitch compact />
+      <div className="viewsw" role="tablist" aria-label="Classement">
+        <button role="tab" aria-selected={!byCat} className={!byCat ? 'on' : ''} onClick={() => update((s) => ({ ...s, settings: { ...s.settings, missionsView: 'contact' } }))}>Par personnage</button>
+        <button role="tab" aria-selected={byCat} className={byCat ? 'on' : ''} onClick={() => update((s) => ({ ...s, settings: { ...s.settings, missionsView: 'category' } }))}>Par catégorie</button>
+      </div>
       <div className="search">
         <label className="sr" htmlFor="q">Rechercher</label>
         <div style={{ position: 'relative' }}>
@@ -80,10 +91,10 @@ export function Checklist() {
           {ATTR_F.slice(2).map(([k, l]) => <button key={k} className={`chip${af.includes(k) ? ' on' : ''}`} aria-pressed={af.includes(k)} onClick={() => setAf(toggleArr(af, k))}>{l}</button>)}
         </div>
         <div className="row spread" style={{ marginTop: 6 }}>
-          <span className="dim" aria-live="polite">{filtering ? `${results.length} résultat(s)` : `${cat.missions.length} fiches · ${cat.groups.length} catégories`}</span>
+          <span className="dim" aria-live="polite">{filtering ? `${results.length} résultat(s)` : `${cat.missions.length} fiches · ${groups.length} sections`}</span>
           <div className="row">
             {filtering && <button className="btn small ghost" onClick={() => { setQ(''); setSf([]); setAf([]); }}>Effacer</button>}
-            {!filtering && <button className="btn small ghost" aria-pressed={reorder} onClick={() => setReorder(!reorder)}>{reorder ? 'Terminer' : 'Réorganiser'}</button>}
+            {!filtering && byCat && <button className="btn small ghost" aria-pressed={reorder} onClick={() => setReorder(!reorder)}>{reorder ? 'Terminer' : 'Réorganiser'}</button>}
           </div>
         </div>
       </div>
@@ -91,18 +102,18 @@ export function Checklist() {
       {filtering && results.length === 0 && <Empty title="Aucune fiche ne correspond">Essaie un autre mot (ex. « Sultan », « Lucia », « fusil ») ou retire un filtre.</Empty>}
 
       {groups.map((g, gi) => {
-        const sorted = sortChrono(full, state, cat.missions.filter((m) => m.group === g.id && match(m)));
+        const sorted = sortChrono(full, state, g.ms.filter(match));
         const doneN = sorted.filter((m) => state.missions[m.id]?.status === 'done').length;
         const showDone = filtering || !!showDoneG[g.id];
         const list = showDone ? sorted : sorted.filter((m) => state.missions[m.id]?.status !== 'done');
         if (filtering && list.length === 0) return null;
-        const closed = !filtering && !!state.collapsed[g.id];
-        const gs = st.byGroup[g.id];
+        const closed = !filtering && (state.collapsed[g.id] ?? (!byCat && gi > 0));
+        const gs = { done: g.ms.filter((m) => state.missions[m.id]?.status === 'done').length, total: g.ms.length };
         return (
           <section key={g.id} className="group gcard" aria-label={g.title}>
-            <img className="gban" src={catImg(g.id)} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <img className="gban" src={g.img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="row">
-              <button className={`ghead${closed ? ' closed' : ''}`} aria-expanded={!closed} onClick={() => update((s) => ({ ...s, collapsed: { ...s.collapsed, [g.id]: !s.collapsed[g.id] } }))}>
+              <button className={`ghead${closed ? ' closed' : ''}`} aria-expanded={!closed} onClick={() => update((s) => ({ ...s, collapsed: { ...s.collapsed, [g.id]: !closed } }))}>
                 <span style={{ flex: 1 }}><b className="gt">{g.title}</b><span className="dim">{g.description}</span></span>
                 <span className="gprog"><span className="num">{gs.done}/{gs.total}</span><span className="gbar"><i style={{ width: `${gs.total ? (gs.done / gs.total) * 100 : 0}%` }} /></span></span>
                 <span className="chev" style={{ width: 20, height: 20 }}><IChev /></span>
@@ -114,6 +125,9 @@ export function Checklist() {
                 </div>
               )}
             </div>
+            {!closed && !reorder && !filtering && g.tips.length > 0 && (
+              <div className="ordertip"><b>Dans quel ordre</b><ol>{g.tips.map((t, k) => <li key={k}>{t}</li>)}</ol></div>
+            )}
             {!closed && !reorder && list.map((m) => {
               const ds = displayStatus(cat, state, m.id);
               const n = checkedCount(cat, state, m.id);

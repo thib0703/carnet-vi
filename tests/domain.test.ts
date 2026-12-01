@@ -404,3 +404,14 @@ describe('ordre d’importance et chronologique', () => {
     expect(loadProgress(kv, full).state.groupOrder[0]).toBe('moses');
   });
 });
+
+import { CONTACTS } from '../src/domain/contacts';
+describe('vue par personnage', () => {
+  test('chaque fiche apparaît exactement une fois dans une section de son chapitre', () => {
+    for (const ch of full.chapters) {
+      const ids = CONTACTS.filter((c) => c.chapter === ch).flatMap((c) => c.missions);
+      const expected = full.missions.filter((m) => m.chapter === ch).map((m) => m.id).sort();
+      expect([...ids].sort()).toEqual(expected);
+    }
+  });
+});

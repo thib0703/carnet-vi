@@ -94,6 +94,18 @@ console.log('\n[Parcours fonctionnel]');
   ok(await page.locator('text=0/24').count() > 0, 'médailles 0/24');
   await page.screenshot({ path: join(shots, 'accueil-375-full.png'), fullPage: true });
 
+  // vue par personnage
+  await page.click('.tabbar button:has-text("Missions")');
+  await page.waitForSelector('.viewsw');
+  ok(await page.locator('section[aria-label="Moses"] .ordertip').count() === 0, 'sections repliées par défaut (sauf la première)');
+  await page.click('section[aria-label="Moses"] .ghead');
+  ok(await page.locator('section[aria-label="Moses"] .ordertip').count() === 1, 'section Moses avec conseils d’ordre');
+  ok(await page.locator('section[aria-label="Dunk"]').count() === 1 && await page.locator('section[aria-label="Kyle"]').count() === 1, 'une section par personnage');
+  await page.screenshot({ path: join(shots, 'missions-contacts-375.png'), fullPage: true });
+  await page.click('.viewsw button:has-text("Par catégorie")');
+  ok(await page.locator('section[aria-label="Histoire"]').count() === 1, 'bascule vers la vue par catégorie');
+  await page.click('.viewsw button:has-text("Par personnage")');
+  await page.goto(base + '#accueil');
   // checklist : recherche FR/EN
   await page.click('.tabbar button:has-text("Missions")');
   await page.fill('#q', 'Sultan');
@@ -126,7 +138,7 @@ console.log('\n[Parcours fonctionnel]');
   await page.waitForSelector('#q');
   await page.locator('.item:has-text("Course matinale") .check').click();
   ok(await page.locator('.item:has-text("Course matinale")').count() === 0, 'la case valide la fiche (elle passe dans les terminées)');
-  await page.locator('section[aria-label="Histoire"] .doneToggle').click();
+  await page.locator('section[aria-label="Jason & Lucia — histoire"] .doneToggle').click();
   ok(await page.locator('.item:has-text("Course matinale") .check[aria-checked=true]').count() === 1, 'terminées visibles sur demande, en fin de liste');
 
   // sous-objectifs dans la fiche
