@@ -6,9 +6,9 @@ import {
   checkAllSubs, displayStatus, setNote, setStatus, togglePin, togglePrep, toggleSub, checkedCount, removeCustom, toggleDone,
 } from '../../domain/progress';
 import { blockers } from '../../domain/stats';
-import { Check, DepthBadge, Dialog, MissionBadges, StatusBadge } from '../components/common';
+import { Check, DepthBadge, Dialog, StatusBadge } from '../components/common';
 import { Schema } from '../components/Schema';
-import { IBack, IPin, INext, IEye, IMapPin, IUser, IBag, ICoin, IAlert, IFlag, IChev } from '../icons';
+import { IBack, IPin, INext, IEye, IMapPin, IUser, IBag, ICoin, IAlert, IFlag, IChev, ICheck } from '../icons';
 
 const SEG: [Status, string][] = [['todo', 'À faire'], ['wait', 'Plus tard'], ['verify', 'À vérifier'], ['done', 'Faite']];
 const REL = { confirmed: 'Confirmé par plusieurs sources', 'single-source': 'Une seule source', conflict: 'Sources en désaccord', unverified: 'Non vérifié' };
@@ -73,29 +73,34 @@ function MissionView({ m }: { m: Mission }) {
   const plans = g.plans ?? [];
   const pl = plans[plan];
   const warn = g.pointOfNoReturn ?? (g.missable === 'yes' ? g.missableNote ?? 'Peut être manquée.' : undefined);
-  const nEquip = (g.equipmentRequired?.length ?? 0) + (g.equipmentRecommended?.length ?? 0) + (g.equipmentOptional?.length ?? 0);
+
+  const [tab, setTab] = useState<'guide' | 'plans' | 'kit'>('guide');
+  useEffect(() => setTab('guide'), [m.id]);
+  const done = p?.status === 'done';
+  const statusTxt = { todo: 'À faire', progress: 'En cours', done: 'Terminée', wait: 'Plus tard', verify: 'À vérifier' }[ds];
 
   return (
-    <div className="screen">
-      <div className="row" style={{ paddingTop: 4 }}>
-        <button className="icon-btn" aria-label="Retour" onClick={() => (history.length > 1 ? history.back() : go('checklist'))}><IBack /></button>
-        <span className="badge" style={{ flex: '0 1 auto', overflow: 'hidden', textOverflow: 'ellipsis' }}>Ch. {m.chapter} · {group.title}</span>
+    <div className="screen mission">
+      <div className="row" style={{ paddingTop: 2 }}>
+        <button className="icon-btn ghostbtn" aria-label="Retour" onClick={() => (history.length > 1 ? history.back() : go('checklist'))}><IBack /></button>
         <span style={{ flex: 1 }} />
-        <button className={`icon-btn${p?.pinned ? ' on' : ''}`} aria-pressed={!!p?.pinned} aria-label={p?.pinned ? 'Désépingler la fiche' : 'Épingler la fiche'} onClick={() => { update((s) => togglePin(s, m.id)); toast(p?.pinned ? 'Retirée de l’accueil' : 'Épinglée sur l’accueil'); }}><IPin /></button>
+        <button className={`icon-btn ghostbtn${p?.pinned ? ' on' : ''}`} aria-pressed={!!p?.pinned} aria-label={p?.pinned ? 'Désépingler la fiche' : 'Épingler la fiche'} onClick={() => { update((s) => togglePin(s, m.id)); toast(p?.pinned ? 'Retirée de l’accueil' : 'Épinglée sur l’accueil'); }}><IPin /></button>
       </div>
 
-      <header className="mhead">
-        <h1>{m.title}</h1>
-        {g.englishTitle && <div className="en">{g.englishTitle}</div>}
-        <div style={{ marginTop: 8 }} className="row wrap"><MissionBadges m={m} cat={full} state={state} /></div>
+      <header className="mhead2">
+        <span className="kicker2">{group.title}</span>
+        <div className="titlerow">
+          <h1>{m.title}</h1>
+          <span className={`spill s-${ds}`}>{statusTxt}</span>
+        </div>
+        {g.englishTitle && !m.title.startsWith(g.englishTitle.split(' (')[0]) && <div className="en">Nom en jeu : {g.englishTitle}</div>}
       </header>
 
-      <div className="seg" role="radiogroup" aria-label="Où j’en suis">
-        {SEG.map(([s, l]) => (
-          <button key={s} role="radio" aria-checked={p?.status === s} className={`${p?.status === s ? 'on' : ''} s-${s}`} onClick={() => setS(s)}>{l}</button>
+      <div className="tabs3" role="tablist" aria-label="Sections">
+        {([['guide', 'Guide'], ['plans', 'Plans'], ['kit', 'Matériel']] as const).map(([k, l]) => (
+          <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
-      {ds === 'progress' && <p className="dim" style={{ marginTop: 6 }}>En cours : {n}/{m.sub.length} étapes cochées.</p>}
 
       {blocks.length > 0 && (
         <div className="infobox" style={{ marginTop: 12 }}>
@@ -103,127 +108,143 @@ function MissionView({ m }: { m: Mission }) {
         </div>
       )}
 
-      {(g.what || g.marker) && (
-        <section className="card whatis" style={{ marginTop: 12 }}>
-          {g.what && <><span className="bl">C’est quoi ?</span><p>{g.what}</p></>}
-          {g.marker && <div className="mapcue"><span>Sur ta carte, cherche</span><b>{g.marker}</b></div>}
-        </section>
-      )}
+      {tab === 'guide' && (
+        <>
+          {(g.what || g.marker) && (
+            <section className="card whatis" style={{ marginTop: 12 }}>
+              {g.what && <><span className="bl">C’est quoi ?</span><p>{g.what}</p></>}
+              {g.marker && <div className="mapcue"><span>Sur ta carte, cherche</span><b>{g.marker}</b></div>}
+            </section>
+          )}
+          <section className="card brieflist" aria-label="En bref" style={{ marginTop: 12 }}>
+            <Brief icon={<IMapPin />} label="Où aller">{g.locationDescription ?? m.where}</Brief>
+            <Brief icon={<IUser />} label="Avec qui">{g.character ?? 'À vérifier'}{g.difficulty && <span className="mute"> · difficulté {g.difficulty.level}/5</span>}</Brief>
+            <Brief icon={<IBag />} label="Il te faut">{req.length ? req.map((r) => r.name + (r.cost ? ` (${r.cost})` : '')).join(' · ') : g.noEquipment ? 'Rien de spécial' : 'À vérifier'}</Brief>
+            <Brief icon={<ICoin />} label="Tu gagnes">{g.rewardDetails?.[0] ?? m.reward}</Brief>
+            {warn && <Brief icon={<IAlert />} label="Ne rate pas" tone="warn">{warn}</Brief>}
+            {g.conditions && <Brief icon={<IFlag />} label="Condition">{g.conditions}</Brief>}
+          </section>
+          {g.depth === 'base' && <div className="warnbox" style={{ marginTop: 10 }}>Pas encore de guide vérifié : seules les infos de ton carnet sont affichées.</div>}
 
-      <section className="card brieflist" aria-label="En bref" style={{ marginTop: 12 }}>
-        <Brief icon={<IMapPin />} label="Où aller">{g.locationDescription ?? m.where}</Brief>
-        <Brief icon={<IUser />} label="Avec qui">{g.character ?? 'À vérifier'}{g.difficulty && <span className="mute"> · difficulté {g.difficulty.level}/5</span>}</Brief>
-        <Brief icon={<IBag />} label="Il te faut">
-          {req.length ? req.map((r) => r.name + (r.cost ? ` (${r.cost})` : '')).join(' · ') : g.noEquipment ? 'Rien de spécial' : 'À vérifier'}
-        </Brief>
-        <Brief icon={<ICoin />} label="Tu gagnes">{g.rewardDetails?.[0] ?? m.reward}</Brief>
-        {warn && <Brief icon={<IAlert />} label="Ne rate pas" tone="warn">{warn}</Brief>}
-        {g.conditions && <Brief icon={<IFlag />} label="Condition">{g.conditions}</Brief>}
-      </section>
-
-      {g.depth === 'base' && <div className="warnbox" style={{ marginTop: 10 }}>Pas encore de guide vérifié pour cette fiche : seules les infos de ton carnet sont affichées.</div>}
-
-      {m.sub.length > 0 && (
-        <section className="card" style={{ marginTop: 12 }} aria-label="Étapes à cocher">
-          <div className="row spread">
-            <b>{m.medal ? 'Médailles d’or' : 'À cocher'} <span className="num mute">{n}/{m.sub.length}</span></b>
-            <button className="btn small" onClick={() => update((s, c) => checkAllSubs(c, s, m.id, n < m.sub.length))}>{n < m.sub.length ? 'Tout cocher' : 'Tout décocher'}</button>
-          </div>
-          {m.sub.map((s) => {
-            const on = !!p?.subs[s.id];
-            return (
-              <div className="subrow" key={s.id}>
-                <Check on={on} round label={s.label} onClick={() => update((st, c) => toggleSub(c, st, m.id, s.id))} />
-                <label onClick={() => update((st, c) => toggleSub(c, st, m.id, s.id))}>{s.label}</label>
+          {m.sub.length > 0 && (
+            <section className="card" style={{ marginTop: 12 }} aria-label="Étapes à cocher">
+              <div className="row spread">
+                <b>{m.medal ? 'Médailles d’or' : 'À cocher'} <span className="num mute">{n}/{m.sub.length}</span></b>
+                <button className="btn small" onClick={() => update((s, c) => checkAllSubs(c, s, m.id, n < m.sub.length))}>{n < m.sub.length ? 'Tout cocher' : 'Tout décocher'}</button>
               </div>
-            );
-          })}
-        </section>
+              {m.sub.map((s) => {
+                const on = !!p?.subs[s.id];
+                return (
+                  <div className="subrow" key={s.id}>
+                    <Check on={on} round label={s.label} onClick={() => update((st, c) => toggleSub(c, st, m.id, s.id))} />
+                    <label onClick={() => update((st, c) => toggleSub(c, st, m.id, s.id))}>{s.label}</label>
+                  </div>
+                );
+              })}
+            </section>
+          )}
+
+          {plans[0] && (
+            <>
+              <h2 className="sec">En résumé</h2>
+              <div className="card"><ol className="steps">{plans[0].steps.slice(0, 6).map((x, k) => <li key={k}>{x}</li>)}</ol>
+                {plans.length > 1 && <button className="btn small ghost" onClick={() => setTab('plans')}>Voir les autres plans et le schéma</button>}</div>
+            </>
+          )}
+          {!plans.length && <><h2 className="sec">Étapes</h2><div className="card"><ol className="steps">{m.steps.map((x, j) => <li key={j}>{x}</li>)}</ol></div></>}
+
+          {g.choices?.length ? (
+            <>
+              <h2 className="sec">Tes choix</h2>
+              {g.choices.map((c, k) => {
+                const reveal = !noSpoil || shownChoice[k];
+                return (
+                  <div className="card choicecard" key={k}>
+                    <b>{c.moment}</b>
+                    {c.recommendation && <p className="reco"><span>Pour ne rien rater</span>{c.recommendation}</p>}
+                    {reveal ? (
+                      <ul className="clean">{c.options.map((o, j) => <li key={j}><span className={o.best ? 'best' : ''}>{o.label}{o.best ? ' ★' : ''}</span> — <span className="mute">{o.outcome}</span></li>)}</ul>
+                    ) : (
+                      <button className="btn small" onClick={() => setShownChoice({ ...shownChoice, [k]: true })}><IEye /> Voir les conséquences</button>
+                    )}
+                  </div>
+                );
+              })}
+            </>
+          ) : null}
+
+          {g.spoilerSolutions?.length ? (
+            <>
+              <h2 className="sec">Codes et solutions</h2>
+              {g.spoilerSolutions.map((sp, k) => {
+                const reveal = state.settings.spoilers || shownCode[k];
+                return (
+                  <div key={k} className="card spoiler">
+                    <b>{sp.label}</b>
+                    {reveal ? <><div className="secret">{sp.value}</div>{sp.note && <p className="dim" style={{ width: '100%' }}>{sp.note}</p>}</> : <button className="btn small" onClick={() => setShownCode({ ...shownCode, [k]: true })}><IEye /> Afficher la solution</button>}
+                  </div>
+                );
+              })}
+            </>
+          ) : null}
+
+          {g.commonMistakes?.length ? <><h2 className="sec">Pièges à éviter</h2><div className="card"><ul className="clean">{g.commonMistakes.map((x, k) => <li key={k}>{x}</li>)}</ul></div></> : null}
+
+          <h2 className="sec">C’est fini quand…</h2>
+          <div className="card">{g.completionCriteria?.length ? <ul className="clean">{g.completionCriteria.map((x, k) => <li key={k}>{x}</li>)}</ul> : <p className="dim">Message de fin non publié : à vérifier en jeu.</p>}</div>
+
+          <div style={{ marginTop: 16 }}>
+            <Fold title="Récompenses et déblocages"><RewardTab m={m} /></Fold>
+            <Fold title="Infos détaillées"><InfoTab m={m} /></Fold>
+            <Fold title="Sources et fiabilité"><SourcesTab m={m} /></Fold>
+          </div>
+
+          <h2 className="sec">Mes notes</h2>
+          <NoteBox id={m.id} initial={p?.note ?? ''} />
+          <div className="seg" role="radiogroup" aria-label="Autre statut" style={{ marginTop: 14 }}>
+            {SEG.map(([st2, l]) => (
+              <button key={st2} role="radio" aria-checked={p?.status === st2} className={`${p?.status === st2 ? 'on' : ''} s-${st2}`} onClick={() => setS(st2)}>{l}</button>
+            ))}
+          </div>
+        </>
       )}
 
-      <h2>Comment faire</h2>
-      {plans.length === 0 ? (
-        <div className="card"><ol className="steps">{m.steps.map((s, j) => <li key={j}>{s}</li>)}</ol></div>
-      ) : (
-        <div className="card">
-          {plans.length > 1 && (
-            <div className="plans-sw" role="tablist" aria-label="Approches" style={{ gridTemplateColumns: `repeat(${plans.length}, minmax(0,1fr))` }}>
+      {tab === 'plans' && (
+        <div style={{ marginTop: 12 }}>
+          {plans.length > 0 && (
+            <div className="planpills" role="tablist" aria-label="Approches">
               {plans.map((x, k) => (
                 <button key={x.id + k} role="tab" aria-selected={k === plan} className={k === plan ? 'on' : ''} onClick={() => setPlan(k)}>
-                  <b>{x.id === 'A' ? 'Conseillé' : x.id === 'B' ? 'Autre façon' : 'Si ça rate'}</b>Plan {x.id}
+                  {x.id} · {x.id === 'A' ? 'Recommandé' : x.id === 'B' ? 'Alternative' : 'Secours'}
                 </button>
               ))}
             </div>
           )}
-          {pl && (
-            <div style={{ marginTop: plans.length > 1 ? 12 : 0 }}>
+          {g.mapPoints?.length ? <div style={{ marginTop: 10 }}><Schema points={g.mapPoints} note={g.mapNote} title={m.title} /></div> : <p className="dim" style={{ marginTop: 10 }}>Pas de schéma fiable pour cette mission : repère à confirmer. {g.locationDescription ?? m.where}</p>}
+          {pl ? (
+            <div className="card" style={{ marginTop: 12 }}>
               <h3 style={{ marginTop: 0 }}>{pl.title}</h3>
               {pl.conditions && <p className="mute">Quand : {pl.conditions}</p>}
-              <ol className="steps">{pl.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>
+              <ol className="steps">{pl.steps.map((x, k) => <li key={k}>{x}</li>)}</ol>
               {pl.advantages?.length ? <p className="pros" style={{ fontSize: 14 }}>+ {pl.advantages.join(' · ')}</p> : null}
               {pl.risks?.length ? <p className="cons" style={{ fontSize: 14 }}>− {pl.risks.join(' · ')}</p> : null}
             </div>
-          )}
+          ) : <div className="card" style={{ marginTop: 12 }}><ol className="steps">{m.steps.map((x, j) => <li key={j}>{x}</li>)}</ol></div>}
+          {plans.length === 1 && <p className="dim">Une seule approche connue : aucune alternative inventée.</p>}
         </div>
       )}
 
-      {g.choices?.length ? (
-        <>
-          <h2>Tes choix</h2>
-          {g.choices.map((c, k) => {
-            const reveal = !noSpoil || shownChoice[k];
-            return (
-              <div className="card choicecard" key={k}>
-                <b>{c.moment}</b>
-                {c.recommendation && <p className="reco"><span>Pour ne rien rater</span>{c.recommendation}</p>}
-                {reveal ? (
-                  <ul className="clean">{c.options.map((o, j) => <li key={j}><span className={o.best ? 'best' : ''}>{o.label}{o.best ? ' ★' : ''}</span> — <span className="mute">{o.outcome}</span></li>)}</ul>
-                ) : (
-                  <button className="btn small" onClick={() => setShownChoice({ ...shownChoice, [k]: true })}><IEye /> Voir les conséquences</button>
-                )}
-              </div>
-            );
-          })}
-        </>
-      ) : null}
-
-      {g.spoilerSolutions?.length ? (
-        <>
-          <h2>Codes et solutions</h2>
-          {g.spoilerSolutions.map((sp, k) => {
-            const reveal = state.settings.spoilers || shownCode[k];
-            return (
-              <div key={k} className="card spoiler">
-                <b>{sp.label}</b>
-                {reveal ? <><div className="secret">{sp.value}</div>{sp.note && <p className="dim" style={{ width: '100%' }}>{sp.note}</p>}</> : <button className="btn small" onClick={() => setShownCode({ ...shownCode, [k]: true })}><IEye /> Afficher la solution</button>}
-              </div>
-            );
-          })}
-        </>
-      ) : null}
-
-      {g.mapPoints?.length ? (<><h2>Repérage</h2><Schema points={g.mapPoints} note={g.mapNote} title={m.title} /></>) : null}
-
-      {g.commonMistakes?.length ? (
-        <><h2>Pièges à éviter</h2><div className="card"><ul className="clean">{g.commonMistakes.map((x, k) => <li key={k}>{x}</li>)}</ul></div></>
-      ) : null}
-
-      <h2>C’est fini quand…</h2>
-      <div className="card">{g.completionCriteria?.length ? <ul className="clean">{g.completionCriteria.map((x, k) => <li key={k}>{x}</li>)}</ul> : <p className="dim">Message de fin non publié : à vérifier en jeu.</p>}</div>
-
-      <div style={{ marginTop: 18 }}>
-        <Fold title="Préparer le matériel" count={nEquip}><PrepTab m={m} /></Fold>
-        <Fold title="Récompenses et déblocages"><RewardTab m={m} /></Fold>
-        <Fold title="Infos détaillées"><InfoTab m={m} /></Fold>
-        <Fold title="Sources et fiabilité"><SourcesTab m={m} /></Fold>
-      </div>
-
-      <h2>Mes notes</h2>
-      <NoteBox id={m.id} initial={p?.note ?? ''} />
+      {tab === 'kit' && <div className="card" style={{ marginTop: 12 }}><PrepTab m={m} /></div>}
 
       <div className="navpn">
         <button className="btn" disabled={!prev} onClick={() => prev && openMission(prev.id)}><IBack /><span>{prev?.title ?? '—'}</span></button>
         <button className="btn" disabled={!next} onClick={() => next && openMission(next.id)} style={{ justifyContent: 'flex-end' }}><span>{next?.title ?? '—'}</span><INext /></button>
+      </div>
+
+      <div className="donebar">
+        <button className={`btn block ${done ? '' : 'pink'}`} onClick={() => setS(done ? 'todo' : 'done')}>
+          {done ? 'Terminée — annuler' : <><ICheck /> Marquer terminée</>}
+        </button>
       </div>
 
       <Dialog open={confirm} title={`Valider « ${m.title} » ?`} onClose={() => setConfirm(false)}>

@@ -7,14 +7,13 @@ import { MissionScreen } from './screens/Mission';
 import { Prep } from './screens/Prep';
 import { Plans } from './screens/Plans';
 import { Bilan } from './screens/Bilan';
-import { IHome, IList, IBag, IMap, IChart } from './icons';
+import { IHome, IList, IBag, IMapPin, IGear } from './icons';
 
 const TABS = [
-  { key: 'accueil', label: 'Maintenant', Icon: IHome },
+  { key: 'accueil', label: 'Accueil', Icon: IHome },
   { key: 'checklist', label: 'Missions', Icon: IList },
-  { key: 'preparer', label: 'Matériel', Icon: IBag },
-  { key: 'plans', label: 'Plans', Icon: IMap },
-  { key: 'bilan', label: 'Sauvegarde', Icon: IChart },
+  { key: 'plans', label: 'Carte', Icon: IMapPin },
+  { key: 'preparer', label: 'Inventaire', Icon: IBag },
 ] as const;
 
 function Shell() {
@@ -27,12 +26,17 @@ function Shell() {
     return () => window.removeEventListener('hashchange', on);
   }, [cat, state]);
   useEffect(() => { if (route.name !== 'fiche') window.scrollTo(0, 0); }, [route.name]);
-  const active = route.name === 'fiche' ? 'checklist' : route.name;
+  const active = route.name === 'fiche' ? 'checklist' : route.name === 'bilan' ? '' : route.name;
 
   return (
     <div className="app">
       {saveError && <div className="warnbox banner" role="alert">{saveError}</div>}
       {warn && <div className="infobox banner" role="status">{warn} <button className="btn small ghost" onClick={() => setWarn(undefined)}>OK</button></div>}
+      <header className="brandbar">
+        <span className="brand-side" />
+        <button className="brand" onClick={() => go('accueil')} aria-label="Carnet VI, accueil">CARNET<span> VI</span></button>
+        <button className={`icon-btn brand-side${route.name === 'bilan' ? ' on' : ''}`} aria-label="Sauvegarde et réglages" onClick={() => go('bilan')}><IGear /></button>
+      </header>
       <main>
         {route.name === 'accueil' && <Home />}
         {route.name === 'checklist' && <Checklist />}

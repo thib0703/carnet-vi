@@ -2,16 +2,16 @@ import { useMemo, useState } from 'react';
 import { useStore, openMission } from '../store';
 import type { Mission } from '../../domain/types';
 import { fold, searchText } from '../../domain/catalog';
-import { displayStatus, toggleDone, toggleSub, checkedCount } from '../../domain/progress';
+import { displayStatus, toggleDone, toggleSub, checkedCount, STATUS_LABEL } from '../../domain/progress';
 import { computeStats } from '../../domain/stats';
-import { Check, Empty, MissionBadges, Dialog } from '../components/common';
+import { Check, Empty, Dialog } from '../components/common';
 import { IChev, IUp, IDown, ISearch } from '../icons';
 import { ChapterSwitch } from './Home';
 
 type StatusF = 'todo' | 'done' | 'wait' | 'verify';
 type AttrF = 'prio' | 'urgent' | 'missable' | 'unique' | 'optional';
-const STATUS_F: [StatusF, string][] = [['todo', 'À faire'], ['done', 'Terminée'], ['wait', 'En attente'], ['verify', 'À vérifier']];
-const ATTR_F: [AttrF, string][] = [['prio', 'Prioritaire'], ['urgent', 'Urgent'], ['missable', 'Missable'], ['unique', 'Récompenses uniques'], ['optional', 'Facultatif']];
+const STATUS_F: [StatusF, string][] = [['todo', 'À faire'], ['done', 'Terminées'], ['wait', 'En attente'], ['verify', 'À vérifier']];
+const ATTR_F: [AttrF, string][] = [['prio', 'Prioritaires'], ['missable', 'À ne pas rater'], ['unique', 'Récompenses uniques'], ['urgent', 'Urgent'], ['optional', 'Facultatif']];
 
 export function Checklist() {
   const { cat, state, update } = useStore();
@@ -63,18 +63,19 @@ export function Checklist() {
 
   return (
     <div className="screen">
-      <div className="top"><h1>Missions</h1><span className="dim num">{st.priorityDone}/{st.priority} utiles</span></div>
-      <ChapterSwitch />
-      <div className="legend-row" aria-label="Légende"><span className="badge">Rond à gauche = c’est fait</span><span className="badge">Touche le nom = le guide</span><span className="badge b-miss">Manquable</span><span className="badge b-unique">Unique</span><span className="badge b-urgent">Urgent</span></div>
+      <div className="top"><h1 className="ptitle">Missions</h1></div>
+      <ChapterSwitch compact />
       <div className="search">
         <label className="sr" htmlFor="q">Rechercher</label>
         <div style={{ position: 'relative' }}>
-          <input id="q" className="field" type="search" placeholder="Nom FR/EN, personnage, véhicule, récompense…" value={q} onChange={(e) => setQ(e.target.value)} style={{ paddingLeft: 40 }} autoComplete="off" />
+          <input id="q" className="field" type="search" placeholder="Rechercher…" value={q} onChange={(e) => setQ(e.target.value)} style={{ paddingLeft: 40 }} autoComplete="off" />
           <span style={{ position: 'absolute', left: 12, top: 12, width: 20, height: 20, color: 'var(--dim)' }}><ISearch /></span>
         </div>
         <div className="chips" role="group" aria-label="Filtres de statut">
-          {STATUS_F.map(([k, l]) => <button key={k} className={`chip${sf.includes(k) ? ' on' : ''}`} aria-pressed={sf.includes(k)} onClick={() => setSf(toggleArr(sf, k))}>{l}</button>)}
-          {ATTR_F.map(([k, l]) => <button key={k} className={`chip${af.includes(k) ? ' on' : ''}`} aria-pressed={af.includes(k)} onClick={() => setAf(toggleArr(af, k))}>{l}</button>)}
+          {STATUS_F.slice(0, 2).map(([k, l]) => <button key={k} className={`chip${sf.includes(k) ? ' on' : ''}`} aria-pressed={sf.includes(k)} onClick={() => setSf(toggleArr(sf, k))}>{l}</button>)}
+          {ATTR_F.slice(0, 2).map(([k, l]) => <button key={k} className={`chip${af.includes(k) ? ' on' : ''}`} aria-pressed={af.includes(k)} onClick={() => setAf(toggleArr(af, k))}>{l}</button>)}
+          {STATUS_F.slice(2).map(([k, l]) => <button key={k} className={`chip${sf.includes(k) ? ' on' : ''}`} aria-pressed={sf.includes(k)} onClick={() => setSf(toggleArr(sf, k))}>{l}</button>)}
+          {ATTR_F.slice(2).map(([k, l]) => <button key={k} className={`chip${af.includes(k) ? ' on' : ''}`} aria-pressed={af.includes(k)} onClick={() => setAf(toggleArr(af, k))}>{l}</button>)}
         </div>
         <div className="row spread" style={{ marginTop: 6 }}>
           <span className="dim" aria-live="polite">{filtering ? `${results.length} résultat(s)` : `${cat.missions.length} fiches · ${cat.groups.length} catégories`}</span>
@@ -93,12 +94,11 @@ export function Checklist() {
         const closed = !filtering && !!state.collapsed[g.id];
         const gs = st.byGroup[g.id];
         return (
-          <section key={g.id} className="group" aria-label={g.title}>
+          <section key={g.id} className="group gcard" aria-label={g.title}>
             <div className="row">
               <button className={`ghead${closed ? ' closed' : ''}`} aria-expanded={!closed} onClick={() => update((s) => ({ ...s, collapsed: { ...s.collapsed, [g.id]: !s.collapsed[g.id] } }))}>
-                <span className="ic" aria-hidden="true">{g.icon}</span>
-                <span style={{ flex: 1 }}><b style={{ display: 'block' }}>{g.title}</b><span className="dim">{g.description}</span></span>
-                <span className="num mute">{gs.done}/{gs.total}</span>
+                <span style={{ flex: 1 }}><b className="gt">{g.title}</b><span className="dim">{g.description}</span></span>
+                <span className="gprog"><span className="num">{gs.done}/{gs.total}</span><span className="gbar"><i style={{ width: `${gs.total ? (gs.done / gs.total) * 100 : 0}%` }} /></span></span>
                 <span className="chev" style={{ width: 20, height: 20 }}><IChev /></span>
               </button>
               {reorder && (
@@ -114,12 +114,13 @@ export function Checklist() {
               return (
                 <div key={m.id}>
                   <div className={`item${ds === 'done' ? ' done' : ''}`}>
-                    <Check on={ds === 'done'} partial={n > 0} label={`Valider : ${m.title}`} onClick={() => onMain(m)} />
+                    <Check round on={ds === 'done'} partial={n > 0} label={`Valider : ${m.title}`} onClick={() => onMain(m)} />
                     <button className="name" onClick={() => openMission(m.id)} aria-label={`Ouvrir le guide : ${m.title}`}>
                       <b>{m.title}</b>
+                      <span className={`stxt s-${ds}`}>{STATUS_LABEL[ds]}{m.sub.length ? ` · ${n}/${m.sub.length}` : ''}</span>
                       {m.guide.what && <span className="what">{m.guide.what}</span>}
                       {!m.guide.what && m.guide.englishTitle && !m.title.startsWith(m.guide.englishTitle.split(' (')[0]) && <span className="what">En jeu : {m.guide.englishTitle}</span>}
-                      <MissionBadges m={m} cat={cat} state={state} compact />
+                      <span className="meta">{m.guide.missable === 'yes' && <span className="badge b-miss">À ne pas rater</span>}{m.guide.uniqueReward && <span className="badge b-unique">Unique</span>}</span>
                     </button>
                     {m.sub.length > 0 && (
                       <button className="icon-btn" style={{ border: 0, background: 'none' }} aria-expanded={!!open[m.id]} aria-label={`Sous-objectifs de ${m.title}`} onClick={() => setOpen({ ...open, [m.id]: !open[m.id] })}>

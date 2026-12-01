@@ -1,20 +1,32 @@
+import type { ReactNode } from 'react';
 import { useStore, openMission, go } from '../store';
+import { SkylineArt, MotelArt, CityArt } from '../components/Art';
 import { computeStats, nextStory, rankNext, MOSES_VEHICLES, CHECK_IDS, CHAPTER_ENDS, STORY_GROUPS, isDone, blockers } from '../../domain/stats';
 import { displayStatus, toggleDone } from '../../domain/progress';
-import { Bar, Check } from '../components/common';
-import { IPlay, INext } from '../icons';
+import { Check } from '../components/common';
+import { IPlay, INext, ICar, ITarget, ICoin, IAlert } from '../icons';
 
-export function ChapterSwitch() {
+export function ChapterSwitch({ compact }: { compact?: boolean }) {
   const { full, state, setChapter } = useStore();
   const names: Record<number, string> = { 2: 'Port Gellhorn', 3: 'Vice City' };
   return (
-    <div className="chapters" role="tablist" aria-label="Chapitre">
+    <div className={`chapters${compact ? ' compact' : ''}`} role="tablist" aria-label="Chapitre">
       {full.chapters.map((c) => (
         <button key={c} role="tab" aria-selected={state.settings.chapter === c} className={state.settings.chapter === c ? 'on' : ''} onClick={() => setChapter(c)}>
           Chapitre {c}<small>{names[c] ?? ''}</small>
         </button>
       ))}
     </div>
+  );
+}
+
+function Tile({ icon, label, value, onClick }: { icon: ReactNode; label: string; value: string; onClick: () => void }) {
+  return (
+    <button className="tile" onClick={onClick}>
+      <span className="ti" aria-hidden="true">{icon}</span>
+      <span className="tt"><span>{label}</span><b className="num">{value}</b></span>
+      <INext />
+    </button>
   );
 }
 
@@ -26,65 +38,92 @@ export function Home() {
   const money = rankNext(cat, state).map((r) => r.mission).filter((m) => !STORY_GROUPS.includes(m.group) && m.guide.missable !== 'yes' && m.priority !== 'optional').slice(0, 3);
   const last = state.lastViewed && (full.byId[state.lastViewed] || state.custom.find((c) => c.id === state.lastViewed));
   const pinned = cat.missions.filter((m) => state.missions[m.id]?.pinned);
-  const medalMissions = cat.missions.filter((m) => m.medal);
-  const hasMoses = cat.missions.some((m) => MOSES_VEHICLES.includes(m.id));
   const finish = (id: string, title: string) => { update((s, c) => toggleDone(c, s, id)); toast(`« ${title} » validée`); };
+  const ya = full.byId['c3-yasmani'];
+  const yaDone = ya ? ya.sub.filter((x) => state.missions['c3-yasmani']?.subs[x.id]).length : 0;
+  const pct = st.priority ? Math.round((st.priorityDone / st.priority) * 100) : 0;
+  const R = 50, C = 2 * Math.PI * R;
 
   return (
     <div className="screen">
-      <div className="top"><h1>Maintenant</h1></div>
-      <ChapterSwitch />
+      <section className="hero2">
+        <SkylineArt />
+        <div className="hero2-txt">
+          <span className="kicker2">Chapitre {cat.chapter}</span>
+          <h1>{story ? 'Prêt pour la suite ?' : 'Chapitre terminé'}</h1>
+        </div>
+      </section>
+      <ChapterSwitch compact />
+
+      <section className="statrow">
+        <div className="bigring" role="img" aria-label={`${st.priorityDone} objectifs prioritaires sur ${st.priority}`}>
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r={R} stroke="#2a2638" strokeWidth="10" fill="none" />
+            <circle cx="60" cy="60" r={R} stroke="#ff4d6d" strokeWidth="10" fill="none" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - pct / 100)} transform="rotate(-90 60 60)" /></svg>
+          <div><b className="num">{st.priorityDone}/{st.priority}</b><span>Objectifs prioritaires</span></div>
+        </div>
+        <div className="tiles">
+          {cat.chapter === 2 ? (
+            <>
+              <Tile icon={<ICar />} label="Moses" value={`${st.moses.done}/6`} onClick={() => openMission('56')} />
+              <Tile icon={<ITarget />} label="Stand de tir" value={`${st.medals.done}/24`} onClick={() => openMission('range-access')} />
+            </>
+          ) : (
+            <>
+              <Tile icon={<ICoin />} label="Bijouteries" value={`${yaDone}/4`} onClick={() => openMission('c3-yasmani')} />
+              <Tile icon={<IAlert />} label="À ne pas rater" value={`${dontMiss.length}`} onClick={() => go('plans')} />
+            </>
+          )}
+        </div>
+      </section>
 
       {!state.settings.onboarded && (
-        <section className="card onboard" aria-label="Mode d’emploi">
+        <section className="card onboard" aria-label="Mode d’emploi" style={{ marginTop: 12 }}>
           <b>L’app en 3 gestes</b>
           <ol>
-            <li>En haut : <b>ta prochaine mission d’histoire</b>, ce que c’est et le nom à chercher sur ta carte.</li>
-            <li>Quand tu l’as finie dans le jeu : <b>« Je l’ai finie »</b>.</li>
-            <li>Juste en dessous : ce qu’il vaut mieux faire <b>avant</b> pour ne rien rater.</li>
+            <li><b>Prochaine mission</b> : ce que c’est et le nom à chercher sur ta carte.</li>
+            <li>Finie dans le jeu ? Appuie sur <b>« Je l’ai finie »</b>.</li>
+            <li><b>À ne pas rater</b> : à faire avant d’avancer l’histoire.</li>
           </ol>
           <button className="btn small" onClick={() => update((s) => ({ ...s, settings: { ...s.settings, onboarded: true } }))}>Compris</button>
         </section>
       )}
 
       {story ? (
-        <section className="card now" style={{ marginTop: 10 }}>
-          <div className="tag">TA PROCHAINE MISSION</div>
-          <h3>{story.guide.englishTitle ?? story.title}</h3>
-          {story.guide.what && <p style={{ margin: '0 0 8px' }}>{story.guide.what}</p>}
-          <div className="mapcue">
-            <span>Sur ta carte, cherche</span>
-            <b>{story.guide.marker ?? story.guide.englishTitle ?? story.title}</b>
-            {story.guide.character && <em>Joue avec : {story.guide.character}</em>}
-          </div>
-          <div className="grid2" style={{ marginTop: 10 }}>
-            <button className="btn" onClick={() => openMission(story.id)}>Comment faire</button>
-            <button className="btn primary" onClick={() => finish(story.id, story.guide.englishTitle ?? story.title)}>Je l’ai finie</button>
+        <section className="nextcard">
+          <div className="nextart">{cat.chapter === 2 ? <MotelArt /> : <CityArt />}</div>
+          <div className="nextbody">
+            <span className="kicker2">Prochaine mission</span>
+            <h3>{story.title}</h3>
+            {story.guide.englishTitle && story.guide.englishTitle !== story.title && <div className="en">{story.guide.englishTitle}</div>}
+            {story.guide.what && <p>{story.guide.what}</p>}
+            <div className="mapcue"><span>Sur ta carte, cherche</span><b>{story.guide.marker ?? story.guide.englishTitle ?? story.title}</b>{story.guide.character && <em>Joue avec : {story.guide.character}</em>}</div>
+            <div className="grid2" style={{ marginTop: 10 }}>
+              <button className="btn pink" onClick={() => openMission(story.id)}>Ouvrir le guide <INext /></button>
+              <button className="btn" onClick={() => finish(story.id, story.title)}>Je l’ai finie</button>
+            </div>
           </div>
         </section>
-      ) : (
-        <section className="card now" style={{ marginTop: 10 }}><div className="tag">HISTOIRE</div><h3>Chapitre {cat.chapter} terminé</h3><p className="mute">Passe au chapitre suivant en haut.</p></section>
-      )}
+      ) : null}
 
       {dontMiss.length > 0 && (
-        <>
-          <h2>Avant de continuer l’histoire</h2>
-          <p className="dim" style={{ marginTop: -4 }}>Ces choses disparaissent si tu avances trop. Coche quand c’est fait.</p>
-          <section className="card" aria-label="À ne pas rater">
-            {dontMiss.slice(0, 8).map((m) => (
+        <section className="amber" aria-label="À ne pas rater">
+          <div className="amberh"><span className="ai"><IAlert /></span><div><b>À ne pas rater</b><span>Disparaît si tu avances trop dans l’histoire.</span></div></div>
+          {dontMiss.slice(0, 8).map((m) => {
+            const bl = blockers(full, state, m);
+            return (
               <div className="quick" key={m.id}>
                 <Check on={false} partial={displayStatus(full, state, m.id) === 'progress'} label={`Fait : ${m.title}`} onClick={() => finish(m.id, m.title)} />
-                <button className="name" onClick={() => openMission(m.id)}>{m.title}<small>{blockers(full, state, m).length ? `Après : ${blockers(full, state, m).map((b) => b.guide.englishTitle ?? b.title).join(', ')}` : m.guide.what ?? m.reward}</small></button>
+                <button className="name" onClick={() => openMission(m.id)}>{m.title}<small>{bl.length ? `Après : ${bl.map((b) => b.guide.englishTitle ?? b.title).join(', ')}` : m.guide.what ?? m.reward}</small></button>
                 <INext />
               </div>
-            ))}
-          </section>
-        </>
+            );
+          })}
+        </section>
       )}
 
       {money.length > 0 && (
         <>
-          <h2>Pour gagner de l’argent</h2>
+          <h2 className="sec">Pour gagner de l’argent</h2>
           <section className="card">
             {money.map((m) => (
               <div className="quick" key={m.id}>
@@ -97,23 +136,13 @@ export function Home() {
         </>
       )}
 
-      {last && (
-        <button className="btn block" style={{ marginTop: 14 }} onClick={() => openMission(last.id)}>
-          <IPlay /> Revoir : {last.title}
-        </button>
-      )}
+      {last && <button className="btn block" style={{ marginTop: 14 }} onClick={() => openMission(last.id)}><IPlay /> Revoir : {last.title}</button>}
 
-      <h2>Où j’en suis</h2>
-      <section className="card stack">
-        <div className="mini-ring"><b className="num" style={{ fontSize: 26 }}>{st.priorityPct.toLocaleString('fr-FR')} %</b><Bar value={st.priorityDone} total={st.priority} label="Missions utiles faites" /></div>
-        <p className="dim">{st.priorityDone} missions utiles faites sur {st.priority} au chapitre {cat.chapter} (loisirs non comptés). Ce n’est pas le 100 % du jeu.</p>
-      </section>
-
-      {(hasMoses || medalMissions.length > 0 || pinned.length > 0) && (
-        <details className="fold" style={{ marginTop: 10 }}>
-          <summary className="foldh">Mes détails (Moses, tir, épinglées)</summary>
+      {(cat.chapter === 2 || pinned.length > 0) && (
+        <details className="fold" style={{ marginTop: 12 }}>
+          <summary className="foldh">Détails (Moses, tir, épinglées)</summary>
           <div className="foldb">
-            {hasMoses && (
+            {cat.chapter === 2 && (
               <>
                 <h3>Véhicules de Moses <span className="mute num">{st.moses.done}/6</span></h3>
                 <div className="vehicles">
@@ -128,14 +157,10 @@ export function Home() {
                     );
                   })}
                 </div>
-              </>
-            )}
-            {medalMissions.length > 0 && (
-              <>
                 <h3>Médailles d’or Rodgers Ranch <span className="mute num">{st.medals.done}/24</span></h3>
                 <div className="medals">
                   <span />{['Déb.', 'Inter.', 'Avancé', 'Maître'].map((l) => <span key={l} className="dim" style={{ textAlign: 'center' }}>{l}</span>)}
-                  {medalMissions.map((m) => <MedalRow key={m.id} id={m.id} />)}
+                  {cat.missions.filter((m) => m.medal).map((m) => <MedalRow key={m.id} id={m.id} />)}
                 </div>
               </>
             )}
@@ -148,6 +173,7 @@ export function Home() {
           </div>
         </details>
       )}
+      <p className="dim" style={{ marginTop: 12 }}>{st.priorityPct.toLocaleString('fr-FR')} % des missions utiles du chapitre {cat.chapter} (loisirs non comptés). Ce n’est pas le 100 % officiel du jeu.</p>
     </div>
   );
 }

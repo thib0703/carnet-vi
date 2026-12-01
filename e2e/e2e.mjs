@@ -60,8 +60,8 @@ for (const s of sizes) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base);
-  await page.waitForSelector('.now');
-  for (const [hash, marker] of [['fiche-c3-yasmani', 'Yasmani’s Jewelry Jobs'], ['accueil', 'Maintenant'], ['checklist', 'Missions'], ['preparer', 'Préparer'], ['plans', 'Plans'], ['bilan', 'Bilan'], ['fiche-kingpin', 'Hit Kingpin Bowling'], ['fiche-28', 'Collect Chemicals for Kyle'], ['fiche-range-saloon', 'Saloon']]) {
+  await page.waitForSelector('.nextcard');
+  for (const [hash, marker] of [['fiche-c3-yasmani', 'Yasmani’s Jewelry Jobs'], ['accueil', 'Prêt pour la suite'], ['checklist', 'Missions'], ['preparer', 'Préparer'], ['plans', 'Plans'], ['bilan', 'Bilan'], ['fiche-kingpin', 'Hit Kingpin Bowling'], ['fiche-28', 'Collect Chemicals for Kyle'], ['fiche-range-saloon', 'Saloon']]) {
     await page.goto(base + '#' + hash);
     await page.waitForSelector(`text=${marker}`);
     ok(await overflow(page) <= 0, `#${hash} sans débordement horizontal`);
@@ -69,10 +69,10 @@ for (const s of sizes) {
   }
   // onglets de fiche
   await page.goto(base + '#fiche-kingpin');
-  for (const t of ['Préparer le matériel', 'Récompenses et déblocages', 'Infos détaillées', 'Sources et fiabilité']) {
-    await page.click(`.foldh:has-text("${t}")`);
+  for (const t of ['Récompenses et déblocages', 'Infos détaillées', 'Sources et fiabilité', 'TAB:Plans', 'TAB:Matériel']) {
+    if (t.startsWith('TAB:')) await page.click(`.tabs3 button:has-text("${t.slice(4)}")`); else await page.click(`.foldh:has-text("${t}")`);
     ok(await overflow(page) <= 0, `fiche kingpin section ${t} sans débordement`);
-    if (s.vp.width === 375) await page.screenshot({ path: join(shots, `kingpin-${t.split(' ')[0]}-375.png`), fullPage: true });
+    if (s.vp.width === 375) await page.screenshot({ path: join(shots, `kingpin-${t.replace(/[^A-Za-zé]/g, '')}-375.png`), fullPage: true });
   }
   const small = await smallTargets(page);
   ok(small.length === 0, `zones tactiles ≥ 32 px (${small.slice(0, 3).join(' | ')})`);
@@ -86,10 +86,10 @@ console.log('\n[Parcours fonctionnel]');
   const ctx = await newCtx({ width: 375, height: 812 });
   const page = await ctx.newPage();
   await page.goto(base);
-  await page.waitForSelector('.now');
-  ok(await page.locator('.now .mapcue:has-text("Check on Jason")').count() === 1, 'prochaine mission : marqueur à chercher sur la carte');
-  ok((await page.locator('.mini-ring b').innerText()).startsWith('28,2'), 'progression initiale 24/85 = 28,2 %');
-  ok(await page.locator('text=24 missions utiles faites sur 85').count() > 0, 'compteur 24/85');
+  await page.waitForSelector('.nextcard');
+  ok(await page.locator('.nextcard .mapcue:has-text("Check on Jason")').count() === 1, 'prochaine mission : marqueur à chercher sur la carte');
+  ok((await page.locator('.bigring b').innerText()) === '24/85', 'progression initiale 24/85');
+  ok(await page.locator('text=28,2 %').count() > 0, 'pourcentage 28,2 %');
   ok(await page.locator('text=5/6').count() > 0, 'Moses 5/6');
   ok(await page.locator('text=0/24').count() > 0, 'médailles 0/24');
   await page.screenshot({ path: join(shots, 'accueil-375-full.png'), fullPage: true });
@@ -107,10 +107,10 @@ console.log('\n[Parcours fonctionnel]');
   await page.click('.chip:has-text("En attente")');
   ok(await page.locator('.item').count() === 9, 'filtre En attente = 9 fiches');
   await page.click('.chip:has-text("En attente")');
-  await page.click('.chip:has-text("Missable")');
+  await page.click('.chip:has-text("À ne pas rater")');
   const missN = await page.locator('.item').count();
   ok(missN > 5, `filtre Missable (${missN})`);
-  await page.click('.chip:has-text("Missable")');
+  await page.click('.chip:has-text("À ne pas rater")');
 
   // toucher le nom ouvre le guide sans cocher
   await page.locator('.item .name:has-text("Course matinale")').click();
@@ -131,12 +131,13 @@ console.log('\n[Parcours fonctionnel]');
   await page.goto(base + '#fiche-range-market');
   await page.waitForSelector('text=Médailles d’or');
   await page.locator('.subrow .check').first().click();
-  ok(await page.locator('text=En cours : 1/4').count() === 1, 'sous-objectif partiel ⇒ en cours');
+  ok(await page.locator('.spill:has-text("En cours")').count() === 1, 'sous-objectif partiel ⇒ en cours');
   // préparation
-  await page.click('.foldh:has-text("Préparer le matériel")');
+  await page.click('.tabs3 button:has-text("Matériel")');
   await page.locator('.equip .check').first().click();
   ok(await page.locator('.equip .check[aria-checked=true]').count() === 1, 'case de préparation');
   // note + épingle
+  await page.click('.tabs3 button:has-text("Guide")');
   await page.fill('textarea[id^=note-]', 'Rejouer le maître demain');
   await page.locator('textarea[id^=note-]').blur();
   await page.click('button[aria-label="Épingler la fiche"]');
@@ -159,13 +160,13 @@ console.log('\n[Parcours fonctionnel]');
   ok(await p2.locator('.subrow .check[aria-checked=true]').count() === 1, 'coche conservée après redémarrage');
   ok(await p2.locator('.seg button[aria-checked=true]').innerText() === 'Plus tard', 'statut conservé après redémarrage');
   ok(await p2.inputValue('textarea[id^=note-]') === 'Rejouer le maître demain', 'note conservée après redémarrage');
-  await p2.click('.foldh:has-text("Préparer le matériel")');
+  await p2.click('.tabs3 button:has-text("Matériel")');
   ok(await p2.locator('.equip .check[aria-checked=true]').count() === 1, 'préparation conservée après redémarrage');
   await p2.goto(base + '#accueil');
-  await p2.waitForSelector('.now');
+  await p2.waitForSelector('.nextcard');
   ok(await p2.locator('text=Revoir :').count() === 1, 'bouton Revoir la dernière fiche');
   ok(await p2.locator('details.fold h3:has-text("Épinglées")').count() === 1, 'fiche épinglée visible sur l’accueil');
-  ok((await p2.locator('.mini-ring b').innerText()).startsWith('29,4'), 'compteur après validation de Course matinale (25/85)');
+  ok((await p2.locator('.bigring b').innerText()) === '25/85', 'compteur après validation de Course matinale (25/85)');
 
   // bilan : copie
   await p2.goto(base + '#bilan');
@@ -213,7 +214,7 @@ console.log('\n[Parcours fonctionnel]');
   // chapitre 3 : bascule, fiche, choix sans spoil
   await p2.goto(base + '#accueil');
   await p2.click('.chapters button:has-text("Chapitre 3")');
-  ok(await p2.locator('.now h3').count() === 1, 'chapitre 3 : carte « À faire maintenant »');
+  ok(await p2.locator('.nextcard h3').count() === 1, 'chapitre 3 : carte « À faire maintenant »');
   ok(await p2.locator('text=Ordinateur de Vanessa').count() >= 1, 'chapitre 3 : manquables visibles');
   await p2.screenshot({ path: join(shots, 'accueil-ch3-375.png'), fullPage: true });
   await p2.goto(base + '#fiche-c3-s03');
@@ -236,7 +237,7 @@ console.log('\n[Parcours fonctionnel]');
   await p2.click('.dialog button:has-text("Continuer")');
   await p2.click('text=Oui, tout réinitialiser');
   await p2.goto(base + '#accueil');
-  ok((await p2.locator('.mini-ring b').innerText()).startsWith('28,2'), 'réinitialisation ⇒ état initial + confirmations');
+  ok((await p2.locator('.bigring b').innerText()) === '24/85', 'réinitialisation ⇒ état initial + confirmations');
   await ctx.close();
 }
 
