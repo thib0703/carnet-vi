@@ -184,4 +184,6 @@ export interface ProgressState {
   history: HistoryEntry[];
   /** Confirmations du joueur déjà appliquées (voir data/confirmations.json). */
   appliedConfirmations?: string[];
+  /** Coffres déjà ouverts (ids de src/domain/safes.ts). */
+  safesOpened?: Record<string, true>;
 }

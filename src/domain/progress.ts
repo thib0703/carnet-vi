@@ -169,3 +169,10 @@ export const STATUS_LABEL: Record<DisplayStatus, string> = {
   todo: 'À faire', progress: 'En cours', done: 'Terminée', wait: 'En attente', verify: 'À vérifier',
 };
 export const PRIORITY_LABEL = { urgent: 'Urgent', important: 'Important', reward: 'Récompense', optional: 'Facultatif' } as const;
+
+/** Coche / décoche un coffre ouvert (indépendant des missions). */
+export function toggleSafe(state: ProgressState, safeId: string): ProgressState {
+  const cur = { ...(state.safesOpened ?? {}) };
+  if (cur[safeId]) delete cur[safeId]; else cur[safeId] = true;
+  return { ...state, updatedAt: now(), safesOpened: cur };
+}

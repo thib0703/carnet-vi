@@ -1,3 +1,4 @@
+import { SAFES } from '../../domain/safes';
 import type { ReactNode } from 'react';
 import { useStore, openMission, go } from '../store';
 import { SkylineArt, MotelArt, CityArt } from '../components/Art';
@@ -137,6 +138,8 @@ export function Home() {
           </section>
         </>
       )}
+
+      <button className="btn block ghost" style={{ marginTop: 14 }} onClick={() => go('coffres')}>🔐 Coffres et codes ({SAFES.filter((x) => x.code && state.safesOpened?.[x.id]).length}/{SAFES.filter((x) => x.code).length} ouverts)</button>
 
       {last && <button className="btn block" style={{ marginTop: 14 }} onClick={() => openMission(last.id)}><IPlay /> Revoir : {last.title}</button>}
 

@@ -9,6 +9,8 @@ import { blockers } from '../../domain/stats';
 import { Check, DepthBadge, Dialog, StatusBadge } from '../components/common';
 import { Schema } from '../components/Schema';
 import { catImg } from '../images';
+import { SAFES, SAFE_RELIABILITY_LABEL } from '../../domain/safes';
+import { toggleSafe } from '../../domain/progress';
 import { IBack, IPin, INext, IEye, IMapPin, IUser, IBag, ICoin, IAlert, IFlag, IChev, ICheck } from '../icons';
 
 const SEG: [Status, string][] = [['todo', 'À faire'], ['wait', 'Plus tard'], ['verify', 'À vérifier'], ['done', 'Faite']];
@@ -126,6 +128,7 @@ function MissionView({ m }: { m: Mission }) {
             {warn && <Brief icon={<IAlert />} label="Ne rate pas" tone="warn">{warn}</Brief>}
             {g.conditions && <Brief icon={<IFlag />} label="Condition">{g.conditions}</Brief>}
           </section>
+          <InThisMission m={m} />
           {g.depth === 'base' && <div className="warnbox" style={{ marginTop: 10 }}>Pas encore de guide vérifié : seules les infos de ton carnet sont affichées.</div>}
 
           {m.sub.length > 0 && (
@@ -406,5 +409,75 @@ function CustomMissionScreen({ id }: { id: string }) {
         </div>
       </Dialog>
     </div>
+  );
+}
+
+/** « Dans cette mission » : tout ce qu'il y a à récupérer ou à savoir, en un coup d'œil. */
+function InThisMission({ m }: { m: Mission }) {
+  const { state, update } = useStore();
+  const [shown, setShown] = useState<Record<string, boolean>>({});
+  const g = m.guide;
+  const safes = SAFES.filter((x) => x.missionId === m.id);
+  const rewards = g.rewardDetails?.length ? g.rewardDetails : m.reward ? [m.reward] : [];
+  const tips = [...(g.commonMistakes ?? []).slice(0, 3), ...(m.tip && !(g.commonMistakes ?? []).includes(m.tip) ? [m.tip] : [])];
+  const choices = g.choices?.length ?? 0;
+  const missTxt = g.missable === 'yes' ? (g.missableNote ?? 'Oui, peut être manquée.') : g.missable === 'no' ? (g.missableNote ?? 'Non, reste disponible.') : 'Pas confirmé par les sources.';
+  return (
+    <section className="card inmission" aria-label="Dans cette mission" style={{ marginTop: 12 }}>
+      <h2 className="sec" style={{ marginTop: 0 }}>Dans cette mission</h2>
+
+      <div className="im-row">
+        <span className="im-k">Coffre</span>
+        <div className="im-v">
+          {safes.length === 0 && <span className="dim">Aucun coffre connu des sources pour cette fiche.</span>}
+          {safes.map((x) => {
+            const open = !!state.safesOpened?.[x.id];
+            const reveal = state.settings.spoilers || shown[x.id];
+            return (
+              <div key={x.id} className="im-safe">
+                <div className="row" style={{ gap: 8, alignItems: 'flex-start' }}>
+                  {x.code && <Check on={open} round label={`${x.name} : coffre ouvert`} onClick={() => update((st) => toggleSafe(st, x.id))} />}
+                  <div style={{ minWidth: 0 }}>
+                    <b>{x.name}</b>
+                    <div className="dim">{x.where ?? 'Emplacement exact non précisé.'}{x.clue ? ` Indice : ${x.clue}` : ''}</div>
+                    {x.extra && <div className="dim">{x.extra}</div>}
+                    <div className={`rel rel-${x.reliability}`}>{SAFE_RELIABILITY_LABEL[x.reliability]}</div>
+                    {x.code && (reveal ? <div className="secret">{x.code}</div> : <button className="btn small" onClick={() => setShown({ ...shown, [x.id]: true })}><IEye /> Voir le code</button>)}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+          <a className="im-link" href="#coffres">Tous les coffres du jeu →</a>
+        </div>
+      </div>
+
+      <div className="im-row">
+        <span className="im-k">{g.uniqueReward ? 'Unique' : 'À gagner'}</span>
+        <div className="im-v">
+          {rewards.length ? <ul className="clean">{rewards.map((r, k) => <li key={k}>{r}</li>)}</ul> : <span className="dim">Récompense non publiée : à vérifier en jeu.</span>}
+          {g.uniqueReward && <div className="rel rel-variable">Arme, véhicule ou bonus qu’on ne retrouve pas ailleurs.</div>}
+        </div>
+      </div>
+
+      <div className="im-row">
+        <span className="im-k">Manquable ?</span>
+        <div className={`im-v${g.missable === 'yes' ? ' warn' : ''}`}>{missTxt}</div>
+      </div>
+
+      {choices > 0 && (
+        <div className="im-row">
+          <span className="im-k">Choix</span>
+          <div className="im-v">{choices} choix à faire pendant la mission : voir « Tes choix » plus bas.</div>
+        </div>
+      )}
+
+      {tips.length > 0 && (
+        <div className="im-row">
+          <span className="im-k">Conseils</span>
+          <div className="im-v"><ul className="clean">{tips.map((t, k) => <li key={k}>{t}</li>)}</ul></div>
+        </div>
+      )}
+    </section>
   );
 }

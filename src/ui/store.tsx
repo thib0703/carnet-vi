@@ -93,6 +93,7 @@ export function parseHash(h: string, cat: Catalog, s: ProgressState): Route {
     if (cat.byId[id] || s.custom.some((c) => c.id === id)) return { name: 'fiche', id };
   }
   if (x === 'checklist' || x === 'preparer' || x === 'plans' || x === 'bilan') return { name: x };
+  if (x === 'coffres') return { name: 'plans' };
   return { name: 'accueil' };
 }
 export const go = (hash: string) => { if (location.hash !== '#' + hash) location.hash = hash; else window.dispatchEvent(new HashChangeEvent('hashchange')); };

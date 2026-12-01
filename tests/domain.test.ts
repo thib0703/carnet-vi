@@ -415,3 +415,40 @@ describe('vue par personnage', () => {
     }
   });
 });
+
+import { SAFES, SAFE_SOURCES, SAFE_ZONES } from '../src/domain/safes';
+import { toggleSafe, initialProgress as initP } from '../src/domain/progress';
+describe('coffres', () => {
+  test('ids uniques, zones et sources connues, fiches liées existantes', () => {
+    expect(new Set(SAFES.map((s) => s.id)).size).toBe(SAFES.length);
+    for (const s of SAFES) {
+      expect((SAFE_ZONES as readonly string[]).includes(s.zone)).toBe(true);
+      expect(s.sources.length).toBeGreaterThan(0);
+      for (const src of s.sources) expect(SAFE_SOURCES[src]).toBeDefined();
+      if (s.missionId) expect(full.byId[s.missionId]).toBeDefined();
+      if (s.reliability === 'two') expect(s.sources.length).toBeGreaterThanOrEqual(2);
+      if (s.reliability === 'variable') expect(s.code).toBeUndefined();
+      else expect(s.code).toBeTruthy();
+    }
+  });
+  test('les codes du coffre restent cohérents avec les fiches', () => {
+    for (const s of SAFES) {
+      if (!s.missionId || !s.code) continue;
+      const sols = (full.byId[s.missionId].guide.spoilerSolutions ?? []).map((x) => x.value);
+      expect(sols.some((v) => v.includes(s.code!))).toBe(true);
+    }
+  });
+  test('cocher un coffre ne touche aucune mission et survit à l’export / import', () => {
+    const s0 = initP(full);
+    const s1 = toggleSafe(s0, 'kingpin');
+    expect(s1.safesOpened).toEqual({ kingpin: true });
+    expect(s1.missions).toBe(s0.missions);
+    const back = migrate(JSON.parse(exportJson(s1)).progress, full);
+    expect(back.safesOpened).toEqual({ kingpin: true });
+    expect(toggleSafe(s1, 'kingpin').safesOpened).toEqual({});
+    // fusion : n'efface jamais un coffre déjà coché, ignore les ids inconnus
+    const imp = parseImport(JSON.stringify({ ...toggleSafe(s0, 'brooks'), safesOpened: { brooks: true, inconnu: true } }), full);
+    const merged = applyImport(full, s1, imp, 'merge').state;
+    expect(merged.safesOpened).toEqual({ kingpin: true, brooks: true });
+  });
+});

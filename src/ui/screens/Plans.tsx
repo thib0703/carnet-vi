@@ -6,23 +6,25 @@ import { MissionBadges, StatusBadge } from '../components/common';
 import { displayStatus } from '../../domain/progress';
 import type { Mission } from '../../domain/types';
 import { ChapterSwitch } from './Home';
+import { Safes } from './Safes';
 
-type View = 'missions' | 'zones' | 'depart';
+type View = 'missions' | 'zones' | 'depart' | 'coffres';
 
 export function Plans() {
-  const [view, setView] = useState<View>('missions');
+  const [view, setView] = useState<View>(() => (location.hash === '#coffres' ? 'coffres' : 'missions'));
   return (
     <div className="screen">
       <div className="top"><h1>Plans</h1></div>
-      <div className="seg" style={{ gridTemplateColumns: 'repeat(3, minmax(0,1fr))' }} role="tablist">
-        {([['missions', 'Par mission'], ['zones', 'Par zone'], ['depart', 'Avant de partir']] as [View, string][]).map(([k, l]) => (
+      <div className="seg" style={{ gridTemplateColumns: 'repeat(4, minmax(0,1fr))' }} role="tablist">
+        {([['missions', 'Missions'], ['zones', 'Zones'], ['coffres', 'Coffres'], ['depart', 'Départ']] as [View, string][]).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={view === k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>{l}</button>
         ))}
       </div>
-      <div style={{ marginTop: 10 }}><ChapterSwitch /></div>
+      {view !== 'coffres' && <div style={{ marginTop: 10 }}><ChapterSwitch /></div>}
       {view === 'missions' && <ByMission />}
       {view === 'zones' && <Zones />}
       {view === 'depart' && <Departure />}
+      {view === 'coffres' && <Safes />}
     </div>
   );
 }

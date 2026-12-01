@@ -105,6 +105,29 @@ console.log('\n[Parcours fonctionnel]');
   await page.click('.viewsw button:has-text("Par catégorie")');
   ok(await page.locator('section[aria-label="Histoire"]').count() === 1, 'bascule vers la vue par catégorie');
   await page.click('.viewsw button:has-text("Par personnage")');
+  // coffres : liste, code caché, coche persistante, lien depuis la fiche
+  await page.goto(base + '#coffres');
+  await page.waitForSelector('.safezone');
+  ok(await page.locator('.card.safe').count() >= 30, 'liste des coffres affichée');
+  const kp = page.locator('.card.safe', { hasText: 'Kingpin Bowling' });
+  ok(await kp.locator('.secret').count() === 0, 'code caché par défaut');
+  await kp.locator('button:has-text("Voir le code")').click();
+  ok((await kp.locator('.secret').innerText()) === '0300', 'code Kingpin affiché à la demande');
+  await kp.locator('.check').first().click();
+  await page.fill('#qs', 'perle');
+  ok(await page.locator('.card.safe').count() === 3, 'recherche de coffre par zone');
+  await page.screenshot({ path: join(shots, 'coffres-375.png'), fullPage: true });
+  await page.reload();
+  await page.waitForSelector('.safezone');
+  ok(await page.locator('.card.safe.done', { hasText: 'Kingpin Bowling' }).count() === 1, 'coffre coché conservé après rechargement');
+  await page.goto(base + '#fiche-kingpin');
+  await page.waitForSelector('.inmission');
+  ok(await page.locator('.inmission .im-safe', { hasText: 'Kingpin' }).count() === 1, 'la fiche montre son coffre');
+  ok(await page.locator('.inmission .im-k:has-text("Unique"), .inmission .im-k:has-text("À gagner")').count() === 1, 'la fiche montre les récompenses');
+  await page.screenshot({ path: join(shots, 'fiche-kingpin-375.png'), fullPage: true });
+  await page.locator('.inmission .im-link').click();
+  await page.waitForSelector('.safezone');
+  ok(true, 'lien « Tous les coffres » depuis la fiche');
   await page.goto(base + '#accueil');
   // checklist : recherche FR/EN
   await page.click('.tabbar button:has-text("Missions")');
@@ -219,9 +242,9 @@ console.log('\n[Parcours fonctionnel]');
   // plans
   await p2.goto(base + '#plans');
   ok(await p2.locator('.schema svg').count() === 1, 'schéma par mission affiché');
-  await p2.click('.seg button:has-text("Par zone")');
+  await p2.click('.seg button:has-text("Zones")');
   ok(await p2.locator('.region').count() >= 3, 'carte générale par zones');
-  await p2.click('.seg button:has-text("Avant de partir")');
+  await p2.click('.seg button:has-text("Départ")');
   ok(await p2.locator('text=Manquables encore ouverts').count() === 1, 'récap départ chapitre 3');
   await p2.screenshot({ path: join(shots, 'depart-375.png'), fullPage: true });
 

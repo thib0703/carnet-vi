@@ -436,3 +436,26 @@ h2.sec { font-size: 22px; font-weight: 800; margin: 22px 0 10px; letter-spacing:
 .ordertip b { display: block; font-family: var(--cond); font-size: 16px; color: var(--cyan); margin-bottom: 2px; }
 .ordertip ol { margin: 0; padding-left: 18px; }
 .ordertip li { padding: 2px 0; }
+
+/* ------------------------------------------------------------ coffres */
+.safezone { margin-top: 16px; }
+.safezone h3 { font-family: var(--cond); text-transform: uppercase; letter-spacing: .06em; font-size: 14px; color: var(--cyan); margin: 0 0 8px; }
+.card.safe { margin-bottom: 10px; }
+.card.safe.done { opacity: .72; }
+.safe-head { display: flex; gap: 10px; align-items: flex-start; }
+.safe-head b { overflow-wrap: anywhere; }
+.rel { font-size: 12px; margin-top: 2px; }
+.rel-two { color: var(--green); }
+.rel-one { color: var(--gold); }
+.rel-variable { color: var(--pink); }
+.safe-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 10px 0; font-size: 14px; }
+.safe-dl dt { color: var(--dim); }
+.safe-dl dd { margin: 0; overflow-wrap: anywhere; }
+.card.safe .secret { margin: 4px 0 6px; }
+.inmission .im-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.inmission .im-row:first-of-type { border-top: 0; }
+.inmission .im-k { font-family: var(--cond); text-transform: uppercase; letter-spacing: .05em; font-size: 12px; color: var(--cyan); padding-top: 2px; }
+.inmission .im-v { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.inmission .im-v.warn { color: var(--gold); }
+.inmission .im-safe + .im-safe { margin-top: 10px; }
+.inmission .im-link { display: inline-block; margin-top: 8px; color: var(--pink); font-size: 14px; min-height: 32px; }

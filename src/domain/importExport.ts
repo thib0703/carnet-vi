@@ -1,5 +1,6 @@
 import type { Catalog, MissionProgress, ProgressState, Status } from './types';
 import { STATUS_LABEL, displayStatus, initialProgress, now, reconcile, HISTORY_LIMIT } from './progress';
+import { SAFES } from './safes';
 import { computeStats, departureReport, nextStory, rankNext } from './stats';
 
 const STATUSES: Status[] = ['todo', 'done', 'wait', 'verify'];
@@ -70,9 +71,18 @@ export function sanitize(st: ProgressState, cat: Catalog): ProgressState {
     saveSlot: typeof st.saveSlot === 'string' ? st.saveSlot : undefined,
     generalNotes: typeof st.generalNotes === 'string' ? st.generalNotes : undefined,
     appliedConfirmations: Array.isArray(st.appliedConfirmations) ? st.appliedConfirmations.filter((x) => typeof x === 'string') : undefined,
+    safesOpened: cleanSafes(st.safesOpened),
     history: Array.isArray(st.history) ? st.history.filter(isObj).slice(0, HISTORY_LIMIT) as ProgressState['history'] : [],
   };
   return reconcile(merged, cat);
+}
+
+const SAFE_IDS = new Set(SAFES.map((x) => x.id));
+function cleanSafes(x: unknown): Record<string, true> | undefined {
+  if (!isObj(x)) return undefined;
+  const out: Record<string, true> = {};
+  for (const [k, v] of Object.entries(x)) if (v === true && SAFE_IDS.has(k)) out[k] = true;
+  return Object.keys(out).length ? out : undefined;
 }
 
 /* ------------------------------------------------------------ import */
@@ -196,6 +206,7 @@ export function applyImport(cat: Catalog, current: ProgressState, imp: ParsedImp
     const merged = mode === 'merge' && cur.note && cur.note !== note ? `${cur.note}\n— importé —\n${note}` : note;
     next.missions[id] = { ...cur, note: merged };
   }
+  if (mode === 'merge' && imp.full?.safesOpened) next = { ...next, safesOpened: { ...(current.safesOpened ?? {}), ...imp.full.safesOpened } };
   next = { ...next, updatedAt: now(), history: [{ t: now(), id: '-', label: `Import (${imp.source}, ${mode === 'merge' ? 'fusion' : 'remplacement'})`, action: `${changes.length} changement(s)` }, ...current.history].slice(0, HISTORY_LIMIT) };
   return { state: reconcile(next, cat), changes, regressions: changes.filter((c) => c.regression) };
 }

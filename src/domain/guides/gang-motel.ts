@@ -97,7 +97,7 @@ export const gangMotelGuides: Record<string, Guide> = {
       { id: 'B', title: 'Coffre au code', steps: ['All Things How donne un code (solution masquée) ; GTA Base le juge non vérifié.'] },
       { id: 'C', title: 'Secours', steps: ['Objet oublié : GTA Base indique que le bowling réapparaît au chapitre 3.', 'Santé basse : Zombix derrière un comptoir.'] },
     ],
-    spoilerSolutions: [{ label: 'Code du coffre (alternative à la bombe)', value: '0300', note: 'All Things How ; indice sur une carte murale de Brooks Boatworks.' }],
+    spoilerSolutions: [{ label: 'Code du coffre (alternative à la bombe)', value: '0300', note: 'All Things How et Beat Cop (nov. 2026) ; indice sur une carte murale de Brooks Boatworks. Tape le 0 du début.' }],
     commonMistakes: ['Sortir par l’avant : police.', 'Ouvrir le coffre et oublier la montre ou le fusil.'],
     completionCriteria: ['Trois objets de valeur pris → trophée « Let’s Go Bowling » peu après la fuite.'],
     rewardDetails: ['Montre Crowex Octane « Orca », Gutterball Moreland 850, liquide du coffre.', 'Ennemis : Duke 1922 et Gorse 425.'],
