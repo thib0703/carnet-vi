@@ -1,0 +1,15 @@
+[
+  {
+    "id": "2026-12-01-linda",
+    "date": "2026-12-01",
+    "note": "Confirmé par Thibaut : Linda déjà faite (note payée, collier récupéré ; les frais de nuitée en sont le prérequis).",
+    "done": ["necklace", "rent"]
+  },
+  {
+    "id": "2026-12-01-bilan",
+    "date": "2026-12-01",
+    "note": "Bilan de Thibaut : Wyman aidé avec sa voiture. BF Bandito conservé terminé mais à confirmer. Aucune autre fiche cochée.",
+    "done": ["check-wyman"],
+    "notes": { "54": "Validation conservée, à confirmer dans le jeu (bilan du 01/12/2026)." }
+  }
+]

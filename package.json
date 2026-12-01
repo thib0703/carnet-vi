@@ -1,0 +1,24 @@
+{
+  "name": "carnet-vi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compagnon de progression hors ligne pour GTA VI (chapitre 2) — PWA iPhone/Android",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/icons.mjs",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.domain.json",
+    "e2e": "node e2e/e2e.mjs",
+    "serve": "npx --yes http-server dist -p 8080 -c-1"
+  },
+  "dependencies": {
+    "react": "19.2.x",
+    "react-dom": "19.2.x"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "playwright": "^1.50.0",
+    "typescript": "^6.0.0"
+  }
+}

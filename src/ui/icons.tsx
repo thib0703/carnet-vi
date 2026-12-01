@@ -1,0 +1,24 @@
+// Icônes originales (traits simples), aucune ressource du jeu.
+const P = (d: string) => (props: { className?: string }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <path d={d} />
+  </svg>
+);
+export const IHome = P('M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5');
+export const IList = P('M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01');
+export const IBag = P('M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2');
+export const IMap = P('M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11V20');
+export const IChart = P('M4 20V10m6 10V4m6 16v-7m4 7H3');
+export const IBack = P('M15 5 8 12l7 7');
+export const INext = P('M9 5l7 7-7 7');
+export const IPin = P('M12 17v5M7 4h10l-1.5 6 3 3H5.5l3-3L7 4Z');
+export const ICheck = P('M5 12.5 10 17 19 7');
+export const IChev = P('M6 9l6 6 6-6');
+export const IUp = P('M6 15l6-6 6 6');
+export const IDown = P('M6 9l6 6 6-6');
+export const ISearch = P('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4');
+export const IPlay = P('M8 5v14l11-7L8 5Z');
+export const ICopy = P('M8 8h11v11H8zM5 16V5h11');
+export const IEye = P('M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z');
+export const IFlag = P('M5 21V4m0 0h11l-2 4 2 4H5');
+export const IPlus = P('M12 5v14M5 12h14');

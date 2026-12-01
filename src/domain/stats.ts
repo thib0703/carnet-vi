@@ -1,0 +1,123 @@
+import type { Catalog, Mission, ProgressState } from './types';
+import { checkedCount, displayStatus } from './progress';
+
+export const MOSES_VEHICLES = ['51', '52', '53', '54', '55', '56'];
+
+export const isDone = (s: ProgressState, id: string) => s.missions[id]?.status === 'done';
+export const isLeisure = (m: Mission) => m.priority === 'optional';
+
+export interface Stats {
+  total: number; totalDone: number;
+  priority: number; priorityDone: number; priorityPct: number;
+  globalPct: number;
+  subs: number; subsDone: number;
+  urgentOpen: number;
+  verify: number; wait: number; inProgress: number;
+  moses: { done: number; total: number };
+  medals: { done: number; total: number };
+  byCharacter: { name: string; done: number; total: number }[];
+  byGroup: Record<string, { done: number; total: number }>;
+  custom: { done: number; total: number };
+}
+
+/** Compte les fiches distinctes et les sous-objectifs séparément : aucun double comptage. */
+export function computeStats(cat: Catalog, s: ProgressState): Stats {
+  const ms = cat.missions;
+  const pri = ms.filter((m) => s.settings.includeOptional || !isLeisure(m));
+  const done = (m: Mission) => isDone(s, m.id);
+  const subs = ms.reduce((n, m) => n + m.sub.length, 0);
+  const subsDone = ms.reduce((n, m) => n + checkedCount(cat, s, m.id), 0);
+  const medalMs = ms.filter((m) => m.medal);
+  const chars = ['Lucia', 'Jason'];
+  const byCharacter = chars.map((name) => {
+    const list = ms.filter((m) => !isLeisure(m) && (m.guide.character === name));
+    return { name, done: list.filter(done).length, total: list.length };
+  });
+  const shared = ms.filter((m) => !isLeisure(m) && m.guide.character && !chars.includes(m.guide.character));
+  byCharacter.push({ name: 'Les deux', done: shared.filter(done).length, total: shared.length });
+  const byGroup: Stats['byGroup'] = {};
+  for (const g of cat.groups) {
+    const list = ms.filter((m) => m.group === g.id);
+    byGroup[g.id] = { done: list.filter(done).length, total: list.length };
+  }
+  const pct = (a: number, b: number) => (b === 0 ? 0 : Math.round((a / b) * 1000) / 10);
+  const priorityDone = pri.filter(done).length;
+  const totalDone = ms.filter(done).length;
+  return {
+    total: ms.length,
+    totalDone,
+    priority: pri.length,
+    priorityDone,
+    priorityPct: pct(priorityDone, pri.length),
+    globalPct: pct(totalDone, ms.length),
+    subs, subsDone,
+    urgentOpen: ms.filter((m) => m.priority === 'urgent' && !done(m)).length,
+    verify: ms.filter((m) => s.missions[m.id]?.status === 'verify').length,
+    wait: ms.filter((m) => s.missions[m.id]?.status === 'wait').length,
+    inProgress: ms.filter((m) => displayStatus(cat, s, m.id) === 'progress').length,
+    moses: { done: MOSES_VEHICLES.filter((id) => isDone(s, id)).length, total: MOSES_VEHICLES.length },
+    medals: {
+      done: medalMs.reduce((n, m) => n + checkedCount(cat, s, m.id), 0),
+      total: medalMs.reduce((n, m) => n + m.sub.length, 0),
+    },
+    byCharacter,
+    byGroup,
+    custom: { done: s.custom.filter((c) => s.missions[c.id]?.status === 'done').length, total: s.custom.length },
+  };
+}
+
+/* ------------------------------------------------------------ prochaine étape */
+
+export interface NextStep { mission: Mission; score: number; reasons: string[] }
+
+export function blockers(cat: Catalog, s: ProgressState, m: Mission): Mission[] {
+  return (m.guide.dependsOn ?? []).map((id) => cat.byId[id]).filter((d): d is Mission => !!d && !isDone(s, d.id));
+}
+
+/**
+ * Classement basé sur : dépendances confirmées (bloquantes), caractère manquable,
+ * priorité, statut. L’ordre du catalogue ne sert qu’à départager.
+ */
+export function rankNext(cat: Catalog, s: ProgressState): NextStep[] {
+  const out: NextStep[] = [];
+  for (const m of cat.missions) {
+    const st = s.missions[m.id]?.status;
+    if (!st || st === 'done' || isLeisure(m)) continue;
+    if (blockers(cat, s, m).length > 0) continue;
+    const reasons: string[] = [];
+    let score = { urgent: 60, important: 40, reward: 30, optional: 0 }[m.priority];
+    if (m.guide.missable === 'yes') { score += 40; reasons.push('Manquable'); }
+    if (m.guide.pointOfNoReturn && m.id === '138') {
+      // Le départ ne doit être proposé qu’en tout dernier.
+      const others = cat.missions.filter((x) => x.id !== '138' && !isLeisure(x) && x.guide.missable === 'yes' && !isDone(s, x.id));
+      score = others.length ? -100 : 5;
+      reasons.push('Point de non-retour');
+    }
+    if (m.id === 'pre-depart') score -= 30;
+    if (m.group === 'story') { score += 15; reasons.push('Histoire'); }
+    if ((m.guide.unlocks?.length ?? 0) > 0) { score += 8; reasons.push('Débloque la suite'); }
+    if (st === 'wait') { score -= 35; reasons.push('En attente d’un déclencheur'); }
+    if (st === 'verify') { score -= 25; reasons.push('À vérifier'); }
+    if (displayStatus(cat, s, m.id) === 'progress') { score += 10; reasons.push('Déjà commencée'); }
+    if (m.priority === 'urgent') reasons.unshift('Urgent');
+    if (m.guide.uniqueReward) { score += 5; reasons.push('Récompense unique'); }
+    out.push({ mission: m, score: score - m.order / 1000, reasons });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+
+/** Prochain objectif principal de l’histoire (dépendances satisfaites). */
+export function nextStory(cat: Catalog, s: ProgressState): Mission | undefined {
+  return cat.missions.find((m) => (m.group === 'story' || m.group === 'final') && !isDone(s, m.id) && blockers(cat, s, m).length === 0 && m.id !== 'pre-depart');
+}
+
+/** Récapitulatif avant le chapitre 3 (avertissement non bloquant). */
+export function departureReport(cat: Catalog, s: ProgressState) {
+  const open = cat.missions.filter((m) => m.id !== '138' && !isDone(s, m.id) && !isLeisure(m));
+  return {
+    missableOpen: open.filter((m) => m.guide.missable === 'yes'),
+    unknownOpen: open.filter((m) => (m.guide.missable ?? 'unknown') === 'unknown'),
+    verify: cat.missions.filter((m) => s.missions[m.id]?.status === 'verify'),
+    uniqueOpen: open.filter((m) => m.guide.uniqueReward),
+  };
+}

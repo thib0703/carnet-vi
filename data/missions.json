@@ -1,0 +1,2230 @@
+{
+  "schemaVersion": 1,
+  "game": "Grand Theft Auto VI",
+  "chapter": 2,
+  "locale": "fr-FR",
+  "name": "Carnet du chapitre 2",
+  "dataOrigin": "Checklist personnalisée, guides et captures utilisateur ; pas un compteur officiel. Les sources doivent être vérifiées avant d’affirmer des conditions précises.",
+  "historicalCompletedIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    30,
+    31,
+    32,
+    51,
+    52,
+    53,
+    54,
+    55
+  ],
+  "groups": [
+    {
+      "id": "urgent",
+      "title": "À ne pas rater",
+      "description": "Vérifications avant de faire avancer l’histoire",
+      "icon": "★"
+    },
+    {
+      "id": "moses",
+      "title": "Moses",
+      "description": "Véhicules spécifiques et cadeau unique",
+      "icon": "▰"
+    },
+    {
+      "id": "dunk",
+      "title": "Dunk",
+      "description": "Trois tuyaux et reventes",
+      "icon": "◆"
+    },
+    {
+      "id": "kyle",
+      "title": "Kyle",
+      "description": "Deux missions et endurance permanente",
+      "icon": "✳"
+    },
+    {
+      "id": "story",
+      "title": "Histoire",
+      "description": "Les missions du chapitre 2",
+      "icon": "▤"
+    },
+    {
+      "id": "alvan",
+      "title": "Alvan West",
+      "description": "Enquête des touristes disparus",
+      "icon": "⌕"
+    },
+    {
+      "id": "friends",
+      "title": "Personnages secondaires",
+      "description": "Billy, Bret, Vicki, Kirk et Wyman",
+      "icon": "✦"
+    },
+    {
+      "id": "secrets",
+      "title": "Secrets et bonus permanents",
+      "description": "Santé, endurance, concentration et armes",
+      "icon": "✷"
+    },
+    {
+      "id": "range",
+      "title": "Stand de tir Rodgers Ranch",
+      "description": "24 médailles d’or et récompense unique",
+      "icon": "◎"
+    },
+    {
+      "id": "gang",
+      "title": "Braquages importants",
+      "description": "Opérations illégales et récompenses à fouiller",
+      "icon": "▣"
+    },
+    {
+      "id": "motel",
+      "title": "Motel et objets rares",
+      "description": "Les cinq objets déjà récupérés",
+      "icon": "⌂"
+    },
+    {
+      "id": "optional",
+      "title": "Loisirs et collections",
+      "description": "À ton rythme, non prioritaires",
+      "icon": "○"
+    },
+    {
+      "id": "final",
+      "title": "Départ vers le chapitre 3",
+      "description": "Dernière vérification",
+      "icon": "⚑"
+    }
+  ],
+  "sources": [
+    {
+      "id": "story",
+      "label": "PowerPyx · Toutes les missions",
+      "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+    },
+    {
+      "id": "miss",
+      "label": "GTA DB · À faire avant le départ",
+      "url": "https://gtadb.io/gta-6/guides/chapter-2-missables"
+    },
+    {
+      "id": "optional",
+      "label": "GTA How To · Missions temporaires",
+      "url": "https://www.gtahowto.com/gta6/gta-6-chapter-2-missable-side-missions-every-optional-job-and-when-it-expires"
+    },
+    {
+      "id": "moses",
+      "label": "GTA6 Ops · Véhicules Moses",
+      "url": "https://gta6ops.com/walkthrough/steal-vehicles-for-moses/"
+    },
+    {
+      "id": "dunk",
+      "label": "GTA BOOM · Les trois planques",
+      "url": "https://www.gtaboom.com/gta-6-dunk-robbery-guide-ce47/"
+    },
+    {
+      "id": "kyle",
+      "label": "GTA6 Heists · Négociation Kyle",
+      "url": "https://www.gta6heists.com/missions/collect-chemicals-for-kyle"
+    },
+    {
+      "id": "morning",
+      "label": "VI Field Guide · Course matinale",
+      "url": "https://gtafieldguide.com/missions/chapter-2/breakfast-run/"
+    },
+    {
+      "id": "coffee",
+      "label": "VI Field Guide · Pause café",
+      "url": "https://gtafieldguide.com/missions/chapter-2/coffee-break/"
+    },
+    {
+      "id": "alvan",
+      "label": "PowerPyx · Touristes disparus",
+      "url": "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+    },
+    {
+      "id": "alvan2",
+      "label": "PowerPyx · Retour à la salle des trophées",
+      "url": "https://www.powerpyx.com/gta-6-missing-person-return-to-the-trophy-room-walkthrough/"
+    },
+    {
+      "id": "kirk",
+      "label": "VGC · Kirk et les effigies",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/"
+    },
+    {
+      "id": "kirk2",
+      "label": "PowerPyx · Dernière mission de Kirk",
+      "url": "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/"
+    },
+    {
+      "id": "boost",
+      "label": "GTA Base · Bonus permanents",
+      "url": "https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6"
+    },
+    {
+      "id": "ufo",
+      "label": "GTA Base · Soluce OVNI",
+      "url": "https://www.gtabase.com/gta-6/strangers/ufo-abduction"
+    },
+    {
+      "id": "flush",
+      "label": "GTA Base · The Final Flush",
+      "url": "https://www.gtabase.com/gta-6/strangers/the-final-flush"
+    },
+    {
+      "id": "gun",
+      "label": "PowerPyx · Tous les défis de tir",
+      "url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/"
+    },
+    {
+      "id": "gunreward",
+      "label": "GTA Boss · Récompenses du tir",
+      "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-shooting-ranges"
+    },
+    {
+      "id": "gang",
+      "label": "GTA Guide · Opérations illégales",
+      "url": "https://gta.guide/gta-6/guides/all-gang-hideouts"
+    },
+    {
+      "id": "codes",
+      "label": "All Things How · Codes de coffre",
+      "url": "https://allthings.how/gta-6-robbery-safe-codes/"
+    },
+    {
+      "id": "collection",
+      "label": "GTA6 Collectibles Map · Déblocages",
+      "url": "https://gta6collectiblesmap.com/articles/gta-6-collectibles-by-chapter"
+    },
+    {
+      "id": "bret",
+      "label": "GTA Base · Avant la mission finale",
+      "url": "https://www.gtabase.com/gta-6/articles/everything-to-do-before-the-final-mission-of-chapter-2-in-gta-6"
+    }
+  ],
+  "missions": [
+    {
+      "g": "urgent",
+      "id": "33",
+      "title": "Vérifier les missions avec un sablier",
+      "status": "todo",
+      "priority": "urgent",
+      "where": "Carte → Histoire / objectifs secondaires",
+      "steps": [
+        "Ouvre le livre rose et vérifie chaque mission active.",
+        "Si tu vois un sablier, fais-la avant de continuer l’histoire.",
+        "Consulte aussi les messages de Lucia et Jason au téléphone."
+      ],
+      "tip": "Un sablier indique une mission sensible au temps. Fais une sauvegarde manuelle avant les grandes transitions.",
+      "reward": "Évite les missions ratées",
+      "source": [
+        "story",
+        "optional"
+      ]
+    },
+    {
+      "g": "urgent",
+      "id": "necklace",
+      "title": "Payer Linda et récupérer le collier de Lucia",
+      "status": "verify",
+      "priority": "urgent",
+      "where": "Réception du Starlet Motel",
+      "steps": [
+        "Demande à Linda le montant restant.",
+        "Prends assez d’argent liquide pour régler la note.",
+        "Vérifie que le collier est bien rendu à Lucia."
+      ],
+      "tip": "Le montant augmente si tu attends. Ne pas confondre solde BuckMe et liquide.",
+      "reward": "Collier de Lucia",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "urgent",
+      "id": "savings",
+      "title": "Atteindre 15 000 $ dans BuckMe",
+      "status": "verify",
+      "priority": "urgent",
+      "where": "Téléphone → BuckMe",
+      "steps": [
+        "Ouvre le compte courant.",
+        "Vérifie si le solde atteint le seuil de 15 000 $.",
+        "Après Pause café, vérifie aussi les paiements en attente."
+      ],
+      "tip": "Tu avais signalé que le compte était plein : probablement validé, mais à confirmer. N’engage pas de dépenses simplement pour libérer de la place.",
+      "reward": "Condition de départ vers Vice City",
+      "source": [
+        "story",
+        "coffee"
+      ]
+    },
+    {
+      "g": "urgent",
+      "id": "check-wyman",
+      "title": "Rencontrer Wyman au motel",
+      "status": "verify",
+      "priority": "urgent",
+      "where": "Parking du Starlet Motel",
+      "steps": [
+        "Cherche Wyman près de sa Mamba GT.",
+        "Interagis et termine l’aide proposée.",
+        "Relis ses messages pour d’éventuelles demandes."
+      ],
+      "tip": "Les demandes de véhicules Find Cars for Wyman concernent notamment l’édition Ultimate. Vérifie ton édition et le marqueur avant de chercher.",
+      "reward": "Rencontre et éventuels bonus",
+      "source": [
+        "miss",
+        "story"
+      ]
+    },
+    {
+      "g": "moses",
+      "id": "51",
+      "title": "Declasse Yosemite 1500",
+      "status": "done",
+      "priority": "important",
+      "where": "Bastion Street, sud-ouest de Port Gellhorn",
+      "steps": [
+        "Repère la dépanneuse dans la zone de recherche.",
+        "Utilise la commande arrière pour faire descendre le pick-up.",
+        "Rapporte-le chez Watkins Auto Parts sans l’abîmer."
+      ],
+      "tip": "Livré selon ton suivi.",
+      "reward": "Paiement + bonus de condition",
+      "source": [
+        "moses"
+      ]
+    },
+    {
+      "g": "moses",
+      "id": "52",
+      "title": "Karin Futo",
+      "status": "done",
+      "priority": "important",
+      "where": "Docks de Draper Island",
+      "steps": [
+        "Entre par la petite porte du côté nord de l’entrepôt.",
+        "Trouve la Futo dans le garage côté ouest.",
+        "Ouvre le rideau depuis l’intérieur puis livre la voiture."
+      ],
+      "tip": "Si tu veux les cartes, vérifie aussi la borne téléphonique jaune sur le mur nord.",
+      "reward": "Paiement",
+      "source": [
+        "moses"
+      ]
+    },
+    {
+      "g": "moses",
+      "id": "53",
+      "title": "Annis Hellion",
+      "status": "done",
+      "priority": "important",
+      "where": "Orchard Avenue, sud de Port Gellhorn",
+      "steps": [
+        "Repère la maison au centre de la zone.",
+        "Identifie la Hellion dans l’allée.",
+        "Si le chien gêne, distrais-le avec le ballon, puis livre le véhicule."
+      ],
+      "tip": "Livrée selon ton suivi.",
+      "reward": "Paiement",
+      "source": [
+        "moses"
+      ]
+    },
+    {
+      "g": "moses",
+      "id": "54",
+      "title": "BF Bandito",
+      "status": "done",
+      "priority": "important",
+      "where": "Buckskin Swamp, sud-est de Kelly County",
+      "steps": [
+        "Repère le buggy clair parmi les véhicules en mouvement.",
+        "Bloque le passage dans le jeu puis utilise l’interaction de dialogue quand le conducteur ralentit.",
+        "Livre le Bandito chez Moses."
+      ],
+      "tip": "Validation déduite de ta progression vers la Vamos ; modifiable si besoin.",
+      "reward": "Paiement",
+      "source": [
+        "moses"
+      ]
+    },
+    {
+      "g": "moses",
+      "id": "55",
+      "title": "Declasse Vamos",
+      "status": "done",
+      "priority": "important",
+      "where": "Garage près de Grayson, Rockledge Road",
+      "steps": [
+        "Repère le hangar près de la caravane.",
+        "Code du digicode : 2727.",
+        "Entre, déverrouille le véhicule et ouvre le rideau depuis l’intérieur.",
+        "Conduis jusqu’à Moses."
+      ],
+      "tip": "Le code se lit également sur les plaques dans la caravane principale.",
+      "reward": "Paiement",
+      "source": [
+        "moses"
+      ]
+    },
+    {
+      "g": "moses",
+      "id": "56",
+      "title": "Western Nightblade",
+      "status": "wait",
+      "priority": "important",
+      "where": "Irons Building Supply, Birch Street, Ambrosia",
+      "steps": [
+        "Attends le SMS ou le marqueur de Moses.",
+        "Une fois la commande active, cherche l’échelle près de la grille gauche.",
+        "Passe par la lucarne brisée et descends jusqu’à la moto orange au rez-de-chaussée.",
+        "Quitte la zone et rapporte-la en bon état."
+      ],
+      "tip": "Fais une sauvegarde avant d’aller la chercher. Ne force pas sa récupération avant le déclenchement de la commande.",
+      "reward": "Dernière livraison, env. 6 310 $ selon le déroulé",
+      "source": [
+        "moses"
+      ]
+    },
+    {
+      "g": "moses",
+      "id": "57",
+      "title": "Récupérer la Sultan de Moses",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Garage de Moses",
+      "steps": [
+        "Après la Nightblade, attends son SMS de cadeau.",
+        "Ouvre le petit garage voisin de l’atelier.",
+        "Scanne la Sultan avec WAiNK et enregistre-la si tu veux la conserver."
+      ],
+      "tip": "Ne la revends pas si tu souhaites garder son apparence unique.",
+      "reward": "Sultan spéciale",
+      "source": [
+        "moses"
+      ]
+    },
+    {
+      "g": "moses",
+      "id": "58",
+      "title": "Enregistrer un véhicule personnel",
+      "status": "verify",
+      "priority": "important",
+      "where": "Watkins Auto Parts / garages",
+      "steps": [
+        "Choisis un véhicule que tu veux garder.",
+        "Vérifie les options d’enregistrement proposées par Moses.",
+        "Enregistre-le puis vérifie son stockage."
+      ],
+      "tip": "Prévois de la place dans le garage pour la Sultan.",
+      "reward": "Conservation du véhicule",
+      "source": [
+        "moses",
+        "miss"
+      ]
+    },
+    {
+      "g": "dunk",
+      "id": "43a",
+      "title": "Scattered Pines — Cristal",
+      "status": "done",
+      "priority": "important",
+      "where": "Caravane blanche, au sud de Wild Hog Point",
+      "steps": [
+        "Contourne le camp jusqu’à la clôture bleue.",
+        "Passe près des palettes, derrière la caravane blanche.",
+        "Ramasse le cristal dans le frigo cassé, près du matelas, sur la table et vers la télévision.",
+        "Quitte la zone pour valider."
+      ],
+      "tip": "Terminé d’après ton message.",
+      "reward": "Marchandise à revendre",
+      "source": [
+        "dunk"
+      ]
+    },
+    {
+      "g": "dunk",
+      "id": "43b",
+      "title": "Lost Vista — Pilules",
+      "status": "todo",
+      "priority": "important",
+      "where": "Camping de caravanes, Kelly County",
+      "steps": [
+        "Contourne par le bord de l’eau et le terrain boueux.",
+        "Passe derrière les mobil-homes jusqu’à la caravane verte et blanche.",
+        "Ramasse les deux sachets de la pièce principale et les deux de la chambre.",
+        "Ressors par le même itinéraire."
+      ],
+      "tip": "Tu peux éviter les combats. Si tu as déjà récupéré la planque, coche-la.",
+      "reward": "Marchandise à revendre",
+      "source": [
+        "dunk"
+      ]
+    },
+    {
+      "g": "dunk",
+      "id": "43c",
+      "title": "Revendre les deux premières planques",
+      "status": "todo",
+      "priority": "important",
+      "where": "Mobil-home de Dunk, Port Gellhorn",
+      "steps": [
+        "Sélectionne le mobil-home de Dunk sur la carte.",
+        "Prends les sacs depuis ton inventaire ou coffre si nécessaire.",
+        "Dépose-les dans le point de livraison indiqué et vérifie le paiement."
+      ],
+      "tip": "Ne transporte pas inutilement le butin : une mort peut entraîner sa perte.",
+      "reward": "Paiement, éventuellement en attente si BuckMe plein",
+      "source": [
+        "dunk"
+      ]
+    },
+    {
+      "g": "dunk",
+      "id": "43d",
+      "title": "Station-service 24/7 — Cristal",
+      "status": "wait",
+      "priority": "important",
+      "where": "Au nord-est d’Emerald Springs",
+      "steps": [
+        "Après Scattered Pines et Lost Vista, regarde la carte et les SMS.",
+        "Si le troisième tuyau manque, dépose d’abord les deux premiers lots chez Dunk.",
+        "Repère la porte métallique arrière marquée accès interdit.",
+        "Dans la réserve, récupère le cristal sur la table près des bacs verts, puis quitte la zone."
+      ],
+      "tip": "Le coffre constitue du butin supplémentaire, pas l’objectif principal.",
+      "reward": "Dernier tuyau",
+      "source": [
+        "dunk"
+      ]
+    },
+    {
+      "g": "dunk",
+      "id": "43e",
+      "title": "Revendre le dernier butin",
+      "status": "todo",
+      "priority": "important",
+      "where": "Mobil-home de Dunk",
+      "steps": [
+        "Reviens au point de livraison.",
+        "Dépose les sacs.",
+        "Vérifie le paiement ou la notification d’attente."
+      ],
+      "tip": "L’objectif 43 de notre ancienne liste regroupe ces cinq étapes.",
+      "reward": "Fin du suivi Dunk chapitre 2",
+      "source": [
+        "dunk"
+      ]
+    },
+    {
+      "g": "kyle",
+      "id": "27",
+      "title": "Découvrir la ferme McKittrick",
+      "status": "done",
+      "priority": "important",
+      "where": "Ferme et piste à l’est du motel",
+      "steps": [
+        "Lis l’affiche de recrutement au motel.",
+        "Rencontre Kyle, décolle et pulvérise aux endroits marqués.",
+        "Atterris et attends son prochain message."
+      ],
+      "tip": "Terminé d’après ton suivi.",
+      "reward": "Premier paiement",
+      "source": [
+        "bret"
+      ]
+    },
+    {
+      "g": "kyle",
+      "id": "28",
+      "title": "Produits dangereux",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Entrepôt Final Chapter, Leonard County",
+      "steps": [
+        "Réponds au SMS de Kyle puis parle à la personne au portail.",
+        "Inspecte les produits dans le fourgon.",
+        "Choisis Négocier, Payer plus tard, puis Donner une garantie (avion de Kyle).",
+        "Conduis doucement le fourgon jusque dans la grange."
+      ],
+      "tip": "Pas besoin de payer 5 000 $. La garantie évite le combat et les frais immédiats ; les conséquences futures pour l’avion ne sont pas confirmées. Sauvegarde avant.",
+      "reward": "Paiement et accès à la fraise",
+      "source": [
+        "kyle"
+      ]
+    },
+    {
+      "g": "kyle",
+      "id": "29",
+      "title": "Manger la fraise mutante",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Grange de Kyle, fin de Produits dangereux",
+      "steps": [
+        "Écoute Kyle après avoir livré le fourgon.",
+        "Accepte sa fraise ou choisis le dialogue Fraises.",
+        "Vérifie l’affichage « endurance maximale augmentée »."
+      ],
+      "tip": "Ne refuse pas : le plateau peut être vide si tu reviens plus tard. Le bonus concerne le personnage qui la mange.",
+      "reward": "Endurance maximale permanente",
+      "source": [
+        "kyle",
+        "boost"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "story1",
+      "title": "Qu’est-ce qu’il y a dans le sac ?",
+      "status": "done",
+      "priority": "important",
+      "where": "Starlet Motel",
+      "steps": [
+        "Suivre la mission d’arrivée et les marqueurs.",
+        "Inspecter les objets et attendre les dialogues."
+      ],
+      "tip": "Fait : sept entrées du résumé de l’histoire confirmées sur ta photo.",
+      "reward": "Début du chapitre",
+      "source": [
+        "story"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "story2",
+      "title": "Installation au Starlet Motel",
+      "status": "done",
+      "priority": "important",
+      "where": "Port Gellhorn",
+      "steps": [
+        "Suivre les objectifs d’installation au motel.",
+        "Profiter des interactions et affiches disponibles."
+      ],
+      "tip": "Sept missions initiales validées ; titres français approximatifs quand non confirmés à l’écran.",
+      "reward": "Nouveau repaire",
+      "source": [
+        "story",
+        "miss"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "story3",
+      "title": "Girls’ Trip — trouver des antidouleurs",
+      "status": "done",
+      "priority": "important",
+      "where": "Starlet Motel / Port Gellhorn",
+      "steps": [
+        "Suivre Vicki et les objectifs de recherche.",
+        "Terminer la mission avant de revenir aux activités libres."
+      ],
+      "tip": "Déjà effectué d’après le récapitulatif et tes missions suivantes.",
+      "reward": "Progression histoire",
+      "source": [
+        "story"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "story4",
+      "title": "Moses — amener un véhicule",
+      "status": "done",
+      "priority": "important",
+      "where": "Garage Watkins Auto Parts",
+      "steps": [
+        "Suivre Moses.",
+        "Apprendre à scanner un véhicule, puis suivre les indications de déverrouillage."
+      ],
+      "tip": "Déjà effectué : Moses te confie des commandes.",
+      "reward": "Receleur de véhicules",
+      "source": [
+        "story",
+        "moses"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "story5",
+      "title": "Ambulance Chaser — déplacer l’ambulance",
+      "status": "done",
+      "priority": "important",
+      "where": "Port Gellhorn",
+      "steps": [
+        "Suivre le marqueur de l’ambulance.",
+        "La déplacer vers la destination demandée.",
+        "Valider l’objectif à l’écran."
+      ],
+      "tip": "Déjà effectué selon le suivi des sept missions.",
+      "reward": "Progression histoire",
+      "source": [
+        "story"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "story6",
+      "title": "Daily Driver — voler le Crawler",
+      "status": "done",
+      "priority": "important",
+      "where": "Trader’s Union, Gellhorn Avenue",
+      "steps": [
+        "Repère le Canis Crawler demandé.",
+        "Suis le tutoriel de vol du véhicule.",
+        "Livre-le et suis les instructions de Moses."
+      ],
+      "tip": "Déjà effectué : ses commandes spécifiques sont actives.",
+      "reward": "Moses et stockage",
+      "source": [
+        "story",
+        "moses"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "story7",
+      "title": "Slam Dunk — trouver des antidouleurs",
+      "status": "done",
+      "priority": "important",
+      "where": "Port Gellhorn / mobil-home de Dunk",
+      "steps": [
+        "Suis Dunk vers le fournisseur.",
+        "Accomplis les objectifs de la mission puis rejoins son mobil-home.",
+        "Valide le point de livraison."
+      ],
+      "tip": "Déjà effectué : Dunk est disponible comme receleur.",
+      "reward": "Revente de marchandises",
+      "source": [
+        "story",
+        "dunk"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "8",
+      "title": "Course matinale — Aller voir Jason",
+      "status": "todo",
+      "priority": "important",
+      "where": "Starlet Motel (icône maison rose)",
+      "steps": [
+        "Termine d’abord les tâches avec sablier.",
+        "Va dans la chambre de Jason.",
+        "Route vers Hank’s Waffles.",
+        "Suis les interactions demandées aux commerces : menace, récupération de l’argent, retour au véhicule avant la fin du chrono.",
+        "Sème la police et retourne au motel."
+      ],
+      "tip": "N’enchaîne pas les activités inutiles avant cette mission si tu veux débloquer les autres personnages. Pause café suit automatiquement.",
+      "reward": "Jason redevient jouable",
+      "source": [
+        "morning"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "9",
+      "title": "Pause café",
+      "status": "todo",
+      "priority": "important",
+      "where": "Motel, après Course matinale",
+      "steps": [
+        "Suis la scène du lendemain matin.",
+        "Termine les dialogues et les objectifs affichés.",
+        "Vérifie le compte BuckMe et la possibilité de changer de personnage."
+      ],
+      "tip": "Le changement de personnage devient libre et le plafond du compte passe à 100 000 $.",
+      "reward": "Changement de personnage et compte amélioré",
+      "source": [
+        "coffee"
+      ]
+    },
+    {
+      "g": "story",
+      "id": "vicki-story",
+      "title": "Braquer le patron de Vicki — Afternoon Delight",
+      "status": "wait",
+      "priority": "urgent",
+      "where": "Après Pause café, appel de Vicki",
+      "steps": [
+        "Attends le marqueur de Vicki et vérifie les missions disponibles.",
+        "Fais une sauvegarde manuelle avant de démarrer.",
+        "Suis les étapes de la préparation puis de la récupération de l’argent.",
+        "Attends la notification de paiement."
+      ],
+      "tip": "Les choix de la mission n’empêchent pas normalement le paiement de 10 000 $. Ne pas lancer le départ final juste après.",
+      "reward": "Progression et 10 000 $ annoncés",
+      "source": [
+        "story",
+        "bret"
+      ]
+    },
+    {
+      "g": "alvan",
+      "id": "alvan1",
+      "title": "Touristes disparus — lire les avis",
+      "status": "verify",
+      "priority": "important",
+      "where": "Bureau du motel ou 247 au sud de Delights",
+      "steps": [
+        "Lis les trois avis de disparition.",
+        "Appelle le numéro si le jeu le propose.",
+        "Sélectionne Touristes disparus de Gellhorn sur la carte."
+      ],
+      "tip": "La mission est déjà visible sur ta carte ; l’objectif précis est à vérifier.",
+      "reward": "Début de l’enquête",
+      "source": [
+        "alvan"
+      ]
+    },
+    {
+      "g": "alvan",
+      "id": "alvan2",
+      "title": "Trouver les photos de la salle des trophées",
+      "status": "todo",
+      "priority": "important",
+      "where": "Grand entrepôt au nord de Moses",
+      "steps": [
+        "Force l’ouverture du volet indiqué dans le jeu.",
+        "Entre dans la salle à gauche et examine les photos des trois casiers.",
+        "Note les indices ; l’ouverture au coin nord-est permet de revenir."
+      ],
+      "tip": "Fais une photo des indices si tu veux que je te guide précisément.",
+      "reward": "Trois lieux à rechercher",
+      "source": [
+        "alvan"
+      ]
+    },
+    {
+      "g": "alvan",
+      "id": "alvan3",
+      "title": "Photo de l’arbre — véhicule immergé",
+      "status": "todo",
+      "priority": "important",
+      "where": "Étang en forme de C entre l’aérodrome et Port Gellhorn",
+      "steps": [
+        "Trouve l’étang sur la carte.",
+        "Repère la voiture à moitié immergée au milieu.",
+        "Interagis avec elle puis signale le corps sur la ligne d’aide."
+      ],
+      "tip": "Le signalement est nécessaire, ne pars pas dès la découverte.",
+      "reward": "1/3 touristes",
+      "source": [
+        "alvan"
+      ]
+    },
+    {
+      "g": "alvan",
+      "id": "alvan4",
+      "title": "Photo de la casse — voiture rose",
+      "status": "todo",
+      "priority": "important",
+      "where": "Casse à l’est du Pay & Spray de Port Gellhorn",
+      "steps": [
+        "Repère le terrain clôturé.",
+        "Entre et cherche la voiture rose.",
+        "Ouvre le coffre puis utilise Signaler le corps."
+      ],
+      "tip": "Vérifie la confirmation de l’appel.",
+      "reward": "1/3 touristes",
+      "source": [
+        "alvan"
+      ]
+    },
+    {
+      "g": "alvan",
+      "id": "alvan5",
+      "title": "Photo du camping — plancher",
+      "status": "todo",
+      "priority": "important",
+      "where": "Camping abandonné près du château d’eau, à l’ouest de Hank’s Waffles",
+      "steps": [
+        "Entre dans la caravane indiquée par la photo.",
+        "Inspecte les lames du plancher.",
+        "Signale le corps et attends la mise à jour."
+      ],
+      "tip": "Les trois signalements permettent de poursuivre l’enquête.",
+      "reward": "1/3 touristes",
+      "source": [
+        "alvan"
+      ]
+    },
+    {
+      "g": "alvan",
+      "id": "alvan6",
+      "title": "Retourner à la salle des trophées",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Même entrepôt au nord de Moses",
+      "steps": [
+        "Attends le nouveau marqueur ou l’appel après les trois signalements.",
+        "Sauvegarde avant de revenir, joue seul de préférence.",
+        "Rentre par l’ouverture nord-est si le rideau est fermé.",
+        "Suis la confrontation jusqu’à sa conclusion."
+      ],
+      "tip": "Sans spoiler : garde les yeux ouverts et inspecte ce que tu peux récupérer à la fin.",
+      "reward": "Fin de l’enquête, souvenir possible",
+      "source": [
+        "alvan2"
+      ]
+    },
+    {
+      "g": "friends",
+      "id": "billy1",
+      "title": "Billy — Thrillbillies",
+      "status": "wait",
+      "priority": "important",
+      "where": "Thrillbilly Mud Club, après Pause café",
+      "steps": [
+        "Lis l’affiche de Billy au motel si nécessaire.",
+        "Rencontre Billy et suis son groupe.",
+        "Garde une conduite régulière et vise une bonne place, plutôt que de prendre des risques."
+      ],
+      "tip": "C’est une mission de personnage, distincte des courses répétitives ; tu peux la faire uniquement pour la suite.",
+      "reward": "Débloque le job suivant",
+      "source": [
+        "bret",
+        "story"
+      ]
+    },
+    {
+      "g": "friends",
+      "id": "billy2",
+      "title": "Billy — Twist Wrist, Smash, Grab",
+      "status": "wait",
+      "priority": "important",
+      "where": "Mud Club, après sa première mission",
+      "steps": [
+        "Attends le nouveau message de Billy.",
+        "Rejoins le groupe à moto et suis le fourgon blindé.",
+        "Utilise l’équipement demandé par le jeu pour accéder au butin.",
+        "Termine la fuite et récupère les récompenses."
+      ],
+      "tip": "Les autres missions de Billy arrivent plus tard ; ne bloque pas ton chapitre pour elles.",
+      "reward": "Argent et moto",
+      "source": [
+        "bret"
+      ]
+    },
+    {
+      "g": "friends",
+      "id": "bret1",
+      "title": "Bret — Veteran Hunted",
+      "status": "wait",
+      "priority": "reward",
+      "where": "Avec Jason seul, après Pause café",
+      "steps": [
+        "Change de personnage pour Jason.",
+        "Attends le message de Bret puis va au marqueur.",
+        "Suis le tutoriel de chasse et récupère le fusil.",
+        "Vérifie les défis débloqués."
+      ],
+      "tip": "La chasse répétitive peut attendre, mais fais sa première mission.",
+      "reward": "Fusil et contrats de chasse",
+      "source": [
+        "bret",
+        "story"
+      ]
+    },
+    {
+      "g": "friends",
+      "id": "vicki",
+      "title": "Vicki — rencontre et danse spéciale",
+      "status": "verify",
+      "priority": "important",
+      "where": "Delights Cabaret, Port Gellhorn",
+      "steps": [
+        "Vérifie les messages de Vicki et les interactions du club.",
+        "Si une rencontre spéciale apparaît, termine-la avant le départ.",
+        "Ne confonds pas cette interaction avec le braquage principal de son patron."
+      ],
+      "tip": "Ne valide pas la rencontre si tu as seulement visité le club.",
+      "reward": "Scène secondaire éventuelle",
+      "source": [
+        "bret"
+      ]
+    },
+    {
+      "g": "friends",
+      "id": "kirk1",
+      "title": "Kirk — chercher le Skunk Ape",
+      "status": "verify",
+      "priority": "important",
+      "where": "Marais de Mariana, de nuit",
+      "steps": [
+        "Lis une affiche de Kirk, par exemple chez Skeeter’s à Hamlet.",
+        "Appelle-le et attends la nuit.",
+        "Rejoins le marqueur ; suis ses indications et utilise la concentration pour repérer les indices."
+      ],
+      "tip": "Si tu as commencé au chapitre 1, vérifie tes SMS avant de recommencer.",
+      "reward": "Débloque les effigies",
+      "source": [
+        "kirk"
+      ]
+    },
+    {
+      "g": "friends",
+      "id": "kirk2",
+      "title": "Kirk — chercher les trois effigies",
+      "status": "todo",
+      "priority": "important",
+      "where": "Pelican Valley",
+      "steps": [
+        "Sélectionne la quête de Kirk sur la carte.",
+        "Dans chacune des trois zones, utilise Focus pour repérer l’effigie dans les arbres.",
+        "Étudie chaque effigie avec l’interaction d’observation.",
+        "Attends le message de confirmation."
+      ],
+      "tip": "La troisième mission peut nécessiter plusieurs jours en jeu.",
+      "reward": "Accès à la finale",
+      "source": [
+        "kirk"
+      ]
+    },
+    {
+      "g": "friends",
+      "id": "kirk3",
+      "title": "Kirk — aider à trouver Mr. Mangrove",
+      "status": "wait",
+      "priority": "reward",
+      "where": "Cottonmouth Lake, Lucia seule, de nuit",
+      "steps": [
+        "Attends le message après les effigies.",
+        "Va au rendez-vous de nuit avec Lucia.",
+        "Monte dans l’hélicoptère et récupère le fusil spécial.",
+        "Suis la mission jusqu’au choix final."
+      ],
+      "tip": "Sauvegarde avant le choix. Le fusil unique est conservé quel que soit le choix rapporté ; la récompense d’argent varie.",
+      "reward": "Mister Mangrove Laird 350",
+      "source": [
+        "kirk",
+        "kirk2"
+      ]
+    },
+    {
+      "g": "friends",
+      "id": "wyman-ultimate",
+      "title": "Wyman — véhicules (Ultimate uniquement)",
+      "status": "verify",
+      "priority": "optional",
+      "where": "Parking du motel / messages de Wyman",
+      "steps": [
+        "Vérifie que ton édition inclut cette quête.",
+        "Après avoir parlé à Wyman, suis uniquement les demandes qui apparaissent dans ton jeu.",
+        "Marque les livraisons à mesure si elles sont disponibles."
+      ],
+      "tip": "Optionnel : si tu n’as pas l’Ultimate, laisse cet objectif de côté.",
+      "reward": "Contenu bonus selon édition",
+      "source": [
+        "story",
+        "miss"
+      ]
+    },
+    {
+      "g": "secrets",
+      "id": "ufo1",
+      "title": "OVNI — déclencher l’enlèvement",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Route ouest du Starlet Motel, seul après minuit",
+      "steps": [
+        "Fais une sauvegarde manuelle.",
+        "Roule seul de nuit et cherche une voiture abandonnée aux feux clignotants.",
+        "Suis le sentier et les vêtements vers les bois.",
+        "Si l’événement ne se déclenche pas, reviens une autre nuit."
+      ],
+      "tip": "Choisis le personnage que tu veux améliorer : la récompense concerne celui qui commence l’événement.",
+      "reward": "Début de trois étapes",
+      "source": [
+        "boost",
+        "ufo"
+      ]
+    },
+    {
+      "g": "secrets",
+      "id": "ufo2",
+      "title": "OVNI — rêve et code du bunker",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Lit du repaire, même personnage",
+      "steps": [
+        "Après l’enlèvement, dors avec le même personnage.",
+        "Dans le rêve, suis les lumières jusqu’au clavier.",
+        "Compte les traits au-dessus du clavier et note les quatre chiffres de TA partie.",
+        "Inspecte le panneau de boutons et relève le motif."
+      ],
+      "tip": "Le digicode varie selon les sauvegardes. Le guide GTA Base indique une séquence de boutons 3-2-4-4-3-2-2-1 ; vérifie le repère gauche/droite et ton rêve.",
+      "reward": "Code et puzzle mémorisés",
+      "source": [
+        "ufo"
+      ]
+    },
+    {
+      "g": "secrets",
+      "id": "ufo3",
+      "title": "OVNI — libérer l’extraterrestre",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Bunker isolé de Pelican Valley, antenne radio",
+      "steps": [
+        "Fais une sauvegarde en arrivant.",
+        "Retrouve le bunker grâce aux indices du rêve.",
+        "Entre ton code personnel puis reproduis la séquence du panneau.",
+        "Suis les objectifs de libération et transporte l’extraterrestre vers la sortie."
+      ],
+      "tip": "Respecte les étapes dans l’ordre ; ne change pas de personnage au milieu.",
+      "reward": "Santé, endurance et concentration max ; trophée",
+      "source": [
+        "ufo",
+        "boost"
+      ]
+    },
+    {
+      "g": "secrets",
+      "id": "hell",
+      "title": "Maison de l’enfer — Circles of Hell",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Nord de Port Gellhorn, garage éclairé en rouge, nuit",
+      "steps": [
+        "Sauvegarde et viens seul, sans ton partenaire.",
+        "Repère le garage ouvert, puis parle aux personnes à l’intérieur.",
+        "Suis le parcours de l’événement et utilise les armes/soins à disposition.",
+        "Survis au combat final puis vérifie la récompense."
+      ],
+      "tip": "Si le garage est fermé, essaie une autre nuit. Avant le combat, vérifie vie maximale et munitions.",
+      "reward": "Santé max permanente, Hellspawn Comshot 12, tenue et tatouage",
+      "source": [
+        "boost"
+      ]
+    },
+    {
+      "g": "secrets",
+      "id": "flush",
+      "title": "The Final Flush — No Flushers",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Affiche QR (toilettes publiques de Corsair Key), Frank’s Waffles",
+      "steps": [
+        "Scanne avec WAiNK l’affiche Stop! Don’t Flush.",
+        "Réponds TRUTH au SMS reçu, puis va chez Frank’s Waffles à Tequesta au rendez-vous nocturne.",
+        "Utilise le code de dialogue 00-00-02.",
+        "Suis le docteur, résous le panneau en suivant les indices du guide, puis entre toi-même dans la chambre de la machine après lui."
+      ],
+      "tip": "Sauvegarde avant la fin : l’endurance est accordée au personnage qui termine cette quête.",
+      "reward": "Endurance maximale permanente",
+      "source": [
+        "flush",
+        "boost"
+      ]
+    },
+    {
+      "g": "secrets",
+      "id": "mushroom",
+      "title": "Labyrinthe des champignons",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Rive sud-est de Lake Tallaloko, nord de Millport",
+      "steps": [
+        "Cherche le petit camp et le conteneur orange ouvert.",
+        "Interagis avec le paquet sur l’établi.",
+        "Traverse le parcours de plateformes en prenant ton temps.",
+        "Termine le labyrinthe puis vérifie la notification."
+      ],
+      "tip": "C’est un bonus permanent pour le personnage qui termine cette activité.",
+      "reward": "Endurance max et tatouage Mind Maze",
+      "source": [
+        "boost"
+      ]
+    },
+    {
+      "g": "secrets",
+      "id": "meditation",
+      "title": "Méditations — bonus de concentration",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Carte → Exploration → Méditer à travers la Leonida",
+      "steps": [
+        "Sélectionne un lieu de méditation.",
+        "Rends-toi jusqu’au marqueur, seul si l’interaction l’exige.",
+        "Médite puis attends la confirmation de progression.",
+        "Répète aux autres points déjà découverts."
+      ],
+      "tip": "Contrairement aux loisirs répétitifs, ces lieux améliorent la concentration maximale.",
+      "reward": "Concentration permanente",
+      "source": [
+        "boost"
+      ],
+      "sub": [
+        "Rochers rouges",
+        "Pierres usées",
+        "Marais",
+        "Falaise saillante",
+        "Moulin à eau",
+        "Cascade",
+        "Bord de mer",
+        "Sable fin"
+      ]
+    },
+    {
+      "g": "range",
+      "id": "range-access",
+      "title": "Accéder au stand Rodgers Ranch",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Nord-est de Port Gellhorn",
+      "steps": [
+        "Parle au vendeur et prends le laissez-passer à 5 $.",
+        "Ouvre les parcours de tir.",
+        "Utilise tes armes ou loue celles requises pour 10 $ par tentative.",
+        "Commence par le marché débutant."
+      ],
+      "tip": "Chaque tentative fait progresser la concentration ; ne te décourage pas si tu rates l’or.",
+      "reward": "Accès aux 6 séries",
+      "source": [
+        "gun"
+      ]
+    },
+    {
+      "g": "range",
+      "id": "range-market",
+      "title": "Marché — 4 niveaux",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Rodgers Ranch",
+      "steps": [
+        "Sélectionne le parcours Marché.",
+        "Pistolet aux 4 niveaux. Privilégie la vitesse ; inutile de viser systématiquement le centre rouge.",
+        "Rejoue les niveaux jusqu’à obtenir l’or ; coche chaque médaille dans cette fiche."
+      ],
+      "tip": "Touches rapides, temps court.",
+      "reward": "4 médailles d’or et déblocages du parcours",
+      "source": [
+        "gun",
+        "gunreward"
+      ],
+      "sub": [
+        "Débutant",
+        "Intermédiaire",
+        "Avancé",
+        "Maître"
+      ],
+      "medal": true
+    },
+    {
+      "g": "range",
+      "id": "range-zombie",
+      "title": "Zombies — 4 niveaux",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Rodgers Ranch",
+      "steps": [
+        "Sélectionne le parcours Zombies.",
+        "Débutant : mitraillette, tirs au corps pour le multiplicateur ; intermédiaire et maître : fusil à pompe, vise la tête ; avancé : fusil d’assaut.",
+        "Rejoue les niveaux jusqu’à obtenir l’or ; coche chaque médaille dans cette fiche."
+      ],
+      "tip": "Évite qu’une rafale traverse une cible déjà détruite et casse ton multiplicateur.",
+      "reward": "4 médailles d’or et déblocages du parcours",
+      "source": [
+        "gun",
+        "gunreward"
+      ],
+      "sub": [
+        "Débutant",
+        "Intermédiaire",
+        "Avancé",
+        "Maître"
+      ],
+      "medal": true
+    },
+    {
+      "g": "range",
+      "id": "range-hunt",
+      "title": "Chasse — 4 niveaux",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Rodgers Ranch",
+      "steps": [
+        "Sélectionne le parcours Chasse.",
+        "Petites cibles : touche la tête. Grands ours : plusieurs impacts au corps avant la zone faible. Armes : pistolet, pompe, tactique, pistolet.",
+        "Rejoue les niveaux jusqu’à obtenir l’or ; coche chaque médaille dans cette fiche."
+      ],
+      "tip": "Maître : évite tout raté, construis le multiplicateur sur les gros animaux.",
+      "reward": "4 médailles d’or et déblocages du parcours",
+      "source": [
+        "gun",
+        "gunreward"
+      ],
+      "sub": [
+        "Débutant",
+        "Intermédiaire",
+        "Avancé",
+        "Maître"
+      ],
+      "medal": true
+    },
+    {
+      "g": "range",
+      "id": "range-saloon",
+      "title": "Saloon — 4 niveaux",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Rodgers Ranch",
+      "steps": [
+        "Sélectionne le parcours Saloon.",
+        "Débutant/avancé : revolver ; intermédiaire/maître : fusil tactique. Alterne impacts au corps, puis tête sur les cibles du jeu.",
+        "Rejoue les niveaux jusqu’à obtenir l’or ; coche chaque médaille dans cette fiche."
+      ],
+      "tip": "En maître, priorise les cibles rapides et la précision ; le blindé nécessite plusieurs impacts.",
+      "reward": "4 médailles d’or et déblocages du parcours",
+      "source": [
+        "gun",
+        "gunreward"
+      ],
+      "sub": [
+        "Débutant",
+        "Intermédiaire",
+        "Avancé",
+        "Maître"
+      ],
+      "medal": true
+    },
+    {
+      "g": "range",
+      "id": "range-cops",
+      "title": "Policiers et voleurs — 4 niveaux",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Rodgers Ranch",
+      "steps": [
+        "Sélectionne le parcours Policiers et voleurs.",
+        "Fusil de précision aux quatre niveaux. Vise la tête des cibles autorisées ; en avancé, évite absolument le policier.",
+        "Rejoue les niveaux jusqu’à obtenir l’or ; coche chaque médaille dans cette fiche."
+      ],
+      "tip": "Recharge pendant les pauses entre les apparitions.",
+      "reward": "4 médailles d’or et déblocages du parcours",
+      "source": [
+        "gun",
+        "gunreward"
+      ],
+      "sub": [
+        "Débutant",
+        "Intermédiaire",
+        "Avancé",
+        "Maître"
+      ],
+      "medal": true
+    },
+    {
+      "g": "range",
+      "id": "range-alien",
+      "title": "Extraterrestres — 4 niveaux",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Rodgers Ranch",
+      "steps": [
+        "Sélectionne le parcours Extraterrestres.",
+        "Pistolet ou revolver ; avancé : mitraillette ou fusil d’assaut. Deux impacts au corps puis un à la tête sur chaque cible.",
+        "Rejoue les niveaux jusqu’à obtenir l’or ; coche chaque médaille dans cette fiche."
+      ],
+      "tip": "Garde le multiplicateur, évite les tirs manqués.",
+      "reward": "4 médailles d’or et déblocages du parcours",
+      "source": [
+        "gun",
+        "gunreward"
+      ],
+      "sub": [
+        "Débutant",
+        "Intermédiaire",
+        "Avancé",
+        "Maître"
+      ],
+      "medal": true
+    },
+    {
+      "g": "range",
+      "id": "nightmare",
+      "title": "Débloquer et acheter Nightmare KZ-59",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Boutique du stand Rodgers Ranch",
+      "steps": [
+        "Obtiens l’or sur les 24 épreuves du stand.",
+        "Vérifie la notification de concentration maximum augmentée et de kit d’arme.",
+        "Ouvre la boutique et achète la Nightmare KZ-59 si tu veux la conserver."
+      ],
+      "tip": "Le fusil est débloqué à l’achat, pas forcément donné gratuitement. Prix rapporté : 2 630 $.",
+      "reward": "Fusil d’assaut exclusif + concentration max",
+      "source": [
+        "gunreward"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "fishing-shacks",
+      "title": "Cabanes de pêche — Kingfishers",
+      "status": "done",
+      "priority": "important",
+      "where": "Wetman Bay",
+      "steps": [
+        "Inspecte le repaire et récupère les objets indiqués.",
+        "Vérifie les caisses et armes dans les bâtiments.",
+        "Quitte le site après validation."
+      ],
+      "tip": "Coche visible sur ta capture. Vérifie séparément le fusil unique si tu ne l’as pas ramassé.",
+      "reward": "Butin / Kingfishers W-22 selon le guide",
+      "source": [
+        "gang"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "fishing-rifle",
+      "title": "Vérifier le Kingfishers W-22",
+      "status": "verify",
+      "priority": "reward",
+      "where": "Cabanes de pêche ou casier d’armes",
+      "steps": [
+        "Ouvre Progression → Armes ou ton casier.",
+        "Recherche le Kingfishers W-22.",
+        "Si absent, retourne au repaire et vérifie les emplacements du guide."
+      ],
+      "tip": "Le repaire est validé mais cela ne prouve pas que chaque objet unique a été récupéré.",
+      "reward": "Fusil unique",
+      "source": [
+        "gang"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "sunrise",
+      "title": "Aire de camping-cars Sunrise",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Kingfishers, Grassrivers",
+      "steps": [
+        "Choisis le repaire dans Opérations illégales.",
+        "Sauvegarde, repère les objectifs et reste à couvert pendant la mission.",
+        "Cherche le coffre dans le bâtiment près du quai ; code rapporté 6769.",
+        "Inspecte les objets rares et sors après l’objectif."
+      ],
+      "tip": "Les guides ne s’accordent pas toujours sur les armes et codes. Vérifie les indices locaux ou le détail de la carte.",
+      "reward": "Butin et objet rare possible",
+      "source": [
+        "gang",
+        "codes"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "kingpin",
+      "title": "Kingpin Bowling",
+      "status": "todo",
+      "priority": "urgent",
+      "where": "Port Gellhorn, Kolt & Associates",
+      "steps": [
+        "Si la mission temporaire apparaît après Pause café, prends-la.",
+        "Sauvegarde, suis les objectifs et inspecte le bureau.",
+        "Coffre : code rapporté 0300, à vérifier sur place.",
+        "Cherche la montre de luxe et la mallette du fusil sur la table de billard.",
+        "Quitte par l’issue indiquée."
+      ],
+      "tip": "Privilégie la mission scénarisée avant de braquer le lieu en exploration libre.",
+      "reward": "Gutterball Moreland 850 et montre",
+      "source": [
+        "optional",
+        "codes"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "kingpin-gun",
+      "title": "Récupérer Gutterball Moreland 850",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Kingpin Bowling",
+      "steps": [
+        "Pendant le braquage, repère la table de billard.",
+        "Ouvre la mallette de l’arme.",
+        "Vérifie le nom dans Progression → Armes après être sorti."
+      ],
+      "tip": "Ce n’est pas garanti par la simple réalisation du braquage.",
+      "reward": "Fusil à pompe unique",
+      "source": [
+        "optional"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "kingpin-watch",
+      "title": "Récupérer la montre Crowex Octane Orca",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Kingpin Bowling",
+      "steps": [
+        "Fouille la petite table indiquée dans le guide.",
+        "Ramasse la montre de luxe avant de quitter le site."
+      ],
+      "tip": "Ne la confonds pas avec les liasses ou le contenu du coffre.",
+      "reward": "Montre rare",
+      "source": [
+        "optional"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "brooks",
+      "title": "Brooks Boatworks",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Port Gellhorn, Kolt & Associates",
+      "steps": [
+        "Sélectionne le site dans Opérations illégales.",
+        "Inspecte les zones d’intérêt, caisses et coffre.",
+        "Code rapporté 6823 ; vérifie le code dans ton jeu.",
+        "Vérifie la mallette/arme unique avant de quitter le site."
+      ],
+      "tip": "Attends d’avoir une bonne réserve de soins. Codes et butin peuvent varier selon les guides.",
+      "reward": "Butin / Clunker 556 possible",
+      "source": [
+        "gang",
+        "codes"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "farmfix",
+      "title": "Complexe rural — laboratoire de méth",
+      "status": "todo",
+      "priority": "reward",
+      "where": "Final Chapter, est d’Ambrosia",
+      "steps": [
+        "Termine d’abord la négociation et livraison pour Kyle.",
+        "Reviens ensuite au repaire si l’opération reste disponible.",
+        "Inspecte le coffre ; code rapporté 2121.",
+        "Cherche le butin et les armes indiqués par le détail du site."
+      ],
+      "tip": "Évite de mêler ce braquage à la mission de Kyle ; sauvegarde avant.",
+      "reward": "Butin et arme potentielle",
+      "source": [
+        "gang",
+        "codes",
+        "kyle"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "exotic",
+      "title": "Façade d’animaux exotiques",
+      "status": "done",
+      "priority": "important",
+      "where": "Autres criminels",
+      "steps": [
+        "Suivre les objectifs du repaire et inspecter les objets de valeur.",
+        "Vérifier l’état du repaire sur la carte."
+      ],
+      "tip": "Déjà validée : coche sur ta capture.",
+      "reward": "Opération terminée",
+      "source": [
+        "gang"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "avery",
+      "title": "Braquer Avery Pawn",
+      "status": "wait",
+      "priority": "urgent",
+      "where": "Crossroad Park Mall, Port Gellhorn",
+      "steps": [
+        "Après Pause café, cherche la mission optionnelle correspondante.",
+        "Sauvegarde, suis ses objectifs et les interactions du jeu.",
+        "Ramasse les objets de valeur et quitte la zone avec ton partenaire."
+      ],
+      "tip": "Ne laisse pas expirer une éventuelle icône sablier.",
+      "reward": "Butin et progression de relation",
+      "source": [
+        "optional"
+      ]
+    },
+    {
+      "g": "gang",
+      "id": "impound",
+      "title": "Récupérer la voiture de Lucia à la fourrière",
+      "status": "wait",
+      "priority": "urgent",
+      "where": "Port Gellhorn, après Course matinale et Pause café",
+      "steps": [
+        "Une fois le marqueur actif, consulte Scooter Bros → véhicules en fourrière.",
+        "Si disponible, récupère la Ruiner pour 100 $ plus livraison.",
+        "Sinon suis la mission sur place puis quitte la zone et conserve le véhicule."
+      ],
+      "tip": "La solution via Scooter Bros évite la poursuite si le jeu la propose.",
+      "reward": "Imponte 82 Ruiner",
+      "source": [
+        "optional"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "motel-mag1",
+      "title": "Help Me Help You Help Me",
+      "status": "done",
+      "priority": "urgent",
+      "where": "Comptoir de la réception",
+      "steps": [
+        "Inspecte le bureau de Linda.",
+        "Ramasse le magazine indiqué."
+      ],
+      "tip": "Les cinq objets du motel sont confirmés récupérés dans ton suivi (13 à 17).",
+      "reward": "Magazine",
+      "source": [
+        "miss"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "motel-mag2",
+      "title": "Wizard Wang",
+      "status": "done",
+      "priority": "urgent",
+      "where": "Comptoir de la cafétéria près de la fenêtre / radio",
+      "steps": [
+        "Repère le magazine puis ajoute-le à la collection."
+      ],
+      "tip": "Déjà validé dans le groupe 13 à 17.",
+      "reward": "Magazine",
+      "source": [
+        "miss"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "motel-card1",
+      "title": "Carte Vicki",
+      "status": "done",
+      "priority": "urgent",
+      "where": "Toilettes du bureau de réception",
+      "steps": [
+        "Cherche au sol près des toilettes.",
+        "Ramasse la carte."
+      ],
+      "tip": "Déjà validée dans le groupe du motel.",
+      "reward": "Carte Delights Dancers",
+      "source": [
+        "miss"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "motel-card2",
+      "title": "Carte Victor Maravilla",
+      "status": "done",
+      "priority": "urgent",
+      "where": "Réfrigérateur, cuisine / salon du motel",
+      "steps": [
+        "Inspecte le frigo et récupère la carte."
+      ],
+      "tip": "Déjà validée dans le groupe du motel.",
+      "reward": "Carte à collectionner",
+      "source": [
+        "miss"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "motel-card3",
+      "title": "Carte Bryson Powers",
+      "status": "done",
+      "priority": "urgent",
+      "where": "Buanderie, sur une machine à laver",
+      "steps": [
+        "Depuis la chambre, repère la première salle sur la droite.",
+        "Ramasse la carte sur la machine."
+      ],
+      "tip": "Déjà validée dans le groupe du motel.",
+      "reward": "Carte à collectionner",
+      "source": [
+        "miss"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "rent",
+      "title": "Frais de nuitée — Linda",
+      "status": "verify",
+      "priority": "important",
+      "where": "Réception du motel",
+      "steps": [
+        "Parle à Linda et vérifie que la formalité de la chambre est faite.",
+        "Vérifie la notification ou le statut de la mission."
+      ],
+      "tip": "Tu as déjà confirmé plusieurs tâches n°18–26 et 30–32, mais les titres exacts ne sont plus tous accessibles. Coche seulement si tu reconnais celle-ci. Une tâche expirée ne peut pas toujours être relancée.",
+      "reward": "Vérification / récompense éventuelle",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "nurse",
+      "title": "Jouer à l’infirmière",
+      "status": "verify",
+      "priority": "important",
+      "where": "Chambre 06",
+      "steps": [
+        "Parle à Jason et vérifie si la tâche est encore disponible.",
+        "Vérifie la notification ou le statut de la mission."
+      ],
+      "tip": "Tu as déjà confirmé plusieurs tâches n°18–26 et 30–32, mais les titres exacts ne sont plus tous accessibles. Coche seulement si tu reconnais celle-ci. Une tâche expirée ne peut pas toujours être relancée.",
+      "reward": "Vérification / récompense éventuelle",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "pills",
+      "title": "Chercher des pilules au motel",
+      "status": "verify",
+      "priority": "important",
+      "where": "Chambres 08 et 10",
+      "steps": [
+        "Vérifie les anciennes interactions avec Danny puis Vicki.",
+        "Vérifie la notification ou le statut de la mission."
+      ],
+      "tip": "Tu as déjà confirmé plusieurs tâches n°18–26 et 30–32, mais les titres exacts ne sont plus tous accessibles. Coche seulement si tu reconnais celle-ci. Une tâche expirée ne peut pas toujours être relancée.",
+      "reward": "Vérification / récompense éventuelle",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "gunpick",
+      "title": "Récupérer une arme",
+      "status": "verify",
+      "priority": "important",
+      "where": "Gellhorn Outfitters",
+      "steps": [
+        "Utilise le casier ou achète une arme demandée par la mission.",
+        "Vérifie la notification ou le statut de la mission."
+      ],
+      "tip": "Tu as déjà confirmé plusieurs tâches n°18–26 et 30–32, mais les titres exacts ne sont plus tous accessibles. Coche seulement si tu reconnais celle-ci. Une tâche expirée ne peut pas toujours être relancée.",
+      "reward": "Vérification / récompense éventuelle",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "look",
+      "title": "Nouveau look",
+      "status": "verify",
+      "priority": "important",
+      "where": "Pearl House Hair Salon",
+      "steps": [
+        "Change coiffure, couleur ou maquillage selon le marqueur.",
+        "Vérifie la notification ou le statut de la mission."
+      ],
+      "tip": "Tu as déjà confirmé plusieurs tâches n°18–26 et 30–32, mais les titres exacts ne sont plus tous accessibles. Coche seulement si tu reconnais celle-ci. Une tâche expirée ne peut pas toujours être relancée.",
+      "reward": "Vérification / récompense éventuelle",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "outfit",
+      "title": "Comment je suis ?",
+      "status": "verify",
+      "priority": "important",
+      "where": "Bargain World",
+      "steps": [
+        "Achète un haut et un bas, conformément à l’objectif.",
+        "Vérifie la notification ou le statut de la mission."
+      ],
+      "tip": "Tu as déjà confirmé plusieurs tâches n°18–26 et 30–32, mais les titres exacts ne sont plus tous accessibles. Coche seulement si tu reconnais celle-ci. Une tâche expirée ne peut pas toujours être relancée.",
+      "reward": "Vérification / récompense éventuelle",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "jason-gym",
+      "title": "Musculation — Jason",
+      "status": "verify",
+      "priority": "important",
+      "where": "Équipements près de la piscine du motel",
+      "steps": [
+        "Après son rétablissement, fais quelques exercices et vérifie sa force.",
+        "Vérifie la notification ou le statut de la mission."
+      ],
+      "tip": "Tu as déjà confirmé plusieurs tâches n°18–26 et 30–32, mais les titres exacts ne sont plus tous accessibles. Coche seulement si tu reconnais celle-ci. Une tâche expirée ne peut pas toujours être relancée.",
+      "reward": "Vérification / récompense éventuelle",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "lucia-gym",
+      "title": "Musculation — Lucia",
+      "status": "verify",
+      "priority": "important",
+      "where": "Équipements près de la piscine du motel",
+      "steps": [
+        "Utilise les appareils et vérifie les statistiques de force.",
+        "Vérifie la notification ou le statut de la mission."
+      ],
+      "tip": "Tu as déjà confirmé plusieurs tâches n°18–26 et 30–32, mais les titres exacts ne sont plus tous accessibles. Coche seulement si tu reconnais celle-ci. Une tâche expirée ne peut pas toujours être relancée.",
+      "reward": "Vérification / récompense éventuelle",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "motel",
+      "id": "hat",
+      "title": "Chapeau de cowboy",
+      "status": "verify",
+      "priority": "important",
+      "where": "Vide-grenier d’Orchard Avenue",
+      "steps": [
+        "Cherche le stand de vente et le chapeau sur le canapé si disponible.",
+        "Vérifie la notification ou le statut de la mission."
+      ],
+      "tip": "Tu as déjà confirmé plusieurs tâches n°18–26 et 30–32, mais les titres exacts ne sont plus tous accessibles. Coche seulement si tu reconnais celle-ci. Une tâche expirée ne peut pas toujours être relancée.",
+      "reward": "Vérification / récompense éventuelle",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "animal",
+      "title": "Animal Crackers — Grayson",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Grayson",
+      "steps": [
+        "Va au marqueur d’activité et lis les règles avant de commencer.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "boone",
+      "title": "Courses à élimination directe — Boone Speedway",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Boone Speedway",
+      "steps": [
+        "Choisis un véhicule maniable et apprends le tracé ; valide l’épreuve à l’arrivée.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "gellhorn-race",
+      "title": "Présentation du circuit",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Gellhorn Motorsports Park",
+      "steps": [
+        "Suis la présentation du circuit et les chronos proposés.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "drone",
+      "title": "Drones Top Fun",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Draper Island",
+      "steps": [
+        "Lis les commandes de vol puis passe les checkpoints à vitesse régulière.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "golf",
+      "title": "King Gator Adventure Golf",
+      "status": "todo",
+      "priority": "optional",
+      "where": "King Gator",
+      "steps": [
+        "Ajuste direction et puissance avant chaque coup.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "fishing",
+      "title": "Pêche — zones découvertes",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Carte → Activités → Zones de pêche",
+      "steps": [
+        "Sélectionne une zone débloquée, utilise le matériel approprié et suis les indications du jeu.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ],
+      "sub": [
+        "Poisson bonbon (verrouillé sur ta carte)",
+        "Tarpon de l’Atlantique (verrouillé)",
+        "Thon jaune (verrouillé)",
+        "Sparisoma viride",
+        "Grand barracuda (verrouillé)",
+        "Mahi-Mahi (verrouillé)"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "clubs",
+      "title": "Clubs et bars",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Delights Cabaret, NINE1NINE, The Rusty Anchor",
+      "steps": [
+        "Visite les lieux accessibles et effectue les interactions qui t’intéressent.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "bret-decks",
+      "title": "Les 15 contrats de chasse de Bret",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Carte / messages de Bret",
+      "steps": [
+        "Après Veteran Hunted, consulte sa liste et traite les contrats selon les espèces et zones indiquées.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ],
+      "sub": [
+        "Contrat 1",
+        "Contrat 2",
+        "Contrat 3",
+        "Contrat 4",
+        "Contrat 5",
+        "Contrat 6",
+        "Contrat 7",
+        "Contrat 8",
+        "Contrat 9",
+        "Contrat 10",
+        "Contrat 11",
+        "Contrat 12",
+        "Contrat 13",
+        "Contrat 14",
+        "Contrat 15"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "basket",
+      "title": "Panier de basket-ball",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Carte → Exploration → Paniers",
+      "steps": [
+        "Va au panier découvert et suis les commandes pour marquer.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "submarine",
+      "title": "Plongée — Nuestra Señora del Ocio",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Carte → Découvertes sous-marines",
+      "steps": [
+        "Sélectionne l’épave, équipe ton personnage et cherche les objets du site avec le détecteur selon les objectifs de Kenton.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "collections",
+      "title": "Cartes, magazines et flamants roses",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Progression → Collections",
+      "steps": [
+        "Consulte les collections, récupère les objets au fil de tes trajets, puis vérifie ceux qui restent.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "scan",
+      "title": "Scanner les véhicules et observer les animaux",
+      "status": "todo",
+      "priority": "optional",
+      "where": "WAiNK et jumelles",
+      "steps": [
+        "Scanne les véhicules nouveaux et étudie les animaux quand tu en croises.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "shops",
+      "title": "Prêteurs sur gages",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Avery Pawn, Buck’s Jewelry & Pawn, Pawn Stash, Vice City Pawn, Down Town Pawn, Hamlet Pawn",
+      "steps": [
+        "Visite seulement les boutiques utiles pour tes ventes et collections.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "stunts",
+      "title": "Autres cascades",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Carte → Exploration → Cascades",
+      "steps": [
+        "Approche avec un véhicule approprié et un élan régulier ; vérifie le statut après réception.",
+        "Vérifie la progression dans le menu associé."
+      ],
+      "tip": "À garder pour plus tard : tu as indiqué ne pas vouloir t’imposer les activités répétitives.",
+      "reward": "Progression facultative",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "stunt-east",
+      "title": "Cascade — pont de Key Lento est",
+      "status": "done",
+      "priority": "optional",
+      "where": "Pont de Key Lento",
+      "steps": [
+        "Prends le saut côté est et réceptionne le véhicule.",
+        "Vérifie la rubrique Terminé."
+      ],
+      "tip": "Confirmé par ta capture.",
+      "reward": "Cascade réalisée",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "stunt-west",
+      "title": "Cascade — pont de Key Lento ouest",
+      "status": "done",
+      "priority": "optional",
+      "where": "Pont de Key Lento",
+      "steps": [
+        "Prends le saut côté ouest et réceptionne le véhicule.",
+        "Vérifie la rubrique Terminé."
+      ],
+      "tip": "Confirmé par ta capture.",
+      "reward": "Cascade réalisée",
+      "source": [
+        "collection"
+      ]
+    },
+    {
+      "g": "optional",
+      "id": "small-stores",
+      "title": "36 commerces braquables repérés",
+      "status": "todo",
+      "priority": "optional",
+      "where": "Carte → Braquages → Braquages",
+      "steps": [
+        "Sélectionne un commerce dans la liste si tu veux le faire.",
+        "Suis les objectifs du jeu et quitte la zone après validation.",
+        "Coche chaque commerce terminé individuellement si tu le souhaites."
+      ],
+      "tip": "Le 36/36 sur ta photo indique la position dans le menu, pas la réalisation. Les petits commerces restent facultatifs dans notre parcours.",
+      "reward": "Argent / progression des braquages",
+      "source": [
+        "story",
+        "collection"
+      ],
+      "sub": [
+        "Ambrosia Liquors",
+        "Tucker’s Citrus Farms",
+        "Cane Grocery",
+        "Supérette Xero — Ambrosia",
+        "247 — Emerald Springs",
+        "Supérette Alpha — Gellhorn",
+        "Hank’s Waffles",
+        "Uncle Jack’s Liquor — Port Gellhorn",
+        "247 — Port Gellhorn",
+        "Dale’s Shopwell",
+        "247 — Belville",
+        "Sarena’s Bargain Store",
+        "Eager Beaver Express",
+        "Supérette Xero — Belville",
+        "Huck’s Pump N Go",
+        "Vetiver Minimarket",
+        "Zak’s Liquor",
+        "Dutch Courage",
+        "Supérette Xero — Crosstown",
+        "Hugo’s Quick-Mart",
+        "XYZ Market",
+        "Supérette Xero — Grassrivers",
+        "Leonida Truck Stop",
+        "Supérette LTD — Hamlet",
+        "Jim’s Mini Mart",
+        "247 — Hamlet",
+        "Ramon’s Groceries",
+        "Righto Cash & Carry",
+        "Supérette Poppers",
+        "Globe Oil Food Center — Hamlet (nom tronqué sur capture)",
+        "Marbles — Key Lento",
+        "247 — Key Lento",
+        "Three Sheets Liquor",
+        "Leonida Key Lento Mini Mart",
+        "One Stop Liquor — Key Lento",
+        "Supérette Xero — Southwind"
+      ]
+    },
+    {
+      "g": "final",
+      "id": "pre-depart",
+      "title": "Vérification finale avant le départ",
+      "status": "todo",
+      "priority": "urgent",
+      "where": "Avant la dernière mission",
+      "steps": [
+        "Termine ou vérifie toutes les tâches avec sablier.",
+        "Confirme les cinq objets du motel et le collier.",
+        "Vérifie les récompenses uniques qui t’intéressent et les paiements.",
+        "Garde une sauvegarde manuelle dédiée au chapitre 2."
+      ],
+      "tip": "Les collections et loisirs peuvent être poursuivis plus tard ; ne laisse pas des objectifs temporaires ouverts.",
+      "reward": "Chapitre 2 sécurisé",
+      "source": [
+        "miss",
+        "optional"
+      ]
+    },
+    {
+      "g": "final",
+      "id": "138",
+      "title": "Heurts de départ — vers Vice City",
+      "status": "todo",
+      "priority": "urgent",
+      "where": "Dernière mission Checking Out",
+      "steps": [
+        "Ne lance cette mission que lorsque tu as fait les vérifications précédentes.",
+        "Assure-toi que les missions principales requises et les 15 000 $ sont validés.",
+        "Fais une sauvegarde manuelle séparée.",
+        "Suivre les objectifs de départ vers Vice City."
+      ],
+      "tip": "Point de non-retour pour le motel et plusieurs tâches temporaires. Garde cette mission pour la fin.",
+      "reward": "Chapitre 3",
+      "source": [
+        "miss",
+        "story"
+      ]
+    }
+  ]
+}
