@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useStore, openMission, go } from '../store';
 import { SkylineArt, MotelArt, CityArt } from '../components/Art';
-import { computeStats, nextStory, rankNext, MOSES_VEHICLES, CHECK_IDS, CHAPTER_ENDS, STORY_GROUPS, isDone, blockers } from '../../domain/stats';
+import { computeStats, nextStory, rankNext, MOSES_VEHICLES, CHECK_IDS, CHAPTER_ENDS, STORY_GROUPS, isDone, blockers, sortChrono } from '../../domain/stats';
 import { displayStatus, toggleDone } from '../../domain/progress';
 import { Check } from '../components/common';
 import { IPlay, INext, ICar, ITarget, ICoin, IAlert } from '../icons';
@@ -34,7 +34,7 @@ export function Home() {
   const { cat, full, state, update, toast } = useStore();
   const st = computeStats(cat, state);
   const story = nextStory(cat, state);
-  const dontMiss = cat.missions.filter((m) => !isDone(state, m.id) && state.missions[m.id]?.status !== 'verify' && m.guide.missable === 'yes' && !CHECK_IDS.includes(m.id) && !CHAPTER_ENDS.includes(m.id) && m.priority !== 'optional' && m.id !== 'c3-sablier' && m.id !== '33');
+  const dontMiss = sortChrono(full, state, cat.missions.filter((m) => !isDone(state, m.id) && state.missions[m.id]?.status !== 'verify' && m.guide.missable === 'yes' && !CHECK_IDS.includes(m.id) && !CHAPTER_ENDS.includes(m.id) && m.priority !== 'optional' && m.id !== 'c3-sablier' && m.id !== '33'));
   const money = rankNext(cat, state).map((r) => r.mission).filter((m) => !STORY_GROUPS.includes(m.group) && m.guide.missable !== 'yes' && m.priority !== 'optional').slice(0, 3);
   const last = state.lastViewed && (full.byId[state.lastViewed] || state.custom.find((c) => c.id === state.lastViewed));
   const pinned = cat.missions.filter((m) => state.missions[m.id]?.pinned);

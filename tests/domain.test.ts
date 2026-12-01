@@ -374,3 +374,33 @@ describe('chapitre 3', () => {
     expect(r.state.settings.noSpoil).toBe(true);
   });
 });
+
+import { defaultGroupOrder, sortChrono } from '../src/domain/stats';
+describe('ordre d’importance et chronologique', () => {
+  test('catégories : à ne pas rater, histoire… contrôle final en dernier', () => {
+    const o = defaultGroupOrder(full);
+    expect(o.slice(0, 2)).toEqual(['urgent', 'story']);
+    expect(o.indexOf('final')).toBe(o.indexOf('c3-urgent') - 1);
+    expect(o.at(-1)).toBe('c3-final');
+  });
+  test('dans un groupe : prérequis avant la suite, terminées à la fin', () => {
+    const s = initialProgress(full);
+    const moses = sortChrono(full, s, full.missions.filter((m) => m.group === 'moses')).map((m) => m.id);
+    expect(moses.indexOf('56')).toBeLessThan(moses.indexOf('57'));
+    expect(moses.slice(-5).sort()).toEqual(['51', '52', '53', '54', '55']);
+    const story = sortChrono(full, s, full.missions.filter((m) => m.group === 'story')).map((m) => m.id);
+    expect(story[0]).toBe('8');
+    expect(story.indexOf('9')).toBeLessThan(story.indexOf('vicki-story'));
+    const c3 = sortChrono(full, s, full.missions.filter((m) => m.group === 'c3-yago')).map((m) => m.id);
+    expect(c3).toEqual(['c3-yago1', 'c3-yago2', 'c3-yago3', 'c3-yago4']);
+  });
+  test('nouvel ordre appliqué une seule fois aux sauvegardes existantes', () => {
+    const kv = new MemoryKV();
+    saveProgress(kv, { ...initialProgress(full), groupOrder: full.groups.map((g) => g.id) });
+    const r = loadProgress(kv, full).state;
+    expect(r.groupOrder.slice(0, 2)).toEqual(['urgent', 'story']);
+    const custom = { ...r, groupOrder: ['moses', ...r.groupOrder.filter((g) => g !== 'moses')] };
+    saveProgress(kv, custom);
+    expect(loadProgress(kv, full).state.groupOrder[0]).toBe('moses');
+  });
+});

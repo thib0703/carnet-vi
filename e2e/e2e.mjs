@@ -125,7 +125,9 @@ console.log('\n[Parcours fonctionnel]');
   // case de la checklist
   await page.waitForSelector('#q');
   await page.locator('.item:has-text("Course matinale") .check').click();
-  ok(await page.locator('.item:has-text("Course matinale") .check[aria-checked=true]').count() === 1, 'la case valide la fiche');
+  ok(await page.locator('.item:has-text("Course matinale")').count() === 0, 'la case valide la fiche (elle passe dans les terminées)');
+  await page.locator('section[aria-label="Histoire"] .doneToggle').click();
+  ok(await page.locator('.item:has-text("Course matinale") .check[aria-checked=true]').count() === 1, 'terminées visibles sur demande, en fin de liste');
 
   // sous-objectifs dans la fiche
   await page.goto(base + '#fiche-range-market');

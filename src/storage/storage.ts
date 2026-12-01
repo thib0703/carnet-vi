@@ -1,7 +1,7 @@
 import type { Catalog, ProgressState } from '../domain/types';
 import { initialProgress, reconcile } from '../domain/progress';
 import { migrate } from '../domain/importExport';
-import { applyConfirmations } from '../domain/confirmations';
+import { applyConfirmations, applyImportanceOrder } from '../domain/confirmations';
 
 /** Stockage clé/valeur minimal : localStorage dans l’app, mémoire dans les tests. */
 export interface KV {
@@ -42,7 +42,7 @@ export interface LoadResult { state: ProgressState; origin: LoadOrigin; warning?
  */
 export function loadProgress(kv: KV | null, cat: Catalog): LoadResult {
   const r = loadRaw(kv, cat);
-  return { ...r, state: applyConfirmations(r.state, cat) };
+  return { ...r, state: applyImportanceOrder(applyConfirmations(r.state, cat), cat) };
 }
 
 function loadRaw(kv: KV | null, cat: Catalog): LoadResult {

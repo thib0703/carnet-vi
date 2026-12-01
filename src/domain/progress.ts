@@ -1,3 +1,4 @@
+import { defaultGroupOrder } from './stats';
 import type {
   Catalog, CustomMission, DisplayStatus, Mission, MissionProgress, ProgressState, Status,
 } from './types';
@@ -19,7 +20,7 @@ export function initialProgress(cat: Catalog, at = now()): ProgressState {
     updatedAt: at,
     missions,
     custom: [],
-    groupOrder: cat.groups.map((g) => g.id),
+    groupOrder: defaultGroupOrder(cat),
     collapsed: {},
     settings: { includeOptional: false, spoilers: false, chapter: 2, noSpoil: true, onboarded: false },
     history: [],

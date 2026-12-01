@@ -1,6 +1,7 @@
 import list from '../../data/confirmations.json';
 import type { Catalog, ProgressState } from './types';
 import { HISTORY_LIMIT, now } from './progress';
+import { defaultGroupOrder } from './stats';
 
 /** Confirmations données par le joueur après l’import initial. Appliquées une seule fois, jamais en régression. */
 export interface Confirmation { id: string; date: string; note: string; done: string[]; notes?: Record<string, string> }
@@ -31,4 +32,11 @@ export function applyConfirmations(state: ProgressState, cat: Catalog, items: Co
     s = { ...s, missions, history: history.slice(0, HISTORY_LIMIT), appliedConfirmations: [...applied], updatedAt: now() };
   }
   return s;
+}
+
+/** Applique une seule fois le nouvel ordre par importance aux sauvegardes existantes (l’utilisateur peut ensuite réorganiser). */
+export function applyImportanceOrder(state: ProgressState, cat: Catalog): ProgressState {
+  const key = 'order-importance-v1';
+  if (state.appliedConfirmations?.includes(key)) return state;
+  return { ...state, groupOrder: defaultGroupOrder(cat), appliedConfirmations: [...(state.appliedConfirmations ?? []), key] };
 }

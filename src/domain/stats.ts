@@ -127,3 +127,48 @@ export function departureReport(cat: Catalog, s: ProgressState) {
     uniqueOpen: open.filter((m) => m.guide.uniqueReward),
   };
 }
+
+/* ------------------------------------------------------------ ordre d’importance et chronologique */
+
+/** Ordre des catégories, de la plus importante à la moins importante (le contrôle final reste en dernier). */
+export const IMPORTANCE_ORDER = [
+  'urgent', 'story', 'motel', 'gang', 'moses', 'dunk', 'kyle', 'friends', 'alvan', 'secrets', 'range', 'optional', 'final',
+  'c3-urgent', 'c3-story', 'c3-heist', 'c3-money', 'c3-yago', 'c3-optional', 'c3-final',
+];
+
+export function defaultGroupOrder(cat: Catalog): string[] {
+  const known = IMPORTANCE_ORDER.filter((g) => cat.groups.some((x) => x.id === g));
+  return [...known, ...cat.groups.map((g) => g.id).filter((g) => !known.includes(g))];
+}
+
+/** Profondeur dans la chaîne des prérequis (0 = disponible sans prérequis), calculée sur le catalogue complet. */
+export function chronoDepth(cat: Catalog): Record<string, number> {
+  const memo: Record<string, number> = {};
+  const depth = (id: string, seen = new Set<string>()): number => {
+    if (memo[id] !== undefined) return memo[id];
+    if (seen.has(id)) return 0;
+    seen.add(id);
+    const m = cat.byId[id];
+    const deps = [...(m?.guide.dependsOn ?? []), ...(m?.guide.softDependsOn ?? [])].filter((d) => cat.byId[d] && cat.byId[d].chapter === m?.chapter);
+    memo[id] = deps.length ? 1 + Math.max(...deps.map((d) => depth(d, seen))) : 0;
+    return memo[id];
+  };
+  for (const m of cat.missions) depth(m.id);
+  return memo;
+}
+
+const PRIO_RANK = { urgent: 0, important: 1, reward: 2, optional: 3 } as const;
+
+/**
+ * Tri d’une liste : d’abord ce qui reste à faire, dans l’ordre chronologique
+ * (prérequis avant la suite, puis ordre du carnet) ; à profondeur égale, le plus important d’abord.
+ * Les fiches terminées passent à la fin.
+ */
+export function sortChrono(cat: Catalog, s: ProgressState, list: Mission[]): Mission[] {
+  const d = chronoDepth(cat);
+  return [...list].sort((a, b) =>
+    Number(isDone(s, a.id)) - Number(isDone(s, b.id))
+    || (d[a.id] ?? 0) - (d[b.id] ?? 0)
+    || (STORY_GROUPS.includes(a.group) ? 0 : PRIO_RANK[a.priority] - PRIO_RANK[b.priority])
+    || a.order - b.order);
+}

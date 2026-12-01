@@ -3,7 +3,7 @@ import { useStore, openMission } from '../store';
 import type { Mission } from '../../domain/types';
 import { fold, searchText } from '../../domain/catalog';
 import { displayStatus, toggleDone, toggleSub, checkedCount, STATUS_LABEL } from '../../domain/progress';
-import { computeStats } from '../../domain/stats';
+import { computeStats, sortChrono } from '../../domain/stats';
 import { Check, Empty, Dialog } from '../components/common';
 import { IChev, IUp, IDown, ISearch } from '../icons';
 import { ChapterSwitch } from './Home';
@@ -14,7 +14,8 @@ const STATUS_F: [StatusF, string][] = [['todo', 'À faire'], ['done', 'Terminée
 const ATTR_F: [AttrF, string][] = [['prio', 'Prioritaires'], ['missable', 'À ne pas rater'], ['unique', 'Récompenses uniques'], ['urgent', 'Urgent'], ['optional', 'Facultatif']];
 
 export function Checklist() {
-  const { cat, state, update } = useStore();
+  const { cat, full, state, update } = useStore();
+  const [showDoneG, setShowDoneG] = useState<Record<string, boolean>>({});
   const [q, setQ] = useState('');
   const [sf, setSf] = useState<StatusF[]>([]);
   const [af, setAf] = useState<AttrF[]>([]);
@@ -89,7 +90,10 @@ export function Checklist() {
       {filtering && results.length === 0 && <Empty title="Aucune fiche ne correspond">Essaie un autre mot (ex. « Sultan », « Lucia », « fusil ») ou retire un filtre.</Empty>}
 
       {groups.map((g, gi) => {
-        const list = cat.missions.filter((m) => m.group === g.id && match(m));
+        const sorted = sortChrono(full, state, cat.missions.filter((m) => m.group === g.id && match(m)));
+        const doneN = sorted.filter((m) => state.missions[m.id]?.status === 'done').length;
+        const showDone = filtering || !!showDoneG[g.id];
+        const list = showDone ? sorted : sorted.filter((m) => state.missions[m.id]?.status !== 'done');
         if (filtering && list.length === 0) return null;
         const closed = !filtering && !!state.collapsed[g.id];
         const gs = st.byGroup[g.id];
@@ -144,6 +148,12 @@ export function Checklist() {
                 </div>
               );
             })}
+            {!closed && !reorder && !filtering && doneN > 0 && (
+              <button className="btn small ghost doneToggle" onClick={() => setShowDoneG({ ...showDoneG, [g.id]: !showDoneG[g.id] })}>
+                {showDoneG[g.id] ? 'Masquer les terminées' : `Voir les ${doneN} terminée${doneN > 1 ? 's' : ''}`}
+              </button>
+            )}
+            {!closed && !reorder && list.length === 0 && doneN > 0 && !showDone && <p className="dim" style={{ margin: '6px 4px' }}>Tout est fait ici.</p>}
           </section>
         );
       })}
