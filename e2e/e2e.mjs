@@ -61,7 +61,7 @@ for (const s of sizes) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base);
   await page.waitForSelector('text=Ta progression');
-  for (const [hash, marker] of [['accueil', 'Ta progression'], ['checklist', 'Checklist'], ['preparer', 'Préparer'], ['plans', 'Plans'], ['bilan', 'Bilan'], ['fiche-kingpin', 'Hit Kingpin Bowling'], ['fiche-28', 'Collect Chemicals for Kyle'], ['fiche-range-saloon', 'Saloon']]) {
+  for (const [hash, marker] of [['fiche-c3-yasmani', 'Bijouteries de Yasmani'], ['accueil', 'Ta progression'], ['checklist', 'Checklist'], ['preparer', 'Préparer'], ['plans', 'Plans'], ['bilan', 'Bilan'], ['fiche-kingpin', 'Hit Kingpin Bowling'], ['fiche-28', 'Collect Chemicals for Kyle'], ['fiche-range-saloon', 'Saloon']]) {
     await page.goto(base + '#' + hash);
     await page.waitForSelector(`text=${marker}`);
     ok(await overflow(page) <= 0, `#${hash} sans débordement horizontal`);
@@ -69,10 +69,10 @@ for (const s of sizes) {
   }
   // onglets de fiche
   await page.goto(base + '#fiche-kingpin');
-  for (const t of ['Préparer', 'Plans', 'Déroulé', 'Récompenses', 'Sources']) {
-    await page.click(`.tabs button:has-text("${t}")`);
-    ok(await overflow(page) <= 0, `fiche kingpin onglet ${t} sans débordement`);
-    if (s.vp.width === 375) await page.screenshot({ path: join(shots, `kingpin-${t}-375.png`), fullPage: true });
+  for (const t of ['Préparer le matériel', 'Récompenses et déblocages', 'Infos détaillées', 'Sources et fiabilité']) {
+    await page.click(`.foldh:has-text("${t}")`);
+    ok(await overflow(page) <= 0, `fiche kingpin section ${t} sans débordement`);
+    if (s.vp.width === 375) await page.screenshot({ path: join(shots, `kingpin-${t.split(' ')[0]}-375.png`), fullPage: true });
   }
   const small = await smallTargets(page);
   ok(small.length === 0, `zones tactiles ≥ 32 px (${small.slice(0, 3).join(' | ')})`);
@@ -87,7 +87,7 @@ console.log('\n[Parcours fonctionnel]');
   const page = await ctx.newPage();
   await page.goto(base);
   await page.waitForSelector('text=Ta progression');
-  ok(await page.locator('.ring .val b').innerText() === '28,2%', 'anneau initial 24/85 = 28,2 % (confirmations)');
+  ok((await page.locator('.mini-ring b').innerText()).startsWith('28,2'), 'progression initiale 24/85 = 28,2 %');
   ok(await page.locator('text=24/85').count() > 0, 'compteur 24/85');
   ok(await page.locator('text=5/6').count() > 0, 'Moses 5/6');
   ok(await page.locator('text=0/24').count() > 0, 'médailles 0/24');
@@ -132,7 +132,7 @@ console.log('\n[Parcours fonctionnel]');
   await page.locator('.subrow .check').first().click();
   ok(await page.locator('text=En cours : 1/4').count() === 1, 'sous-objectif partiel ⇒ en cours');
   // préparation
-  await page.click('.tabs button:has-text("Préparer")');
+  await page.click('.foldh:has-text("Préparer le matériel")');
   await page.locator('.equip .check').first().click();
   ok(await page.locator('.equip .check[aria-checked=true]').count() === 1, 'case de préparation');
   // note + épingle
@@ -141,13 +141,12 @@ console.log('\n[Parcours fonctionnel]');
   await page.click('button[aria-label="Épingler la fiche"]');
   // spoiler
   await page.goto(base + '#fiche-55');
-  await page.click('.tabs button:has-text("Déroulé")');
   ok(await page.locator('.secret').count() === 0, 'solution masquée par défaut');
   await page.click('text=Afficher la solution');
   ok(await page.locator('.secret:has-text("2727")').count() === 1, 'bouton Afficher la solution');
   // statut en attente ne retire pas les coches
   await page.goto(base + '#fiche-range-market');
-  await page.click('.seg button:has-text("Attente")');
+  await page.click('.seg button:has-text("Plus tard")');
   ok(await page.locator('.subrow .check[aria-checked=true]').count() === 1, 'mise en attente conserve la coche partielle');
   await page.waitForTimeout(600);
 
@@ -157,15 +156,15 @@ console.log('\n[Parcours fonctionnel]');
   await p2.goto(base + '#fiche-range-market');
   await p2.waitForSelector('text=Médailles d’or');
   ok(await p2.locator('.subrow .check[aria-checked=true]').count() === 1, 'coche conservée après redémarrage');
-  ok(await p2.locator('.seg button[aria-checked=true]').innerText() === 'Attente', 'statut conservé après redémarrage');
+  ok(await p2.locator('.seg button[aria-checked=true]').innerText() === 'Plus tard', 'statut conservé après redémarrage');
   ok(await p2.inputValue('textarea[id^=note-]') === 'Rejouer le maître demain', 'note conservée après redémarrage');
-  await p2.click('.tabs button:has-text("Préparer")');
+  await p2.click('.foldh:has-text("Préparer le matériel")');
   ok(await p2.locator('.equip .check[aria-checked=true]').count() === 1, 'préparation conservée après redémarrage');
   await p2.goto(base + '#accueil');
   await p2.waitForSelector('text=Ta progression');
   ok(await p2.locator('text=Reprendre').count() === 1, 'bouton Reprendre la dernière fiche');
   ok(await p2.locator('text=Fiches épinglées').count() === 1, 'fiche épinglée visible sur l’accueil');
-  ok(await p2.locator('.ring .val b').innerText() === '29,4%', 'compteur après validation de Course matinale (25/85)');
+  ok((await p2.locator('.mini-ring b').innerText()).startsWith('29,4'), 'compteur après validation de Course matinale (25/85)');
 
   // bilan : copie
   await p2.goto(base + '#bilan');
@@ -183,9 +182,9 @@ console.log('\n[Parcours fonctionnel]');
   ok(await p2.locator('text=perte de validation').count() >= 1, 'import : régression signalée');
   await p2.click('text=Fusionner (ne décoche rien)');
   await p2.goto(base + '#fiche-8');
-  ok(await p2.locator('.seg button[aria-checked=true]').innerText() === 'Terminée', 'fusion : validation existante conservée');
+  ok(await p2.locator('.seg button[aria-checked=true]').innerText() === 'Faite', 'fusion : validation existante conservée');
   await p2.goto(base + '#fiche-9');
-  ok(await p2.locator('.seg button[aria-checked=true]').innerText() === 'Terminée', 'fusion : nouvelle validation importée');
+  ok(await p2.locator('.seg button[aria-checked=true]').innerText() === 'Faite', 'fusion : nouvelle validation importée');
 
   // import invalide
   await p2.goto(base + '#bilan');
@@ -204,11 +203,31 @@ console.log('\n[Parcours fonctionnel]');
   // plans
   await p2.goto(base + '#plans');
   ok(await p2.locator('.schema svg').count() === 1, 'schéma par mission affiché');
-  await p2.click('.seg button:has-text("Carte générale")');
-  ok(await p2.locator('text=Repère à confirmer').count() >= 1, 'carte générale par zones');
-  await p2.click('.seg button:has-text("Départ ch. 3")');
+  await p2.click('.seg button:has-text("Par zone")');
+  ok(await p2.locator('.region').count() >= 3, 'carte générale par zones');
+  await p2.click('.seg button:has-text("Avant de partir")');
   ok(await p2.locator('text=Manquables encore ouverts').count() === 1, 'récap départ chapitre 3');
   await p2.screenshot({ path: join(shots, 'depart-375.png'), fullPage: true });
+
+  // chapitre 3 : bascule, fiche, choix sans spoil
+  await p2.goto(base + '#accueil');
+  await p2.click('.chapters button:has-text("Chapitre 3")');
+  ok(await p2.locator('.now h3').count() === 1, 'chapitre 3 : carte « À faire maintenant »');
+  ok(await p2.locator('text=Ordinateur de Vanessa').count() >= 1, 'chapitre 3 : manquables visibles');
+  await p2.screenshot({ path: join(shots, 'accueil-ch3-375.png'), fullPage: true });
+  await p2.goto(base + '#fiche-c3-s03');
+  await p2.waitForSelector('text=Tes choix');
+  ok(await p2.locator('text=Voir les conséquences').count() === 2, 'choix : conséquences masquées (sans spoil)');
+  await p2.locator('text=Voir les conséquences').first().click();
+  ok(await p2.locator('.choicecard li').count() >= 2, 'choix : conséquences révélées à la demande');
+  ok(await overflow(p2) <= 0, 'fiche chapitre 3 sans débordement');
+  await p2.screenshot({ path: join(shots, 'fiche-c3-375.png'), fullPage: true });
+  await p2.goto(base + '#fiche-c3-laptop');
+  ok(await p2.locator('.secret').count() === 0, 'code du garage masqué par défaut');
+  await p2.goto(base + '#checklist');
+  await p2.waitForSelector('#q');
+  ok(await p2.locator('.ghead:has-text("Le casse du cartel")').count() === 1, 'checklist chapitre 3');
+  await p2.click('.chapters button:has-text("Chapitre 2")');
 
   // réinitialisation avec confirmation
   await p2.goto(base + '#bilan');
@@ -216,7 +235,7 @@ console.log('\n[Parcours fonctionnel]');
   await p2.click('.dialog button:has-text("Continuer")');
   await p2.click('text=Oui, tout réinitialiser');
   await p2.goto(base + '#accueil');
-  ok(await p2.locator('.ring .val b').innerText() === '28,2%', 'réinitialisation ⇒ état initial + confirmations');
+  ok((await p2.locator('.mini-ring b').innerText()).startsWith('28,2'), 'réinitialisation ⇒ état initial + confirmations');
   await ctx.close();
 }
 

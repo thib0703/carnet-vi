@@ -22,3 +22,7 @@ export const ICopy = P('M8 8h11v11H8zM5 16V5h11');
 export const IEye = P('M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z');
 export const IFlag = P('M5 21V4m0 0h11l-2 4 2 4H5');
 export const IPlus = P('M12 5v14M5 12h14');
+export const IMapPin = P('M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Zm0-8.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z');
+export const IUser = P('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0');
+export const ICoin = P('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3-12.5c-.6-.9-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.6-3-1.5M12 5.5v13');
+export const IAlert = P('M12 3 2 20h20L12 3Zm0 6v5m0 3h.01');

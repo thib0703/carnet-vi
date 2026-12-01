@@ -4,6 +4,7 @@ import { mosesDunkKyleGuides } from './moses-dunk-kyle';
 import { alvanFriendsGuides } from './alvan-friends';
 import { secretsRangeGuides } from './secrets-range';
 import { gangMotelGuides } from './gang-motel';
+import { chapter3Guides } from './chapter3';
 import { ver } from './helpers';
 
 const leisure = (note: string, extra: Partial<Guide> = {}): Guide => ({
@@ -41,6 +42,7 @@ export const GUIDES: Record<string, Guide> = {
   ...secretsRangeGuides,
   ...gangMotelGuides,
   ...optionalGuides,
+  ...chapter3Guides,
 };
 
 export { EXTRA_SOURCES, VERIFIED_ON } from './helpers';

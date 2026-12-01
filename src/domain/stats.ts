@@ -2,6 +2,12 @@ import type { Catalog, Mission, ProgressState } from './types';
 import { checkedCount, displayStatus } from './progress';
 
 export const MOSES_VEHICLES = ['51', '52', '53', '54', '55', '56'];
+/** Groupes qui portent l’histoire principale, par chapitre. */
+export const STORY_GROUPS = ['story', 'final', 'c3-story', 'c3-heist', 'c3-final'];
+/** Fiches de contrôle avant départ (jamais « prochaine mission »). */
+export const CHECK_IDS = ['pre-depart', 'c3-pre'];
+/** Dernière mission de chapitre (point de non-retour). */
+export const CHAPTER_ENDS = ['138', 'c3-h08'];
 
 export const isDone = (s: ProgressState, id: string) => s.missions[id]?.status === 'done';
 export const isLeisure = (m: Mission) => m.priority === 'optional';
@@ -87,14 +93,14 @@ export function rankNext(cat: Catalog, s: ProgressState): NextStep[] {
     const reasons: string[] = [];
     let score = { urgent: 60, important: 40, reward: 30, optional: 0 }[m.priority];
     if (m.guide.missable === 'yes') { score += 40; reasons.push('Manquable'); }
-    if (m.guide.pointOfNoReturn && m.id === '138') {
+    if (CHAPTER_ENDS.includes(m.id)) {
       // Le départ ne doit être proposé qu’en tout dernier.
-      const others = cat.missions.filter((x) => x.id !== '138' && !isLeisure(x) && x.guide.missable === 'yes' && !isDone(s, x.id));
+      const others = cat.missions.filter((x) => x.id !== m.id && !isLeisure(x) && x.guide.missable === 'yes' && !isDone(s, x.id));
       score = others.length ? -100 : 5;
       reasons.push('Point de non-retour');
     }
-    if (m.id === 'pre-depart') score -= 30;
-    if (m.group === 'story') { score += 15; reasons.push('Histoire'); }
+    if (CHECK_IDS.includes(m.id)) score -= 30;
+    if (STORY_GROUPS.includes(m.group) && !CHECK_IDS.includes(m.id)) { score += 15; reasons.push('Histoire'); }
     if ((m.guide.unlocks?.length ?? 0) > 0) { score += 8; reasons.push('Débloque la suite'); }
     if (st === 'wait') { score -= 35; reasons.push('En attente d’un déclencheur'); }
     if (st === 'verify') { score -= 25; reasons.push('À vérifier'); }
@@ -108,12 +114,12 @@ export function rankNext(cat: Catalog, s: ProgressState): NextStep[] {
 
 /** Prochain objectif principal de l’histoire (dépendances satisfaites). */
 export function nextStory(cat: Catalog, s: ProgressState): Mission | undefined {
-  return cat.missions.find((m) => (m.group === 'story' || m.group === 'final') && !isDone(s, m.id) && blockers(cat, s, m).length === 0 && m.id !== 'pre-depart');
+  return cat.missions.find((m) => STORY_GROUPS.includes(m.group) && !isDone(s, m.id) && blockers(cat, s, m).length === 0 && !CHECK_IDS.includes(m.id));
 }
 
 /** Récapitulatif avant le chapitre 3 (avertissement non bloquant). */
 export function departureReport(cat: Catalog, s: ProgressState) {
-  const open = cat.missions.filter((m) => m.id !== '138' && !isDone(s, m.id) && !isLeisure(m));
+  const open = cat.missions.filter((m) => !CHAPTER_ENDS.includes(m.id) && !isDone(s, m.id) && !isLeisure(m));
   return {
     missableOpen: open.filter((m) => m.guide.missable === 'yes'),
     unknownOpen: open.filter((m) => (m.guide.missable ?? 'unknown') === 'unknown'),

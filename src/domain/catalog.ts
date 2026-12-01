@@ -34,13 +34,16 @@ export function subIds(missionId: string, labels: string[]): SubObjective[] {
 
 const BASE_GUIDE: Guide = { depth: 'base' };
 
-export function buildCatalog(raw: RawCatalog, guides: Record<string, Guide>, version: string): Catalog {
-  if (!raw || !Array.isArray(raw.missions) || !Array.isArray(raw.groups)) {
+export function buildCatalog(input: RawCatalog | RawCatalog[], guides: Record<string, Guide>, version: string): Catalog {
+  const raws = Array.isArray(input) ? input : [input];
+  for (const raw of raws) if (!raw || !Array.isArray(raw.missions) || !Array.isArray(raw.groups)) {
     throw new Error('Catalogue invalide : missions ou groupes manquants.');
   }
-  const groupIds = new Set(raw.groups.map((g) => g.id));
+  const groupIds = new Set(raws.flatMap((r) => r.groups.map((g) => g.id)));
+  if (groupIds.size !== raws.reduce((n, r) => n + r.groups.length, 0)) throw new Error('ID de groupe dupliqué entre chapitres');
   const seen = new Set<string>();
-  const missions: Mission[] = raw.missions.map((m, order) => {
+  let order = 0;
+  const missions: Mission[] = raws.flatMap((raw) => raw.missions.map((m) => {
     if (seen.has(m.id)) throw new Error(`ID de mission dupliqué : ${m.id}`);
     seen.add(m.id);
     if (!groupIds.has(m.g)) throw new Error(`Groupe inconnu ${m.g} pour ${m.id}`);
@@ -49,7 +52,7 @@ export function buildCatalog(raw: RawCatalog, guides: Record<string, Guide>, ver
       id: m.id,
       group: m.g,
       chapter: raw.chapter,
-      order,
+      order: order++,
       title: m.title,
       status: m.status,
       priority: m.priority,
@@ -63,20 +66,29 @@ export function buildCatalog(raw: RawCatalog, guides: Record<string, Guide>, ver
       legacyNumber: legacy,
       guide: guides[m.id] ?? BASE_GUIDE,
     };
-  });
+  }));
   const byId: Record<string, Mission> = {};
   for (const m of missions) byId[m.id] = m;
+  const sources = new Map<string, Catalog['sources'][number]>();
+  for (const r of raws) for (const src of r.sources) if (!sources.has(src.id)) sources.set(src.id, { ...src });
   return {
     version,
-    chapter: raw.chapter,
-    name: raw.name,
-    dataOrigin: raw.dataOrigin,
-    historicalCompletedIds: [...raw.historicalCompletedIds],
-    groups: raw.groups.map((g) => ({ ...g })),
-    sources: raw.sources.map((s) => ({ ...s })),
+    chapter: raws[0].chapter,
+    chapters: raws.map((r) => r.chapter),
+    name: raws[0].name,
+    dataOrigin: raws.map((r) => r.dataOrigin).join(' · '),
+    historicalCompletedIds: raws.flatMap((r) => r.historicalCompletedIds),
+    groups: raws.flatMap((r) => r.groups.map((g) => ({ ...g, chapter: r.chapter }))),
+    sources: [...sources.values()],
     missions,
     byId,
   };
+}
+
+/** Vue d’un chapitre : missions et groupes filtrés, index complet conservé (dépendances inter-chapitres). */
+export function chapterView(cat: Catalog, chapter: number): Catalog {
+  const ch = cat.chapters.includes(chapter) ? chapter : cat.chapters[0];
+  return { ...cat, chapter: ch, missions: cat.missions.filter((m) => m.chapter === ch), groups: cat.groups.filter((g) => g.chapter === ch) };
 }
 
 /** Texte de recherche : titre FR/EN, personnage, lieu, récompense, sous-objectifs, groupe. */

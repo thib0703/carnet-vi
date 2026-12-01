@@ -8,7 +8,7 @@ import { Bar, Dialog, Switch, copyText, fmtDate } from '../components/common';
 import { ICopy, IPlus } from '../icons';
 
 export function Bilan() {
-  const { cat, state, update, replace, reset, toast } = useStore();
+  const { cat, full, state, update, replace, reset, toast } = useStore();
   const st = computeStats(cat, state);
   const [manual, setManual] = useState<{ title: string; text: string } | null>(null);
   const [imp, setImp] = useState<{ parsed: ParsedImport; merge: ImportResult; replace: ImportResult } | null>(null);
@@ -42,8 +42,8 @@ export function Bilan() {
   const prepareImport = (text: string) => {
     setImpErr(null);
     try {
-      const parsed = parseImport(text, cat);
-      setImp({ parsed, merge: applyImport(cat, state, parsed, 'merge'), replace: applyImport(cat, state, parsed, 'replace') });
+      const parsed = parseImport(text, full);
+      setImp({ parsed, merge: applyImport(full, state, parsed, 'merge'), replace: applyImport(full, state, parsed, 'replace') });
       setShowPaste(false);
     } catch (e) { setImpErr((e as Error).message); }
   };
@@ -74,8 +74,10 @@ export function Bilan() {
       <h2>Réglages</h2>
       <section className="card">
         <div className="toggle"><span>Inclure les loisirs dans le % prioritaire</span><Switch on={state.settings.includeOptional} label="Inclure les loisirs" onChange={(v) => update((s) => ({ ...s, settings: { ...s.settings, includeOptional: v } }))} /></div>
-        <div className="toggle"><span>Afficher les solutions sans confirmation</span><Switch on={state.settings.spoilers} label="Afficher les solutions" onChange={(v) => update((s) => ({ ...s, settings: { ...s.settings, spoilers: v } }))} /></div>
-        <label className="dim" htmlFor="slot">Sauvegarde PS5 suivie (nom ou emplacement)</label>
+        <div className="toggle"><span>Mode sans spoil (conséquences des choix cachées)</span><Switch on={state.settings.noSpoil} label="Mode sans spoil" onChange={(v) => update((s) => ({ ...s, settings: { ...s.settings, noSpoil: v } }))} /></div>
+        <div className="toggle"><span>Afficher les codes sans confirmation</span><Switch on={state.settings.spoilers} label="Afficher les solutions" onChange={(v) => update((s) => ({ ...s, settings: { ...s.settings, spoilers: v } }))} /></div>
+        <button className="btn small ghost" onClick={() => update((s) => ({ ...s, settings: { ...s.settings, onboarded: false } }))}>Revoir le mode d’emploi</button>
+        <label className="dim" htmlFor="slot" style={{ display: 'block', marginTop: 8 }}>Sauvegarde PS5 suivie (nom ou emplacement)</label>
         <input id="slot" className="field" style={{ marginTop: 4 }} placeholder="ex. Manuelle 3 — avant Checking Out" value={state.saveSlot ?? ''} onChange={(e) => update((s) => ({ ...s, saveSlot: e.target.value || undefined }))} />
       </section>
 

@@ -133,10 +133,12 @@ export interface Mission {
   guide: Guide;
   custom?: boolean;
 }
-export interface Group { id: string; title: string; description: string; icon: string }
+export interface Group { id: string; title: string; description: string; icon: string; chapter: number }
 export interface Catalog {
   version: string;
+  /** Chapitre affiché (vue) ; le catalogue complet contient tous les chapitres. */
   chapter: number;
+  chapters: number[];
   name: string;
   dataOrigin: string;
   historicalCompletedIds: number[];
@@ -160,7 +162,7 @@ export interface CustomMission {
   id: string; title: string; group: string; note?: string; status: Status;
   sub: { id: string; label: string }[]; createdAt: string;
 }
-export interface Settings { includeOptional: boolean; spoilers: boolean }
+export interface Settings { includeOptional: boolean; spoilers: boolean; chapter: number; noSpoil: boolean; onboarded: boolean }
 export interface ProgressState {
   app: 'carnet-vi';
   schema: 2;

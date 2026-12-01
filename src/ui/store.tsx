@@ -4,10 +4,15 @@ import type { Catalog, ProgressState } from '../domain/types';
 import { CATALOG } from '../domain/data';
 import { browserKV, loadProgress, saveProgress, clearProgress } from '../storage/storage';
 import { initialProgress } from '../domain/progress';
+import { chapterView } from '../domain/catalog';
 import { applyConfirmations } from '../domain/confirmations';
 
 interface Store {
+  /** Vue du chapitre choisi. */
   cat: Catalog;
+  /** Catalogue complet (tous chapitres). */
+  full: Catalog;
+  setChapter: (n: number) => void;
   state: ProgressState;
   update: (fn: (s: ProgressState, cat: Catalog) => ProgressState) => void;
   replace: (s: ProgressState) => void;
@@ -62,8 +67,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     toastTimer.current = window.setTimeout(() => setToast(null), 2600);
   }, []);
 
+  const view = useMemo(() => chapterView(CATALOG, state.settings.chapter), [state.settings.chapter]);
   const store: Store = {
-    cat: CATALOG,
+    cat: view,
+    full: CATALOG,
+    setChapter: (n) => setState((s) => ({ ...s, settings: { ...s.settings, chapter: n } })),
     state,
     update: (fn) => setState((s) => fn(s, CATALOG)),
     replace: (s) => setState(s),

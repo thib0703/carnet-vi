@@ -21,7 +21,7 @@ export function initialProgress(cat: Catalog, at = now()): ProgressState {
     custom: [],
     groupOrder: cat.groups.map((g) => g.id),
     collapsed: {},
-    settings: { includeOptional: false, spoilers: false },
+    settings: { includeOptional: false, spoilers: false, chapter: 2, noSpoil: true, onboarded: false },
     history: [],
   };
 }

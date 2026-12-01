@@ -6,6 +6,7 @@ import { displayStatus, toggleDone, toggleSub, checkedCount } from '../../domain
 import { computeStats } from '../../domain/stats';
 import { Check, Empty, MissionBadges, Dialog } from '../components/common';
 import { IChev, IUp, IDown, ISearch } from '../icons';
+import { ChapterSwitch } from './Home';
 
 type StatusF = 'todo' | 'done' | 'wait' | 'verify';
 type AttrF = 'prio' | 'urgent' | 'missable' | 'unique' | 'optional';
@@ -62,7 +63,9 @@ export function Checklist() {
 
   return (
     <div className="screen">
-      <div className="top"><h1>Checklist</h1><span className="dim num">{st.priorityDone}/{st.priority} prioritaires</span></div>
+      <div className="top"><h1>Checklist</h1><span className="dim num">{st.priorityDone}/{st.priority} utiles</span></div>
+      <ChapterSwitch />
+      <div className="legend-row" aria-label="Légende"><span className="badge">Case = fait</span><span className="badge">Nom = guide</span><span className="badge b-miss">Manquable</span><span className="badge b-unique">Unique</span><span className="badge b-urgent">Urgent</span></div>
       <div className="search">
         <label className="sr" htmlFor="q">Rechercher</label>
         <div style={{ position: 'relative' }}>

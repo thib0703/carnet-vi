@@ -5,6 +5,7 @@ import { Schema } from '../components/Schema';
 import { MissionBadges, StatusBadge } from '../components/common';
 import { displayStatus } from '../../domain/progress';
 import type { Mission } from '../../domain/types';
+import { ChapterSwitch } from './Home';
 
 type View = 'missions' | 'zones' | 'depart';
 
@@ -14,10 +15,11 @@ export function Plans() {
     <div className="screen">
       <div className="top"><h1>Plans</h1></div>
       <div className="seg" style={{ gridTemplateColumns: 'repeat(3, minmax(0,1fr))' }} role="tablist">
-        {([['missions', 'Par mission'], ['zones', 'Carte générale'], ['depart', 'Départ ch. 3']] as [View, string][]).map(([k, l]) => (
+        {([['missions', 'Par mission'], ['zones', 'Par zone'], ['depart', 'Avant de partir']] as [View, string][]).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={view === k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>{l}</button>
         ))}
       </div>
+      <div style={{ marginTop: 10 }}><ChapterSwitch /></div>
       {view === 'missions' && <ByMission />}
       {view === 'zones' && <Zones />}
       {view === 'depart' && <Departure />}
@@ -96,7 +98,7 @@ function Departure() {
   );
   return (
     <div style={{ marginTop: 12 }}>
-      <div className="warnbox"><b>Avertissement non bloquant.</b> « Checking Out » est le point de non-retour du chapitre 2 : le Starlet Motel cesse d’être ton repaire (GTA Base, GTADb). Fais une sauvegarde manuelle séparée avant.</div>
+      <div className="warnbox"><b>Avertissement non bloquant.</b> {cat.chapter === 2 ? '« Checking Out » termine le chapitre 2 : le Starlet Motel cesse d’être ton repaire (GTA Base, GTADb).' : '« Ocean Beach », au début du chapitre 4, te fait quitter l’appartement de Bayside pour de bon (The Games Wiki).'} Fais une sauvegarde manuelle séparée avant.</div>
       <Block title="Manquables encore ouverts" list={r.missableOpen} hint="Signalés comme manquables par au moins une source." />
       <Block title="Récompenses uniques non obtenues" list={r.uniqueOpen} hint="Armes, véhicules ou bonus permanents." />
       <Block title="États à vérifier" list={r.verify} hint="Coche-les seulement si tu les reconnais dans ta partie." />

@@ -1,6 +1,11 @@
-# Carnet VI — compagnon de progression GTA VI (chapitre 2)
+# Carnet VI — compagnon de progression GTA VI (chapitres 2 et 3)
 
 Application mobile en français, hors ligne, sans compte, sans publicité, sans collecte de données. Ce n’est pas le jeu : c’est un carnet de route pour terminer le chapitre 2 sans rater les missions temporaires, les récompenses uniques et les bonus permanents. **Ce carnet n’est pas le compteur officiel du 100 % du jeu.**
+
+## Nouveautés (01/12/2026)
+- **Chapitre 3 (Vice City)** : 46 fiches classées de l’indispensable au facultatif (À ne pas rater → Histoire → Casse du cartel → Gros gains → Yago → Facultatif → Avant le chapitre 4), guides vérifiés (`data/missions-ch3.json`, `src/domain/guides/chapter3.ts`).
+- **Vue joueur** : sélecteur de chapitre, carte « À faire maintenant », liste « À ne pas rater » à cocher directement, mode d’emploi au premier lancement, fiche en une seule page (En bref → À cocher → Comment faire → Tes choix → Codes → Repérage → Pièges → C’est fini quand… → détails repliables).
+- **Mode sans spoil** (activé par défaut) : conséquences des choix et codes cachés jusqu’au toucher.
 
 ## Ce qui est livré
 

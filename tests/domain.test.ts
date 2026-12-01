@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import raw from '../data/missions.json';
-import { CATALOG as cat } from '../src/domain/data';
+import { CATALOG as full } from '../src/domain/data';
+import { chapterView } from '../src/domain/catalog';
+const cat = chapterView(full, 2);
 import { GUIDES } from '../src/domain/guides';
 import {
   addCustom, checkAllSubs, displayStatus, initialProgress, reconcile, removeCustom, setStatus,
@@ -334,5 +336,41 @@ describe('confirmations du joueur', () => {
     const r = loadProgress(kv, cat);
     expect(r.state.missions.necklace.status).toBe('done');
     expect(r.state.missions['8'].note).toBe('x');
+  });
+});
+
+describe('chapitre 3', () => {
+  const c3 = chapterView(full, 3);
+  test('catalogue complet = 2 chapitres sans doublon, vue filtrée', () => {
+    expect(full.chapters).toEqual([2, 3]);
+    expect(new Set(full.missions.map((m) => m.id)).size).toBe(full.missions.length);
+    expect(c3.missions.length).toBe(46);
+    expect(c3.missions.every((m) => m.chapter === 3)).toBe(true);
+    expect(c3.groups.every((g) => g.chapter === 3)).toBe(true);
+    expect(cat.missions.length).toBe(103);
+  });
+  test('chaque fiche du chapitre 3 a un guide et aucune n’est cochée d’office', () => {
+    const s = initialProgress(full);
+    for (const m of c3.missions) {
+      expect(m.guide.verification).toBeDefined();
+      expect(s.missions[m.id].status).toBe('todo');
+    }
+    expect(computeStats(c3, s).totalDone).toBe(0);
+  });
+  test('prochaine étape : histoire et manquables, jamais le casse final d’abord', () => {
+    const s = initialProgress(full);
+    expect(nextStory(c3, s)?.id).toBe('c3-s01');
+    const ranked = rankNext(c3, s).map((n) => n.mission.id);
+    expect(ranked).not.toContain('c3-h08');
+    expect(ranked).not.toContain('c3-yago3');
+  });
+  test('ajout du chapitre 3 à une sauvegarde existante sans toucher au chapitre 2', () => {
+    const kv = new MemoryKV();
+    saveProgress(kv, setStatus(cat, initialProgress(cat), '8', 'done'));
+    const r = loadProgress(kv, full);
+    expect(r.state.missions['8'].status).toBe('done');
+    expect(r.state.missions['c3-s01'].status).toBe('todo');
+    expect(r.state.groupOrder).toContain('c3-story');
+    expect(r.state.settings.noSpoil).toBe(true);
   });
 });
