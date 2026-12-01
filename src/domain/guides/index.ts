@@ -6,6 +6,7 @@ import { secretsRangeGuides } from './secrets-range';
 import { gangMotelGuides } from './gang-motel';
 import { chapter3Guides } from './chapter3';
 import { ver } from './helpers';
+import { WHAT_IS } from './whatis';
 
 const leisure = (note: string, extra: Partial<Guide> = {}): Guide => ({
   depth: 'base',
@@ -35,7 +36,7 @@ const optionalGuides: Record<string, Guide> = {
   'small-stores': leisure('Petits braquages de commerces : facultatifs dans ton parcours.'),
 };
 
-export const GUIDES: Record<string, Guide> = {
+const MERGED: Record<string, Guide> = {
   ...storyGuides,
   ...mosesDunkKyleGuides,
   ...alvanFriendsGuides,
@@ -44,5 +45,9 @@ export const GUIDES: Record<string, Guide> = {
   ...optionalGuides,
   ...chapter3Guides,
 };
+
+export const GUIDES: Record<string, Guide> = Object.fromEntries(
+  [...new Set([...Object.keys(MERGED), ...Object.keys(WHAT_IS)])].map((id) => [id, { ...(MERGED[id] ?? { depth: 'base' as const }), ...WHAT_IS[id] }]),
+);
 
 export { EXTRA_SOURCES, VERIFIED_ON } from './helpers';

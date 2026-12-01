@@ -344,7 +344,7 @@ describe('chapitre 3', () => {
   test('catalogue complet = 2 chapitres sans doublon, vue filtrée', () => {
     expect(full.chapters).toEqual([2, 3]);
     expect(new Set(full.missions.map((m) => m.id)).size).toBe(full.missions.length);
-    expect(c3.missions.length).toBe(46);
+    expect(c3.missions.length).toBe(47);
     expect(c3.missions.every((m) => m.chapter === 3)).toBe(true);
     expect(c3.groups.every((g) => g.chapter === 3)).toBe(true);
     expect(cat.missions.length).toBe(103);

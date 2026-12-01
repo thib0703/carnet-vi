@@ -1,99 +1,1069 @@
 {
-  "schemaVersion": 1,
-  "game": "Grand Theft Auto VI",
-  "chapter": 3,
-  "locale": "fr-FR",
-  "name": "Carnet VI — chapitre 3 (Vice City)",
-  "dataOrigin": "Catalogue rédigé le 01/12/2026 à partir de sources consultées (PowerPyx, GTA Base, The Games Wiki, TheClick, egamers.io, Vice) ; aucune progression supposée.",
-  "historicalCompletedIds": [],
-  "groups": [
-    { "id": "c3-urgent", "title": "À ne pas rater — chapitre 3", "description": "Ce qui disparaît en quittant l’appartement ou expire", "icon": "!" },
-    { "id": "c3-story", "title": "Histoire — chapitre 3", "description": "Missions principales, dans l’ordre", "icon": "★" },
-    { "id": "c3-heist", "title": "Le casse du cartel", "description": "Préparatifs et casse final", "icon": "◆" },
-    { "id": "c3-money", "title": "Gros gains et quêtes annexes", "description": "Yasmani, Tyrone, Kyle, Billy", "icon": "$" },
-    { "id": "c3-yago", "title": "Yago — courses", "description": "Quête de Yago (Jason)", "icon": "▶" },
-    { "id": "c3-optional", "title": "Facultatif", "description": "Utile mais sans urgence", "icon": "○" },
-    { "id": "c3-final", "title": "Avant le chapitre 4", "description": "Contrôle avant Ocean Beach", "icon": "✓" }
-  ],
-  "sources": [
-    { "id": "pp-all", "label": "PowerPyx · Full Walkthrough (liste des missions)", "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/" },
-    { "id": "tgw-miss", "label": "The Games Wiki · Missable Content and Points of No Return", "url": "https://thegameswiki.com/gta6/wiki/missable-content-and-points-of-no-return" },
-    { "id": "laptop", "label": "Vice · Pink Porsche / Growler (code garage)", "url": "https://www.vice.com/en/article/gta-6-pink-porsche-location-garage-code/" },
-    { "id": "laptop2", "label": "gta6.house · Boobie’s Apartment", "url": "https://gta6.house/library/locations/boobies-apartment" },
-    { "id": "yasmani", "label": "GTA Base · Yasmani’s Jewelry Jobs", "url": "https://www.gtabase.com/gta-6/missions/yasmanis-jewelry-jobs" },
-    { "id": "yasmani2", "label": "TheClick · Yasmani Jewelry Jobs (codes)", "url": "https://www.theclick.gg/?p=118915" },
-    { "id": "dealer", "label": "The Games Wiki · Dealer’s Choice", "url": "https://thegameswiki.com/gta6/wiki/dealers-choice" },
-    { "id": "dealer2", "label": "PowerPyx · Dealer’s Choice", "url": "https://www.powerpyx.com/?p=369783" },
-    { "id": "dubious", "label": "The Games Wiki · Dubious Provenance", "url": "https://thegameswiki.com/gta6/wiki/dubious-provenance" },
-    { "id": "dubious2", "label": "GTA Base · Dubious Provenance", "url": "https://www.gtabase.com/gta-6/missions/dubious-provenance" },
-    { "id": "kitty", "label": "TheClick · Here Kitty Kitty", "url": "https://www.theclick.gg/?p=119726" },
-    { "id": "kittylabs", "label": "GTA Base · Take Out Kitty Litter", "url": "https://www.gtabase.com/gta-6/strangers/take-out-kitty-litter" },
-    { "id": "kittylabs2", "label": "PowerPyx · All Kitty Litter Lab Locations", "url": "https://www.powerpyx.com/?p=372506" },
-    { "id": "spin", "label": "GTA Base · Spin On This", "url": "https://www.gtabase.com/gta-6/strangers/spin-on-this" },
-    { "id": "buddy", "label": "PowerPyx · Buddy? (Check on Kyle)", "url": "https://www.powerpyx.com/?p=369792" },
-    { "id": "buddy2", "label": "TheClick · Buddy? both endings", "url": "https://www.theclick.gg/?p=119743" },
-    { "id": "mallrats", "label": "PowerPyx · Mall Rats", "url": "https://www.powerpyx.com/?p=372109" },
-    { "id": "mallrats2", "label": "TheClick · Mall Rats", "url": "https://www.theclick.gg/?p=119763" },
-    { "id": "yago1", "label": "GTA Base · Join a Street Race", "url": "https://www.gtabase.com/gta-6/strangers/join-a-street-race" },
-    { "id": "yago2", "label": "TheClick · Bumper to Bumper", "url": "https://www.theclick.gg/?p=119784" },
-    { "id": "yago2b", "label": "PowerPyx · Bumper to Bumper", "url": "https://www.powerpyx.com/?p=369795" },
-    { "id": "yago3", "label": "PowerPyx · Race Against Yago", "url": "https://www.powerpyx.com/?p=369805" },
-    { "id": "yago3b", "label": "TheClick · Race Against Yago", "url": "https://www.theclick.gg/?p=119775" },
-    { "id": "yago3c", "label": "GTA Base · Race Against Yago", "url": "https://www.gtabase.com/gta-6/missions/race-against-yago" },
-    { "id": "yago4", "label": "GTA Base · Brother to Brother", "url": "https://www.gtabase.com/de/gta-6/fremde/bruder-zu-bruder" },
-    { "id": "yago4b", "label": "TheClick · Brother to Brother", "url": "https://www.theclick.gg/?p=119777" },
-    { "id": "sinfrontera", "label": "TheClick · Sinfrontera National Bank", "url": "https://www.theclick.gg/?p=119729" },
-    { "id": "safeword", "label": "PowerPyx · Safe Word", "url": "https://www.powerpyx.com/?p=369811" },
-    { "id": "bricked", "label": "PowerPyx · Bricked Up", "url": "https://www.powerpyx.com/?p=369817" },
-    { "id": "heist", "label": "GTA Base · The Cartel Heist", "url": "https://www.gtabase.com/gta-6/missions/the-cartel-heist" },
-    { "id": "rumba", "label": "GTA Base · Bonus permanents (Project Rumba)", "url": "https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6" }
-  ],
-  "missions": [
-    { "g": "c3-urgent", "id": "c3-sablier", "title": "Vérifier les missions avec un sablier", "status": "todo", "priority": "urgent", "where": "Carte et téléphone", "steps": ["Regarder les icônes sablier sur la carte", "Les faire avant d’avancer l’histoire"], "tip": "La course contre Yago est la seule mission à durée limitée connue du chapitre.", "reward": "Ne rien rater", "source": ["tgw-miss", "yago3b"] },
-    { "g": "c3-urgent", "id": "c3-laptop", "title": "Ordinateur de Vanessa → Growler rose gratuit", "status": "todo", "priority": "urgent", "where": "Appartement 201, Bayside (chambre)", "steps": ["Trouver les 3 indices dans l’appartement", "Déverrouiller l’ordinateur", "Lire le message, aller au garage de Del Rio Boulevard (La Perle)", "Entrer le code du garage"], "tip": "Disparaît quand tu quittes l’appartement au début du chapitre 4.", "reward": "Garage gratuit + Pfister Growler unique", "source": ["tgw-miss", "laptop", "laptop2"], "sub": ["Ordinateur déverrouillé", "Garage de Del Rio Boulevard ouvert", "Growler récupéré"] },
-    { "g": "c3-urgent", "id": "c3-mags", "title": "Magazines de l’appartement", "status": "todo", "priority": "important", "where": "Appartement 201, Bayside", "steps": ["Ramasser les 2 magazines dans l’appartement"], "tip": "Retrouvables ailleurs selon la source, mais autant les prendre ici.", "reward": "Collection", "source": ["tgw-miss"], "sub": ["Magazine 1", "Magazine 2"] },
-    { "g": "c3-urgent", "id": "c3-murals", "title": "Post Snapmatic « 1010 Murals »", "status": "todo", "priority": "important", "where": "Téléphone (Snapmatic), début du chapitre 3", "steps": ["Ouvrir le post quand il apparaît", "Suivre les 5 scans de fresques"], "tip": "Si tu ne l’ouvres pas, il disparaît et bloque les fresques, la 1010 Cheetah et un garage.", "reward": "1010 Cheetah + garage Southside Storage", "source": ["tgw-miss"] },
-    { "g": "c3-story", "id": "c3-s01", "title": "Bienvenue à Vice City", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Suivre la mission"], "tip": "Donne l’appartement 201 de Bayside.", "reward": "Repaire du chapitre", "source": ["pp-all", "tgw-miss"] },
-    { "g": "c3-story", "id": "c3-s02", "title": "Le choix du dealer", "status": "todo", "priority": "important", "where": "Jack of Hearts, Crosstown", "steps": ["Choisir le produit", "Faire la vente", "Gérer l’embrouille", "Déposer Dre’Quan"], "tip": "Jason uniquement.", "reward": "1 500 $", "source": ["dealer", "dealer2"] },
-    { "g": "c3-story", "id": "c3-s03", "title": "Provenance douteuse (3 parties)", "status": "todo", "priority": "important", "where": "Antiquaire de Capri", "steps": ["Partie 1 : antiquaire", "Partie 2 : retrouver la statue", "Partie 3 : poursuite"], "tip": "Donner la statue à Halifax rapporte une montre.", "reward": "Montre Crowex « Bobby Ambrose » + ~2 500 $", "source": ["dubious", "dubious2"], "sub": ["Partie 1", "Partie 2", "Partie 3"] },
-    { "g": "c3-story", "id": "c3-s04", "title": "Maman a toujours raison", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Retrouver Mia"], "tip": "Lucia uniquement.", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s05", "title": "Petit chat, petit chat", "status": "todo", "priority": "important", "where": "La Perle", "steps": ["Parler à Tyrone", "Retrouver Charles", "Récupérer le sac de Kitty Litter"], "tip": "Jason uniquement.", "reward": "Tyrone devient receleur ; labos Kitty Litter", "source": ["kitty", "pp-all"] },
-    { "g": "c3-story", "id": "c3-s06", "title": "Envoyer de l’argent à Lorena", "status": "todo", "priority": "important", "where": "Téléphone / BuckMe", "steps": ["Envoyer l’argent demandé"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s07", "title": "Disque dur chiffré", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Suivre la mission"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s08", "title": "Boobie Time", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Parler à Boobie"], "tip": "Jason uniquement. Débloque les bijouteries de Yasmani.", "reward": "Yasmani’s Jewelry Jobs", "source": ["pp-all", "yasmani"] },
-    { "g": "c3-story", "id": "c3-s09", "title": "Rencontrer les Heder", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Retrouver Brian et Lori"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s10", "title": "Car Service — voler la voiture pour Raul", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Voler la voiture"], "tip": "Lucia uniquement.", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s11", "title": "Envoyer encore de l’argent à Lorena", "status": "todo", "priority": "important", "where": "Téléphone / BuckMe", "steps": ["Envoyer l’argent demandé"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s12", "title": "Tête d’affiche — Real Dimez", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Regarder les Real Dimez"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s13", "title": "Premières impressions — rencontre avec Raul", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Rencontrer Raul"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s14", "title": "Crosstown Traffic / Meet Karim", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Lucia : retrouver Raul", "Jason : retrouver Karim"], "tip": "Une version par personnage.", "reward": "Suite de l’histoire", "source": ["pp-all"], "sub": ["Lucia — Crosstown Traffic", "Jason — Meet Karim"] },
-    { "g": "c3-story", "id": "c3-s15", "title": "Credit Check — l’équipe de Raul", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Rencontrer l’équipe"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s16", "title": "Clonin’ Keys, Makin’ Gs — la Zorrusso de Randy", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Voler la Zorrusso"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s17", "title": "Ride or Die — retrouver Dre’Quan", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Rejoindre Dre’Quan"], "tip": "Jason uniquement.", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s18", "title": "Le prochain coup de Raul", "status": "todo", "priority": "important", "where": "Téléphone", "steps": ["Attendre que Raul reprenne contact"], "tip": "", "reward": "Lance le casse du cartel", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s19", "title": "Pris au dépourvu (Caught Slipping)", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Empêcher un cambriolage"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s20", "title": "Cooties — tourner le clip", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Tourner le clip"], "tip": "", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-story", "id": "c3-s21", "title": "Bricked Up — retour à l’appartement", "status": "todo", "priority": "important", "where": "Appartement, Bayside", "steps": ["Rentrer à l’appartement", "Prendre la drogue de Boobie en sortant", "Récupérer Jason", "Semer la police"], "tip": "Prends la drogue de Boobie en partant : c’est ce qui paie.", "reward": "3 500 $ si tu prends la drogue de Boobie", "source": ["bricked"] },
-    { "g": "c3-story", "id": "c3-s22", "title": "South Leonida Real Estate — voir Mia", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Retrouver Mia"], "tip": "Lucia uniquement.", "reward": "Suite de l’histoire", "source": ["pp-all"] },
-    { "g": "c3-heist", "id": "c3-h01", "title": "Repérer la Sinfrontera National Bank", "status": "todo", "priority": "important", "where": "Tequesta", "steps": ["Entrer dans la banque", "Inspecter 4 détails de sécurité avec la Concentration", "Retrouver Raul et Andrea à l’étage"], "tip": "Maintiens l’interaction jusqu’à ce que chaque inspection soit validée.", "reward": "Préparatifs du casse", "source": ["sinfrontera", "pp-all"], "sub": ["Détail de sécurité 1", "Détail de sécurité 2", "Détail de sécurité 3", "Détail de sécurité 4"] },
-    { "g": "c3-heist", "id": "c3-h02", "title": "L’expert en sécurité", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Rencontrer l’expert"], "tip": "", "reward": "Préparatifs du casse", "source": ["pp-all"] },
-    { "g": "c3-heist", "id": "c3-h03", "title": "Planification du casse", "status": "todo", "priority": "important", "where": "Salle de planification", "steps": ["Étudier le plan"], "tip": "", "reward": "Préparatifs du casse", "source": ["pp-all"] },
-    { "g": "c3-heist", "id": "c3-h04", "title": "Company Property — retrouver Brian", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Aider Brian avec une livraison d’armes"], "tip": "", "reward": "Préparatifs du casse", "source": ["pp-all"] },
-    { "g": "c3-heist", "id": "c3-h05", "title": "Safe Word — voler le coffre d’entraînement", "status": "todo", "priority": "important", "where": "Villa de Gil", "steps": ["Entrer dans la villa", "Trouver le coffre", "Le traîner jusqu’à la base de Raul"], "tip": "Évite les pierres tombales du cimetière avec le coffre.", "reward": "Nouvelle compétence (coffres)", "source": ["safeword"] },
-    { "g": "c3-heist", "id": "c3-h06", "title": "The Missing Link — retrouver Andrea", "status": "todo", "priority": "important", "where": "Vice City", "steps": ["Retrouver Andrea"], "tip": "Lucia uniquement.", "reward": "Préparatifs du casse", "source": ["pp-all"] },
-    { "g": "c3-heist", "id": "c3-h07", "title": "Hidden Charges — préparer les explosifs", "status": "todo", "priority": "important", "where": "Salle de planification", "steps": ["Retrouver l’équipe", "Préparer les explosifs"], "tip": "", "reward": "Préparatifs du casse", "source": ["pp-all"] },
-    { "g": "c3-heist", "id": "c3-h08", "title": "Le casse du cartel", "status": "todo", "priority": "urgent", "where": "Sinfrontera National Bank, Tequesta", "steps": ["Lancer le casse quand Raul reprend contact"], "tip": "Dernière mission du chapitre : fais le contrôle final avant.", "reward": "Trophée « Break the Bank » ; gros paiement de fin de chapitre (montant non confirmé)", "source": ["heist", "tgw-miss", "pp-all"] },
-    { "g": "c3-money", "id": "c3-yasmani", "title": "Bijouteries de Yasmani", "status": "todo", "priority": "reward", "where": "Vice City (3 boutiques) puis boutique de Yasmani", "steps": ["Casa de Empeño en premier", "Livrer le premier bijou → pistolet crochet (Snap Gun)", "Richardson Jewelry", "Donovan Banks & Co.", "Revendre à Yasmani"], "tip": "Si tu meurs ou te fais arrêter, tu perds tout ce que tu portes.", "reward": "20 000 $ + Snap Gun", "source": ["yasmani", "yasmani2"], "sub": ["Casa de Empeño — chaîne tête de bison", "Richardson Jewelry — bague en diamant", "Donovan Banks & Co. — collier d’améthyste", "Revendre à Yasmani"] },
-    { "g": "c3-money", "id": "c3-kittylabs", "title": "Labos Kitty Litter (Tyrone)", "status": "todo", "priority": "reward", "where": "Vice City (zones violettes de Tyrone)", "steps": ["Repérer le labo dans la zone", "Le détruire", "Recevoir le paiement BuckMe"], "tip": "Les labos restent accessibles après l’histoire. Progression : pavé tactile → Braquages → Take Out Kitty Litter.", "reward": "2 000 à 2 500 $ par labo", "source": ["kittylabs", "kittylabs2"] },
-    { "g": "c3-money", "id": "c3-spin", "title": "Spin On This — fermer le labo principal", "status": "todo", "priority": "reward", "where": "Diner près de Grayson (Lummox County)", "steps": ["Détruire assez de labos", "Aller au diner", "Trouver le labo du motel", "Poser les explosifs"], "tip": "Jason uniquement.", "reward": "10 000 $ + trophée « Spin On This! »", "source": ["spin", "kittylabs2"] },
-    { "g": "c3-money", "id": "c3-buddy", "title": "Buddy? — prendre des nouvelles de Kyle", "status": "todo", "priority": "reward", "where": "Ferme McKittrick, Kelly County", "steps": ["Retourner à la ferme après le SMS de Kyle", "Chercher Kyle", "Faire le choix final"], "tip": "Fin de la quête de Kyle.", "reward": "5 000 $ selon ton choix", "source": ["buddy", "buddy2"] },
-    { "g": "c3-money", "id": "c3-mallrats", "title": "Mall Rats — Billy (seul)", "status": "todo", "priority": "reward", "where": "Derrière le Malibu, Ocean Beach", "steps": ["Venir seul", "Suivre Billy", "Braquer la bijouterie", "Fuir"], "tip": "Viens bien armé.", "reward": "12 000 $", "source": ["mallrats", "mallrats2"] },
-    { "g": "c3-yago", "id": "c3-yago1", "title": "Course de rue (Join a Street Race)", "status": "todo", "priority": "reward", "where": "Vice City", "steps": ["Terminer la course"], "tip": "Présente Yago.", "reward": "Débloque la quête de Yago", "source": ["yago1"] },
-    { "g": "c3-yago", "id": "c3-yago2", "title": "Bumper to Bumper — coacher Yago", "status": "todo", "priority": "reward", "where": "Garage de tuning, puis lieu de la 1re course", "steps": ["Pose le kit pro et le nitro (payés par Yago)", "Suivre Yago à pied", "Finir la course", "Semer la police", "Aller au rendez-vous"], "tip": "Jason uniquement.", "reward": "Débloque la course contre Yago (plusieurs jours après)", "source": ["yago2", "yago2b"] },
-    { "g": "c3-yago", "id": "c3-yago3", "title": "Course contre Yago — LIMITÉE DANS LE TEMPS", "status": "todo", "priority": "urgent", "where": "Salton, Vice City", "steps": ["Attendre le SMS de Yago", "Y aller dès que le sablier apparaît", "Choisir Freeway Run chez Santiago", "Louer une voiture et courir"], "tip": "Manquable : sablier sur le marqueur.", "reward": "Jusqu’à 3 800 $ (1re place)", "source": ["yago3", "yago3b", "yago3c", "tgw-miss"] },
-    { "g": "c3-yago", "id": "c3-yago4", "title": "Brother to Brother — couvrir Yago", "status": "todo", "priority": "reward", "where": "Porte arrière d’El Rincon Notorio, Little Cuba", "steps": ["Attendre le message de Yago", "Suivre Yago et Manuel", "Récupérer le sac", "Rejoindre Yago"], "tip": "Jason uniquement. Bonne occasion de ramasser les armes du gang.", "reward": "La voiture de Yago", "source": ["yago4", "yago4b"] },
-    { "g": "c3-optional", "id": "c3-wheels", "title": "Get Your Wheels — récupérer ton véhicule", "status": "todo", "priority": "optional", "where": "Vice City", "steps": ["Suivre l’objectif facultatif"], "tip": "", "reward": "Ton véhicule à Vice City", "source": ["pp-all"] },
-    { "g": "c3-optional", "id": "c3-rumba", "title": "Project Rumba — bonus de concentration", "status": "todo", "priority": "optional", "where": "Mémorial Joe S Russo, Downtown Vice City", "steps": ["Suivre la piste jusqu’aux deux bunkers", "S’asseoir sur la chaise du second bunker"], "tip": "Sauvegarde avant de t’asseoir.", "reward": "Concentration max + tatouage Brainwash", "source": ["rumba"] },
-    { "g": "c3-final", "id": "c3-pre", "title": "Contrôle final avant Ocean Beach", "status": "todo", "priority": "urgent", "where": "Appartement 201 et carnet", "steps": ["Growler récupéré", "Magazines ramassés", "Post 1010 ouvert", "Sauvegarde manuelle séparée"], "tip": "Ocean Beach (début du chapitre 4) te fait quitter l’appartement pour de bon.", "reward": "Chapitre 3 sécurisé", "source": ["tgw-miss"] }
-  ]
+ "schemaVersion": 1,
+ "game": "Grand Theft Auto VI",
+ "chapter": 3,
+ "locale": "fr-FR",
+ "name": "Carnet VI — chapitre 3 (Vice City)",
+ "dataOrigin": "Catalogue rédigé le 01/12/2026 à partir de sources consultées (PowerPyx, GTA Base, The Games Wiki, TheClick, egamers.io, Vice) ; aucune progression supposée.",
+ "historicalCompletedIds": [],
+ "groups": [
+  {
+   "id": "c3-urgent",
+   "title": "À ne pas rater — chapitre 3",
+   "description": "Ce qui disparaît en quittant l’appartement ou expire",
+   "icon": "!"
+  },
+  {
+   "id": "c3-story",
+   "title": "Histoire — chapitre 3",
+   "description": "Missions principales, dans l’ordre",
+   "icon": "★"
+  },
+  {
+   "id": "c3-heist",
+   "title": "Le casse du cartel",
+   "description": "Préparatifs et casse final",
+   "icon": "◆"
+  },
+  {
+   "id": "c3-money",
+   "title": "Gros gains et quêtes annexes",
+   "description": "Yasmani, Tyrone, Kyle, Billy",
+   "icon": "$"
+  },
+  {
+   "id": "c3-yago",
+   "title": "Yago — courses",
+   "description": "Quête de Yago (Jason)",
+   "icon": "▶"
+  },
+  {
+   "id": "c3-optional",
+   "title": "Facultatif",
+   "description": "Utile mais sans urgence",
+   "icon": "○"
+  },
+  {
+   "id": "c3-final",
+   "title": "Avant le chapitre 4",
+   "description": "Contrôle avant Ocean Beach",
+   "icon": "✓"
+  }
+ ],
+ "sources": [
+  {
+   "id": "pp-all",
+   "label": "PowerPyx · Full Walkthrough (liste des missions)",
+   "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+  },
+  {
+   "id": "tgw-miss",
+   "label": "The Games Wiki · Missable Content and Points of No Return",
+   "url": "https://thegameswiki.com/gta6/wiki/missable-content-and-points-of-no-return"
+  },
+  {
+   "id": "laptop",
+   "label": "Vice · Pink Porsche / Growler (code garage)",
+   "url": "https://www.vice.com/en/article/gta-6-pink-porsche-location-garage-code/"
+  },
+  {
+   "id": "laptop2",
+   "label": "gta6.house · Boobie’s Apartment",
+   "url": "https://gta6.house/library/locations/boobies-apartment"
+  },
+  {
+   "id": "yasmani",
+   "label": "GTA Base · Yasmani’s Jewelry Jobs",
+   "url": "https://www.gtabase.com/gta-6/missions/yasmanis-jewelry-jobs"
+  },
+  {
+   "id": "yasmani2",
+   "label": "TheClick · Yasmani Jewelry Jobs (codes)",
+   "url": "https://www.theclick.gg/?p=118915"
+  },
+  {
+   "id": "dealer",
+   "label": "The Games Wiki · Dealer’s Choice",
+   "url": "https://thegameswiki.com/gta6/wiki/dealers-choice"
+  },
+  {
+   "id": "dealer2",
+   "label": "PowerPyx · Dealer’s Choice",
+   "url": "https://www.powerpyx.com/?p=369783"
+  },
+  {
+   "id": "dubious",
+   "label": "The Games Wiki · Dubious Provenance",
+   "url": "https://thegameswiki.com/gta6/wiki/dubious-provenance"
+  },
+  {
+   "id": "dubious2",
+   "label": "GTA Base · Dubious Provenance",
+   "url": "https://www.gtabase.com/gta-6/missions/dubious-provenance"
+  },
+  {
+   "id": "kitty",
+   "label": "TheClick · Here Kitty Kitty",
+   "url": "https://www.theclick.gg/?p=119726"
+  },
+  {
+   "id": "kittylabs",
+   "label": "GTA Base · Take Out Kitty Litter",
+   "url": "https://www.gtabase.com/gta-6/strangers/take-out-kitty-litter"
+  },
+  {
+   "id": "kittylabs2",
+   "label": "PowerPyx · All Kitty Litter Lab Locations",
+   "url": "https://www.powerpyx.com/?p=372506"
+  },
+  {
+   "id": "spin",
+   "label": "GTA Base · Spin On This",
+   "url": "https://www.gtabase.com/gta-6/strangers/spin-on-this"
+  },
+  {
+   "id": "buddy",
+   "label": "PowerPyx · Buddy? (Check on Kyle)",
+   "url": "https://www.powerpyx.com/?p=369792"
+  },
+  {
+   "id": "buddy2",
+   "label": "TheClick · Buddy? both endings",
+   "url": "https://www.theclick.gg/?p=119743"
+  },
+  {
+   "id": "mallrats",
+   "label": "PowerPyx · Mall Rats",
+   "url": "https://www.powerpyx.com/?p=372109"
+  },
+  {
+   "id": "mallrats2",
+   "label": "TheClick · Mall Rats",
+   "url": "https://www.theclick.gg/?p=119763"
+  },
+  {
+   "id": "yago1",
+   "label": "GTA Base · Join a Street Race",
+   "url": "https://www.gtabase.com/gta-6/strangers/join-a-street-race"
+  },
+  {
+   "id": "yago2",
+   "label": "TheClick · Bumper to Bumper",
+   "url": "https://www.theclick.gg/?p=119784"
+  },
+  {
+   "id": "yago2b",
+   "label": "PowerPyx · Bumper to Bumper",
+   "url": "https://www.powerpyx.com/?p=369795"
+  },
+  {
+   "id": "yago3",
+   "label": "PowerPyx · Race Against Yago",
+   "url": "https://www.powerpyx.com/?p=369805"
+  },
+  {
+   "id": "yago3b",
+   "label": "TheClick · Race Against Yago",
+   "url": "https://www.theclick.gg/?p=119775"
+  },
+  {
+   "id": "yago3c",
+   "label": "GTA Base · Race Against Yago",
+   "url": "https://www.gtabase.com/gta-6/missions/race-against-yago"
+  },
+  {
+   "id": "yago4",
+   "label": "GTA Base · Brother to Brother",
+   "url": "https://www.gtabase.com/de/gta-6/fremde/bruder-zu-bruder"
+  },
+  {
+   "id": "yago4b",
+   "label": "TheClick · Brother to Brother",
+   "url": "https://www.theclick.gg/?p=119777"
+  },
+  {
+   "id": "sinfrontera",
+   "label": "TheClick · Sinfrontera National Bank",
+   "url": "https://www.theclick.gg/?p=119729"
+  },
+  {
+   "id": "safeword",
+   "label": "PowerPyx · Safe Word",
+   "url": "https://www.powerpyx.com/?p=369811"
+  },
+  {
+   "id": "bricked",
+   "label": "PowerPyx · Bricked Up",
+   "url": "https://www.powerpyx.com/?p=369817"
+  },
+  {
+   "id": "heist",
+   "label": "GTA Base · The Cartel Heist",
+   "url": "https://www.gtabase.com/gta-6/missions/the-cartel-heist"
+  },
+  {
+   "id": "rumba",
+   "label": "GTA Base · Bonus permanents (Project Rumba)",
+   "url": "https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6"
+  },
+  {
+   "id": "bloxodes",
+   "label": "Bloxodes · Story Missions (descriptions et marqueurs)",
+   "url": "https://bloxodes.com/wiki/gta-6/story-missions"
+  }
+ ],
+ "missions": [
+  {
+   "g": "c3-urgent",
+   "id": "c3-sablier",
+   "title": "Vérifier les missions avec un sablier",
+   "status": "todo",
+   "priority": "urgent",
+   "where": "Carte et téléphone",
+   "steps": [
+    "Regarder les icônes sablier sur la carte",
+    "Les faire avant d’avancer l’histoire"
+   ],
+   "tip": "La course contre Yago est la seule mission à durée limitée connue du chapitre.",
+   "reward": "Ne rien rater",
+   "source": [
+    "tgw-miss",
+    "yago3b"
+   ]
+  },
+  {
+   "g": "c3-urgent",
+   "id": "c3-laptop",
+   "title": "Ordinateur de Vanessa → Growler rose gratuit",
+   "status": "todo",
+   "priority": "urgent",
+   "where": "Appartement 201, Bayside (chambre)",
+   "steps": [
+    "Trouver les 3 indices dans l’appartement",
+    "Déverrouiller l’ordinateur",
+    "Lire le message, aller au garage de Del Rio Boulevard (La Perle)",
+    "Entrer le code du garage"
+   ],
+   "tip": "Disparaît quand tu quittes l’appartement au début du chapitre 4.",
+   "reward": "Garage gratuit + Pfister Growler unique",
+   "source": [
+    "tgw-miss",
+    "laptop",
+    "laptop2"
+   ],
+   "sub": [
+    "Ordinateur déverrouillé",
+    "Garage de Del Rio Boulevard ouvert",
+    "Growler récupéré"
+   ]
+  },
+  {
+   "g": "c3-urgent",
+   "id": "c3-mags",
+   "title": "Magazines de l’appartement",
+   "status": "todo",
+   "priority": "important",
+   "where": "Appartement 201, Bayside",
+   "steps": [
+    "Ramasser les 2 magazines dans l’appartement"
+   ],
+   "tip": "Retrouvables ailleurs selon la source, mais autant les prendre ici.",
+   "reward": "Collection",
+   "source": [
+    "tgw-miss"
+   ],
+   "sub": [
+    "Magazine 1",
+    "Magazine 2"
+   ]
+  },
+  {
+   "g": "c3-urgent",
+   "id": "c3-murals",
+   "title": "Post Snapmatic « 1010 Murals »",
+   "status": "todo",
+   "priority": "important",
+   "where": "Téléphone (Snapmatic), début du chapitre 3",
+   "steps": [
+    "Ouvrir le post quand il apparaît",
+    "Suivre les 5 scans de fresques"
+   ],
+   "tip": "Si tu ne l’ouvres pas, il disparaît et bloque les fresques, la 1010 Cheetah et un garage.",
+   "reward": "1010 Cheetah + garage Southside Storage",
+   "source": [
+    "tgw-miss"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s01",
+   "title": "Welcome to Vice City — arrivée à Vice City",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Suivre la mission"
+   ],
+   "tip": "Donne l’appartement 201 de Bayside.",
+   "reward": "Repaire du chapitre",
+   "source": [
+    "pp-all",
+    "tgw-miss"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s02",
+   "title": "Dealer’s Choice — la vente avec Dre’Quan",
+   "status": "todo",
+   "priority": "important",
+   "where": "Jack of Hearts, Crosstown",
+   "steps": [
+    "Choisir le produit",
+    "Faire la vente",
+    "Gérer l’embrouille",
+    "Déposer Dre’Quan"
+   ],
+   "tip": "Jason uniquement.",
+   "reward": "1 500 $",
+   "source": [
+    "dealer",
+    "dealer2"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s03",
+   "title": "Dubious Provenance — la statue chez l’antiquaire",
+   "status": "todo",
+   "priority": "important",
+   "where": "Antiquaire de Capri",
+   "steps": [
+    "Partie 1 : antiquaire",
+    "Partie 2 : retrouver la statue",
+    "Partie 3 : poursuite"
+   ],
+   "tip": "Donner la statue à Halifax rapporte une montre.",
+   "reward": "Montre Crowex « Bobby Ambrose » + ~2 500 $",
+   "source": [
+    "dubious",
+    "dubious2"
+   ],
+   "sub": [
+    "Partie 1",
+    "Partie 2",
+    "Partie 3"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s04",
+   "title": "Mami Knows Best — retrouver Mia",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Retrouver Mia"
+   ],
+   "tip": "Lucia uniquement.",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s04b",
+   "title": "Tyrone — aller voir Tyrone",
+   "status": "todo",
+   "priority": "important",
+   "where": "La Perle",
+   "steps": [
+    "Aller voir Tyrone pour du travail"
+   ],
+   "tip": "Avant « Here, Kitty Kitty ».",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "bloxodes"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s05",
+   "title": "Here, Kitty Kitty — chercher Charles pour Tyrone",
+   "status": "todo",
+   "priority": "important",
+   "where": "La Perle",
+   "steps": [
+    "Parler à Tyrone",
+    "Retrouver Charles",
+    "Récupérer le sac de Kitty Litter"
+   ],
+   "tip": "Jason uniquement.",
+   "reward": "Tyrone devient receleur ; labos Kitty Litter",
+   "source": [
+    "kitty",
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s06",
+   "title": "Send Money to Lorena — premier virement",
+   "status": "todo",
+   "priority": "important",
+   "where": "Téléphone / BuckMe",
+   "steps": [
+    "Envoyer l’argent demandé"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s07",
+   "title": "Encrypted Hard Drive — le disque dur du sac",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Suivre la mission"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s08",
+   "title": "Boobie Time — faire le chauffeur de Boobie",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Parler à Boobie"
+   ],
+   "tip": "Jason uniquement. Débloque les bijouteries de Yasmani.",
+   "reward": "Yasmani’s Jewelry Jobs",
+   "source": [
+    "pp-all",
+    "yasmani"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s09",
+   "title": "Meet the Heders — dîner avec Brian et Lori",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Retrouver Brian et Lori"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s10",
+   "title": "Car Service — voler une voiture pour Raul",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Voler la voiture"
+   ],
+   "tip": "Lucia uniquement.",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s11",
+   "title": "Send More Money to Lorena — second virement",
+   "status": "todo",
+   "priority": "important",
+   "where": "Téléphone / BuckMe",
+   "steps": [
+    "Envoyer l’argent demandé"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s12",
+   "title": "Top Billing — concert des Real Dimez",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Regarder les Real Dimez"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s13",
+   "title": "First Impressions — première rencontre avec Raul",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Rencontrer Raul"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s14",
+   "title": "Crosstown Traffic / Meet Karim — filature et Karim",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Lucia : retrouver Raul",
+    "Jason : retrouver Karim"
+   ],
+   "tip": "Une version par personnage.",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ],
+   "sub": [
+    "Lucia — Crosstown Traffic",
+    "Jason — Meet Karim"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s15",
+   "title": "Credit Check — la base de Raul",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Rencontrer l’équipe"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s16",
+   "title": "Clonin’ Keys, Makin’ Gs — la Zorrusso pour Randy",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Voler la Zorrusso"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s17",
+   "title": "Ride or Die — aider Dre’Quan",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Rejoindre Dre’Quan"
+   ],
+   "tip": "Jason uniquement.",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s18",
+   "title": "Raul’s Next Job — attendre l’appel de Raul",
+   "status": "todo",
+   "priority": "important",
+   "where": "Téléphone",
+   "steps": [
+    "Attendre que Raul reprenne contact"
+   ],
+   "tip": "",
+   "reward": "Lance le casse du cartel",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s19",
+   "title": "Caught Slipping — stopper un cambriolage",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Empêcher un cambriolage"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s20",
+   "title": "Cooties — tournage du clip",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Tourner le clip"
+   ],
+   "tip": "",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s21",
+   "title": "Bricked Up — un boulot pour Boobie",
+   "status": "todo",
+   "priority": "important",
+   "where": "Appartement, Bayside",
+   "steps": [
+    "Rentrer à l’appartement",
+    "Prendre la drogue de Boobie en sortant",
+    "Récupérer Jason",
+    "Semer la police"
+   ],
+   "tip": "Prends la drogue de Boobie en partant : c’est ce qui paie.",
+   "reward": "3 500 $ si tu prends la drogue de Boobie",
+   "source": [
+    "bricked"
+   ]
+  },
+  {
+   "g": "c3-story",
+   "id": "c3-s22",
+   "title": "South Leonida Real Estate — revoir Mia",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Retrouver Mia"
+   ],
+   "tip": "Lucia uniquement.",
+   "reward": "Suite de l’histoire",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-heist",
+   "id": "c3-h01",
+   "title": "Sinfrontera National Bank — repérage de la banque",
+   "status": "todo",
+   "priority": "important",
+   "where": "Tequesta",
+   "steps": [
+    "Entrer dans la banque",
+    "Inspecter 4 détails de sécurité avec la Concentration",
+    "Retrouver Raul et Andrea à l’étage"
+   ],
+   "tip": "Maintiens l’interaction jusqu’à ce que chaque inspection soit validée.",
+   "reward": "Préparatifs du casse",
+   "source": [
+    "sinfrontera",
+    "pp-all"
+   ],
+   "sub": [
+    "Détail de sécurité 1",
+    "Détail de sécurité 2",
+    "Détail de sécurité 3",
+    "Détail de sécurité 4"
+   ]
+  },
+  {
+   "g": "c3-heist",
+   "id": "c3-h02",
+   "title": "Security Expert — l’expert en sécurité",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Rencontrer l’expert"
+   ],
+   "tip": "",
+   "reward": "Préparatifs du casse",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-heist",
+   "id": "c3-h03",
+   "title": "Heist Planning — revoir le plan",
+   "status": "todo",
+   "priority": "important",
+   "where": "Salle de planification",
+   "steps": [
+    "Étudier le plan"
+   ],
+   "tip": "",
+   "reward": "Préparatifs du casse",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-heist",
+   "id": "c3-h04",
+   "title": "Company Property — livraison d’armes avec Brian",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Aider Brian avec une livraison d’armes"
+   ],
+   "tip": "",
+   "reward": "Préparatifs du casse",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-heist",
+   "id": "c3-h05",
+   "title": "Safe Word — voler le coffre d’entraînement",
+   "status": "todo",
+   "priority": "important",
+   "where": "Villa de Gil",
+   "steps": [
+    "Entrer dans la villa",
+    "Trouver le coffre",
+    "Le traîner jusqu’à la base de Raul"
+   ],
+   "tip": "Évite les pierres tombales du cimetière avec le coffre.",
+   "reward": "Nouvelle compétence (coffres)",
+   "source": [
+    "safeword"
+   ]
+  },
+  {
+   "g": "c3-heist",
+   "id": "c3-h06",
+   "title": "The Missing Link — retrouver Andrea",
+   "status": "todo",
+   "priority": "important",
+   "where": "Vice City",
+   "steps": [
+    "Retrouver Andrea"
+   ],
+   "tip": "Lucia uniquement.",
+   "reward": "Préparatifs du casse",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-heist",
+   "id": "c3-h07",
+   "title": "Hidden Charges — préparer les explosifs",
+   "status": "todo",
+   "priority": "important",
+   "where": "Salle de planification",
+   "steps": [
+    "Retrouver l’équipe",
+    "Préparer les explosifs"
+   ],
+   "tip": "",
+   "reward": "Préparatifs du casse",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-heist",
+   "id": "c3-h08",
+   "title": "The Cartel Heist — le casse final",
+   "status": "todo",
+   "priority": "urgent",
+   "where": "Sinfrontera National Bank, Tequesta",
+   "steps": [
+    "Lancer le casse quand Raul reprend contact"
+   ],
+   "tip": "Dernière mission du chapitre : fais le contrôle final avant.",
+   "reward": "Trophée « Break the Bank » ; gros paiement de fin de chapitre (montant non confirmé)",
+   "source": [
+    "heist",
+    "tgw-miss",
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-money",
+   "id": "c3-yasmani",
+   "title": "Yasmani’s Jewelry Jobs — 3 bijouteries",
+   "status": "todo",
+   "priority": "reward",
+   "where": "Vice City (3 boutiques) puis boutique de Yasmani",
+   "steps": [
+    "Casa de Empeño en premier",
+    "Livrer le premier bijou → pistolet crochet (Snap Gun)",
+    "Richardson Jewelry",
+    "Donovan Banks & Co.",
+    "Revendre à Yasmani"
+   ],
+   "tip": "Si tu meurs ou te fais arrêter, tu perds tout ce que tu portes.",
+   "reward": "20 000 $ + Snap Gun",
+   "source": [
+    "yasmani",
+    "yasmani2"
+   ],
+   "sub": [
+    "Casa de Empeño — chaîne tête de bison",
+    "Richardson Jewelry — bague en diamant",
+    "Donovan Banks & Co. — collier d’améthyste",
+    "Revendre à Yasmani"
+   ]
+  },
+  {
+   "g": "c3-money",
+   "id": "c3-kittylabs",
+   "title": "Take Out Kitty Litter — détruire les labos",
+   "status": "todo",
+   "priority": "reward",
+   "where": "Vice City (zones violettes de Tyrone)",
+   "steps": [
+    "Repérer le labo dans la zone",
+    "Le détruire",
+    "Recevoir le paiement BuckMe"
+   ],
+   "tip": "Les labos restent accessibles après l’histoire. Progression : pavé tactile → Braquages → Take Out Kitty Litter.",
+   "reward": "2 000 à 2 500 $ par labo",
+   "source": [
+    "kittylabs",
+    "kittylabs2"
+   ]
+  },
+  {
+   "g": "c3-money",
+   "id": "c3-spin",
+   "title": "Spin On This — le labo principal",
+   "status": "todo",
+   "priority": "reward",
+   "where": "Diner près de Grayson (Lummox County)",
+   "steps": [
+    "Détruire assez de labos",
+    "Aller au diner",
+    "Trouver le labo du motel",
+    "Poser les explosifs"
+   ],
+   "tip": "Jason uniquement.",
+   "reward": "10 000 $ + trophée « Spin On This! »",
+   "source": [
+    "spin",
+    "kittylabs2"
+   ]
+  },
+  {
+   "g": "c3-money",
+   "id": "c3-buddy",
+   "title": "Buddy? — dernière mission de Kyle",
+   "status": "todo",
+   "priority": "reward",
+   "where": "Ferme McKittrick, Kelly County",
+   "steps": [
+    "Retourner à la ferme après le SMS de Kyle",
+    "Chercher Kyle",
+    "Faire le choix final"
+   ],
+   "tip": "Fin de la quête de Kyle.",
+   "reward": "5 000 $ selon ton choix",
+   "source": [
+    "buddy",
+    "buddy2"
+   ]
+  },
+  {
+   "g": "c3-money",
+   "id": "c3-mallrats",
+   "title": "Mall Rats — braquage avec Billy (seul)",
+   "status": "todo",
+   "priority": "reward",
+   "where": "Derrière le Malibu, Ocean Beach",
+   "steps": [
+    "Venir seul",
+    "Suivre Billy",
+    "Braquer la bijouterie",
+    "Fuir"
+   ],
+   "tip": "Viens bien armé.",
+   "reward": "12 000 $",
+   "source": [
+    "mallrats",
+    "mallrats2"
+   ]
+  },
+  {
+   "g": "c3-yago",
+   "id": "c3-yago1",
+   "title": "Join a Street Race — rencontrer Yago",
+   "status": "todo",
+   "priority": "reward",
+   "where": "Vice City",
+   "steps": [
+    "Terminer la course"
+   ],
+   "tip": "Présente Yago.",
+   "reward": "Débloque la quête de Yago",
+   "source": [
+    "yago1"
+   ]
+  },
+  {
+   "g": "c3-yago",
+   "id": "c3-yago2",
+   "title": "Bumper to Bumper — préparer la voiture de Yago",
+   "status": "todo",
+   "priority": "reward",
+   "where": "Garage de tuning, puis lieu de la 1re course",
+   "steps": [
+    "Pose le kit pro et le nitro (payés par Yago)",
+    "Suivre Yago à pied",
+    "Finir la course",
+    "Semer la police",
+    "Aller au rendez-vous"
+   ],
+   "tip": "Jason uniquement.",
+   "reward": "Débloque la course contre Yago (plusieurs jours après)",
+   "source": [
+    "yago2",
+    "yago2b"
+   ]
+  },
+  {
+   "g": "c3-yago",
+   "id": "c3-yago3",
+   "title": "Race Against Yago — LIMITÉE DANS LE TEMPS",
+   "status": "todo",
+   "priority": "urgent",
+   "where": "Salton, Vice City",
+   "steps": [
+    "Attendre le SMS de Yago",
+    "Y aller dès que le sablier apparaît",
+    "Choisir Freeway Run chez Santiago",
+    "Louer une voiture et courir"
+   ],
+   "tip": "Manquable : sablier sur le marqueur.",
+   "reward": "Jusqu’à 3 800 $ (1re place)",
+   "source": [
+    "yago3",
+    "yago3b",
+    "yago3c",
+    "tgw-miss"
+   ]
+  },
+  {
+   "g": "c3-yago",
+   "id": "c3-yago4",
+   "title": "Brother to Brother — couvrir Yago",
+   "status": "todo",
+   "priority": "reward",
+   "where": "Porte arrière d’El Rincon Notorio, Little Cuba",
+   "steps": [
+    "Attendre le message de Yago",
+    "Suivre Yago et Manuel",
+    "Récupérer le sac",
+    "Rejoindre Yago"
+   ],
+   "tip": "Jason uniquement. Bonne occasion de ramasser les armes du gang.",
+   "reward": "La voiture de Yago",
+   "source": [
+    "yago4",
+    "yago4b"
+   ]
+  },
+  {
+   "g": "c3-optional",
+   "id": "c3-wheels",
+   "title": "Get Your Wheels — récupérer ta voiture",
+   "status": "todo",
+   "priority": "optional",
+   "where": "Vice City",
+   "steps": [
+    "Suivre l’objectif facultatif"
+   ],
+   "tip": "",
+   "reward": "Ton véhicule à Vice City",
+   "source": [
+    "pp-all"
+   ]
+  },
+  {
+   "g": "c3-optional",
+   "id": "c3-rumba",
+   "title": "Project Rumba — bonus de concentration",
+   "status": "todo",
+   "priority": "optional",
+   "where": "Mémorial Joe S Russo, Downtown Vice City",
+   "steps": [
+    "Suivre la piste jusqu’aux deux bunkers",
+    "S’asseoir sur la chaise du second bunker"
+   ],
+   "tip": "Sauvegarde avant de t’asseoir.",
+   "reward": "Concentration max + tatouage Brainwash",
+   "source": [
+    "rumba"
+   ]
+  },
+  {
+   "g": "c3-final",
+   "id": "c3-pre",
+   "title": "Contrôle final avant Ocean Beach",
+   "status": "todo",
+   "priority": "urgent",
+   "where": "Appartement 201 et carnet",
+   "steps": [
+    "Growler récupéré",
+    "Magazines ramassés",
+    "Post 1010 ouvert",
+    "Sauvegarde manuelle séparée"
+   ],
+   "tip": "Ocean Beach (début du chapitre 4) te fait quitter l’appartement pour de bon.",
+   "reward": "Chapitre 3 sécurisé",
+   "source": [
+    "tgw-miss"
+   ]
+  }
+ ]
 }

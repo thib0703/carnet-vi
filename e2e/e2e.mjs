@@ -60,8 +60,8 @@ for (const s of sizes) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base);
-  await page.waitForSelector('text=Ta progression');
-  for (const [hash, marker] of [['fiche-c3-yasmani', 'Bijouteries de Yasmani'], ['accueil', 'Ta progression'], ['checklist', 'Checklist'], ['preparer', 'Préparer'], ['plans', 'Plans'], ['bilan', 'Bilan'], ['fiche-kingpin', 'Hit Kingpin Bowling'], ['fiche-28', 'Collect Chemicals for Kyle'], ['fiche-range-saloon', 'Saloon']]) {
+  await page.waitForSelector('.now');
+  for (const [hash, marker] of [['fiche-c3-yasmani', 'Yasmani’s Jewelry Jobs'], ['accueil', 'Maintenant'], ['checklist', 'Missions'], ['preparer', 'Préparer'], ['plans', 'Plans'], ['bilan', 'Bilan'], ['fiche-kingpin', 'Hit Kingpin Bowling'], ['fiche-28', 'Collect Chemicals for Kyle'], ['fiche-range-saloon', 'Saloon']]) {
     await page.goto(base + '#' + hash);
     await page.waitForSelector(`text=${marker}`);
     ok(await overflow(page) <= 0, `#${hash} sans débordement horizontal`);
@@ -86,15 +86,16 @@ console.log('\n[Parcours fonctionnel]');
   const ctx = await newCtx({ width: 375, height: 812 });
   const page = await ctx.newPage();
   await page.goto(base);
-  await page.waitForSelector('text=Ta progression');
+  await page.waitForSelector('.now');
+  ok(await page.locator('.now .mapcue:has-text("Check on Jason")').count() === 1, 'prochaine mission : marqueur à chercher sur la carte');
   ok((await page.locator('.mini-ring b').innerText()).startsWith('28,2'), 'progression initiale 24/85 = 28,2 %');
-  ok(await page.locator('text=24/85').count() > 0, 'compteur 24/85');
+  ok(await page.locator('text=24 missions utiles faites sur 85').count() > 0, 'compteur 24/85');
   ok(await page.locator('text=5/6').count() > 0, 'Moses 5/6');
   ok(await page.locator('text=0/24').count() > 0, 'médailles 0/24');
   await page.screenshot({ path: join(shots, 'accueil-375-full.png'), fullPage: true });
 
   // checklist : recherche FR/EN
-  await page.click('.tabbar button:has-text("Checklist")');
+  await page.click('.tabbar button:has-text("Missions")');
   await page.fill('#q', 'Sultan');
   ok(await page.locator('.item').count() >= 1, 'recherche « Sultan » trouve la fiche');
   await page.fill('#q', 'Chemicals');
@@ -161,9 +162,9 @@ console.log('\n[Parcours fonctionnel]');
   await p2.click('.foldh:has-text("Préparer le matériel")');
   ok(await p2.locator('.equip .check[aria-checked=true]').count() === 1, 'préparation conservée après redémarrage');
   await p2.goto(base + '#accueil');
-  await p2.waitForSelector('text=Ta progression');
-  ok(await p2.locator('text=Reprendre').count() === 1, 'bouton Reprendre la dernière fiche');
-  ok(await p2.locator('text=Fiches épinglées').count() === 1, 'fiche épinglée visible sur l’accueil');
+  await p2.waitForSelector('.now');
+  ok(await p2.locator('text=Revoir :').count() === 1, 'bouton Revoir la dernière fiche');
+  ok(await p2.locator('details.fold h3:has-text("Épinglées")').count() === 1, 'fiche épinglée visible sur l’accueil');
   ok((await p2.locator('.mini-ring b').innerText()).startsWith('29,4'), 'compteur après validation de Course matinale (25/85)');
 
   // bilan : copie

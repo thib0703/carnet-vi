@@ -71,6 +71,10 @@ export interface Verification {
 
 export interface Guide {
   englishTitle?: string;
+  /** « C’est quoi ? » : description courte de la mission. */
+  what?: string;
+  /** Texte du marqueur sur la carte du jeu. */
+  marker?: string;
   character?: Character;
   difficulty?: { level: 1 | 2 | 3 | 4 | 5; why: string };
   duration?: string;

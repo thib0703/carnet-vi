@@ -10,11 +10,11 @@ import { Bilan } from './screens/Bilan';
 import { IHome, IList, IBag, IMap, IChart } from './icons';
 
 const TABS = [
-  { key: 'accueil', label: 'Accueil', Icon: IHome },
-  { key: 'checklist', label: 'Checklist', Icon: IList },
-  { key: 'preparer', label: 'Préparer', Icon: IBag },
+  { key: 'accueil', label: 'Maintenant', Icon: IHome },
+  { key: 'checklist', label: 'Missions', Icon: IList },
+  { key: 'preparer', label: 'Matériel', Icon: IBag },
   { key: 'plans', label: 'Plans', Icon: IMap },
-  { key: 'bilan', label: 'Bilan', Icon: IChart },
+  { key: 'bilan', label: 'Sauvegarde', Icon: IChart },
 ] as const;
 
 function Shell() {

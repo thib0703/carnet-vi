@@ -123,10 +123,12 @@ export const chapter3Guides: Record<string, Guide> = {
     verification: ver('confirmed', ['dubious', 'dubious2']),
   },
   'c3-s04': story('Mami Knows Best (Catch Up With Mia)', 'Lucia', { dependsOn: ['c3-s01'] }),
+  'c3-s04b': story('Tyrone', 'Jason', { dependsOn: ['c3-s01'], verification: ver('single-source', ['bloxodes'], 'Mission listée par Bloxodes et citée par GTA Base (Kitty Litter) ; absente de la liste PowerPyx.') }),
   'c3-s05': {
     ...story('Here, Kitty Kitty (Speak with Tyrone)', 'Jason'),
     depth: 'full',
     dependsOn: ['c3-s03'],
+    softDependsOn: ['c3-s04b'],
     conditions: 'Après la partie 1 de Provenance douteuse, en jouant Jason (TheClick).',
     locationDescription: 'Tyrone, complexe d’appartements de La Perle, puis un campement à La Perle.',
     choices: [{ moment: 'Le voisin propose de t’aider pour 20 $', options: [{ label: 'Payer 20 $', outcome: 'Plus rapide.' }, { label: 'Chercher seul', outcome: 'Même résultat.' }], recommendation: 'Paie si tu veux gagner du temps : aucune récompense en plus dans les deux cas.' }],

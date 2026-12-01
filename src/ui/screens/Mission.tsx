@@ -103,6 +103,13 @@ function MissionView({ m }: { m: Mission }) {
         </div>
       )}
 
+      {(g.what || g.marker) && (
+        <section className="card whatis" style={{ marginTop: 12 }}>
+          {g.what && <><span className="bl">C’est quoi ?</span><p>{g.what}</p></>}
+          {g.marker && <div className="mapcue"><span>Sur ta carte, cherche</span><b>{g.marker}</b></div>}
+        </section>
+      )}
+
       <section className="card brieflist" aria-label="En bref" style={{ marginTop: 12 }}>
         <Brief icon={<IMapPin />} label="Où aller">{g.locationDescription ?? m.where}</Brief>
         <Brief icon={<IUser />} label="Avec qui">{g.character ?? 'À vérifier'}{g.difficulty && <span className="mute"> · difficulté {g.difficulty.level}/5</span>}</Brief>

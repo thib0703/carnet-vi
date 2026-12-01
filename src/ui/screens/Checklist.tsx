@@ -63,9 +63,9 @@ export function Checklist() {
 
   return (
     <div className="screen">
-      <div className="top"><h1>Checklist</h1><span className="dim num">{st.priorityDone}/{st.priority} utiles</span></div>
+      <div className="top"><h1>Missions</h1><span className="dim num">{st.priorityDone}/{st.priority} utiles</span></div>
       <ChapterSwitch />
-      <div className="legend-row" aria-label="Légende"><span className="badge">Case = fait</span><span className="badge">Nom = guide</span><span className="badge b-miss">Manquable</span><span className="badge b-unique">Unique</span><span className="badge b-urgent">Urgent</span></div>
+      <div className="legend-row" aria-label="Légende"><span className="badge">Rond à gauche = c’est fait</span><span className="badge">Touche le nom = le guide</span><span className="badge b-miss">Manquable</span><span className="badge b-unique">Unique</span><span className="badge b-urgent">Urgent</span></div>
       <div className="search">
         <label className="sr" htmlFor="q">Rechercher</label>
         <div style={{ position: 'relative' }}>
@@ -117,6 +117,8 @@ export function Checklist() {
                     <Check on={ds === 'done'} partial={n > 0} label={`Valider : ${m.title}`} onClick={() => onMain(m)} />
                     <button className="name" onClick={() => openMission(m.id)} aria-label={`Ouvrir le guide : ${m.title}`}>
                       <b>{m.title}</b>
+                      {m.guide.what && <span className="what">{m.guide.what}</span>}
+                      {!m.guide.what && m.guide.englishTitle && !m.title.startsWith(m.guide.englishTitle.split(' (')[0]) && <span className="what">En jeu : {m.guide.englishTitle}</span>}
                       <MissionBadges m={m} cat={cat} state={state} compact />
                     </button>
                     {m.sub.length > 0 && (

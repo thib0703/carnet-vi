@@ -297,3 +297,13 @@ select.field { appearance: none; }
 .choicecard .reco { background: rgba(255,201,77,.08); border: 1px solid rgba(255,201,77,.3); border-radius: 12px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
 .choicecard .reco span { display: block; font-size: 12px; font-weight: 700; color: var(--gold); }
 .spoiler { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+.mapcue { border-radius: 14px; padding: 10px 12px; background: rgba(47,224,255,.08); border: 1px solid rgba(47,224,255,.35); }
+.mapcue span { display: block; font-size: 12px; color: var(--cyan); font-weight: 700; }
+.mapcue b { font-size: 17px; display: block; }
+.mapcue em { font-style: normal; font-size: 13px; color: var(--mute); }
+.whatis .bl { font-size: 12px; color: var(--dim); }
+.whatis p { margin: 2px 0 10px; font-size: 16px; }
+.item .name .what { display: block; font-size: 13px; color: var(--mute); line-height: 1.35; margin-top: 2px; }
+details.fold > summary { list-style: none; cursor: pointer; }
+details.fold > summary::-webkit-details-marker { display: none; }
