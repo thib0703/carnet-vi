@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useStore, openMission, go } from '../store';
 import { SkylineArt, MotelArt, CityArt } from '../components/Art';
+import { catImg, heroImg } from '../images';
 import { computeStats, nextStory, rankNext, MOSES_VEHICLES, CHECK_IDS, CHAPTER_ENDS, STORY_GROUPS, isDone, blockers, sortChrono } from '../../domain/stats';
 import { displayStatus, toggleDone } from '../../domain/progress';
 import { Check } from '../components/common';
@@ -48,6 +49,7 @@ export function Home() {
     <div className="screen">
       <section className="hero2">
         <SkylineArt />
+        <img className="art photo" src={heroImg(cat.chapter)} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
         <div className="hero2-txt">
           <span className="kicker2">Chapitre {cat.chapter}</span>
           <h1>{story ? 'Prêt pour la suite ?' : 'Chapitre terminé'}</h1>
@@ -90,7 +92,7 @@ export function Home() {
 
       {story ? (
         <section className="nextcard">
-          <div className="nextart">{cat.chapter === 2 ? <MotelArt /> : <CityArt />}</div>
+          <div className="nextart">{cat.chapter === 2 ? <MotelArt /> : <CityArt />}<img className="art photo" src={catImg(story.group)} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} /></div>
           <div className="nextbody">
             <span className="kicker2">Prochaine mission</span>
             <h3>{story.title}</h3>

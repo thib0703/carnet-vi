@@ -1,7 +1,7 @@
 // Construit dist/ : une page autonome (JS + CSS inline), manifeste PWA, service worker hors ligne et icônes.
 // Usage : node scripts/build.mjs
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +24,7 @@ const res = await build({
 });
 const js = res.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const css = readFileSync(join(root, 'src/ui/styles.css'), 'utf8');
-const version = createHash('sha256').update(js + css).digest('hex').slice(0, 10);
+const version = createHash('sha256').update(js + css + (existsSync(join(root, 'public/img')) ? readdirSync(join(root, 'public/img')).join() : '')).digest('hex').slice(0, 10);
 
 const html = `<!DOCTYPE html>
 <html lang="fr">
@@ -69,9 +69,13 @@ writeFileSync(join(out, 'manifest.webmanifest'), JSON.stringify({
   ],
 }, null, 2));
 
+mkdirSync(join(out, 'img'), { recursive: true });
+const imgs = existsSync(join(root, 'public/img')) ? readdirSync(join(root, 'public/img')).filter((f) => f.endsWith('.webp')) : [];
+for (const f of imgs) copyFileSync(join(root, 'public/img', f), join(out, 'img', f));
+const imgList = imgs.map((f) => `'./img/${f}'`).join(', ');
 writeFileSync(join(out, 'sw.js'), `// Carnet VI ${version} — cache hors ligne (aucune donnée envoyée).
 const CACHE = 'carnet-vi-${version}';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', ${imgList}];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

@@ -7,6 +7,7 @@ import { computeStats, sortChrono } from '../../domain/stats';
 import { Check, Empty, Dialog } from '../components/common';
 import { IChev, IUp, IDown, ISearch } from '../icons';
 import { ChapterSwitch } from './Home';
+import { catImg } from '../images';
 
 type StatusF = 'todo' | 'done' | 'wait' | 'verify';
 type AttrF = 'prio' | 'urgent' | 'missable' | 'unique' | 'optional';
@@ -99,6 +100,7 @@ export function Checklist() {
         const gs = st.byGroup[g.id];
         return (
           <section key={g.id} className="group gcard" aria-label={g.title}>
+            <img className="gban" src={catImg(g.id)} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="row">
               <button className={`ghead${closed ? ' closed' : ''}`} aria-expanded={!closed} onClick={() => update((s) => ({ ...s, collapsed: { ...s.collapsed, [g.id]: !s.collapsed[g.id] } }))}>
                 <span style={{ flex: 1 }}><b className="gt">{g.title}</b><span className="dim">{g.description}</span></span>

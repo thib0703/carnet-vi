@@ -8,6 +8,7 @@ import {
 import { blockers } from '../../domain/stats';
 import { Check, DepthBadge, Dialog, StatusBadge } from '../components/common';
 import { Schema } from '../components/Schema';
+import { catImg } from '../images';
 import { IBack, IPin, INext, IEye, IMapPin, IUser, IBag, ICoin, IAlert, IFlag, IChev, ICheck } from '../icons';
 
 const SEG: [Status, string][] = [['todo', 'À faire'], ['wait', 'Plus tard'], ['verify', 'À vérifier'], ['done', 'Faite']];
@@ -87,6 +88,7 @@ function MissionView({ m }: { m: Mission }) {
         <button className={`icon-btn ghostbtn${p?.pinned ? ' on' : ''}`} aria-pressed={!!p?.pinned} aria-label={p?.pinned ? 'Désépingler la fiche' : 'Épingler la fiche'} onClick={() => { update((s) => togglePin(s, m.id)); toast(p?.pinned ? 'Retirée de l’accueil' : 'Épinglée sur l’accueil'); }}><IPin /></button>
       </div>
 
+      <div className="mban"><img src={catImg(m.group)} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} /></div>
       <header className="mhead2">
         <span className="kicker2">{group.title}</span>
         <div className="titlerow">

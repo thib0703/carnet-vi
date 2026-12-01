@@ -413,3 +413,18 @@ h2.sec { font-size: 22px; font-weight: 800; margin: 22px 0 10px; letter-spacing:
   .titlerow h1 { font-size: 28px; }
   .tile b { font-size: 22px; }
 }
+
+/* ------------------------------------------------------------ V4 : illustrations */
+.art.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero2 { height: 230px; }
+.nextart { height: 150px; overflow: hidden; }
+.nextart .art { position: absolute; inset: 0; }
+.gcard { padding-top: 0; overflow: hidden; position: relative; }
+.gcard .gban { display: block; width: calc(100% + 20px); margin: 0 -10px; height: 96px; object-fit: cover; object-position: center 40%; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+.gcard .gban + .row { margin-top: -38px; position: relative; }
+.gcard .gban + .row .ghead { text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+.mban { margin: 0 -16px; height: 150px; margin-top: -54px; position: relative; z-index: 0; overflow: hidden; }
+.mban img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.mission > .row { position: relative; z-index: 2; }
+.mission .mhead2 { position: relative; z-index: 1; margin-top: -58px; }
+.mission .mhead2 h1, .mission .mhead2 .kicker2 { text-shadow: 0 2px 12px rgba(0,0,0,.85); }
